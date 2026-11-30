@@ -1,14 +1,8 @@
 {{ define "hero" }}
 <section class="hero">
   <div class="wrap hero-inner">
-    <img class="hero-avatar" src="{{ "img/avatar.jpg" | relURL }}" alt="{{ site.Params.author }}" width="112" height="112">
-    <h1>{{ site.Title }}</h1>
     <p class="hero-sub">{{ site.Params.description }}</p>
-    <p class="hero-stats">{{ len (where site.RegularPages "Type" "posts") }} posts · since {{ (index (where site.RegularPages "Type" "posts").ByDate 0).Date.Year }}</p>
-    <p class="hero-actions">
-      <a class="btn" href="{{ site.Params.github }}">My tools on GitHub</a>
-      <a class="btn btn-ghost" href="/about/">About me</a>
-    </p>
+    <a class="btn" href="{{ site.Params.github }}">My tools on GitHub</a>
   </div>
 </section>
 {{ end }}
