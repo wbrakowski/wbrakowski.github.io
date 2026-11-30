@@ -32,7 +32,7 @@ params:
 
 menus:
   main:
-    - name: Home
+    - name: Blog
       url: /
       weight: 1
     - name: About
