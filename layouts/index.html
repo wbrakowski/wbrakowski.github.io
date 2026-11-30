@@ -1,8 +1,29 @@
+{{ define "hero" }}
+<section class="hero">
+  <div class="wrap hero-inner">
+    <img class="hero-avatar" src="{{ "img/avatar.jpg" | relURL }}" alt="{{ site.Params.author }}" width="96" height="96">
+    <div>
+      <h1>{{ site.Title }}</h1>
+      <p>{{ site.Params.description }}</p>
+      <p class="hero-actions">
+        <a class="btn" href="/downloads/">My tools</a>
+        <a class="btn btn-ghost" href="/about/">About me</a>
+      </p>
+    </div>
+  </div>
+</section>
+{{ end }}
+
 {{ define "main" }}
+<div class="chips" aria-label="Topics">
+  {{ range site.Taxonomies.category.ByCount }}
+  <a class="chip" href="{{ .Page.RelPermalink }}">{{ .Page.Title }} <span>{{ .Count }}</span></a>
+  {{ end }}
+</div>
 {{ $posts := where site.RegularPages "Type" "posts" }}
 {{ $pager := .Paginate $posts }}
-{{ range $pager.Pages }}
-  {{ partial "post-summary.html" . }}
-{{ end }}
+<div class="cards">
+  {{ range $pager.Pages }}{{ partial "post-summary.html" . }}{{ end }}
+</div>
 {{ partial "pagination.html" $pager }}
 {{ end }}

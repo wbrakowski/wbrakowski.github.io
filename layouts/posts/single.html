@@ -1,11 +1,30 @@
 {{ define "main" }}
 <article class="post">
-  <h1>{{ .Title }}</h1>
-  <p class="meta">{{ .Date.Format "January 2, 2006" }}{{ with .Params.category }} · {{ range $i, $c := . }}{{ if $i }}, {{ end }}<a href="/category/{{ $c | urlize }}/">{{ $c }}</a>{{ end }}{{ end }}</p>
+  <header class="post-head">
+    <h1>{{ .Title }}</h1>
+    <p class="meta">
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time> · {{ .ReadingTime }} min read
+      {{ range .Params.category }}<a class="pill" href="/category/{{ . | urlize }}/">{{ . }}</a>{{ end }}
+    </p>
+  </header>
   <div class="content">{{ .Content }}</div>
   {{ with .Params.tag }}
-  <p class="tags">Tags: {{ range $i, $t := . }}{{ if $i }}, {{ end }}<a href="/tag/{{ $t | urlize }}/">{{ $t }}</a>{{ end }}</p>
+  <p class="tags">{{ range . }}<a class="tag" href="/tag/{{ . | urlize }}/">#{{ . }}</a>{{ end }}</p>
   {{ end }}
 </article>
+
+{{ $posts := where site.RegularPages "Type" "posts" }}
+{{ $newer := false }}{{ $older := false }}
+{{ range $i, $p := $posts }}
+  {{ if eq $p.RelPermalink $.RelPermalink }}
+    {{ if gt $i 0 }}{{ $newer = index $posts (sub $i 1) }}{{ end }}
+    {{ if lt (add $i 1) (len $posts) }}{{ $older = index $posts (add $i 1) }}{{ end }}
+  {{ end }}
+{{ end }}
+<nav class="post-nav" aria-label="Posts">
+  {{ with $newer }}<a class="newer" href="{{ .RelPermalink }}"><small>Newer</small><span>{{ .Title }}</span></a>{{ else }}<span></span>{{ end }}
+  {{ with $older }}<a class="older" href="{{ .RelPermalink }}"><small>Older</small><span>{{ .Title }}</span></a>{{ end }}
+</nav>
+
 {{ partial "comments.html" . }}
 {{ end }}

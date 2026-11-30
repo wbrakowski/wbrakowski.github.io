@@ -6,21 +6,15 @@
   {{ end }}
 
   {{ with site.Params.giscus.repoId }}
-  <h2>Add a comment</h2>
-  <p class="note">Comments are stored as GitHub Discussions. A GitHub account is required to comment.</p>
-  <script src="https://giscus.app/client.js"
-    data-repo="{{ site.Params.giscus.repo }}"
-    data-repo-id="{{ site.Params.giscus.repoId }}"
-    data-category="{{ site.Params.giscus.category }}"
-    data-category-id="{{ site.Params.giscus.categoryId }}"
-    data-mapping="pathname"
-    data-strict="0"
-    data-reactions-enabled="1"
-    data-emit-metadata="0"
-    data-input-position="top"
-    data-theme="preferred_color_scheme"
-    data-lang="en"
-    crossorigin="anonymous"
-    async></script>
+  <div class="giscus-box">
+    <h2>Leave a comment</h2>
+    <p class="note">New comments are stored as GitHub Discussions and require a GitHub account. The form is only loaded after you click, which sends data to giscus.app and GitHub (<a href="/datenschutz/">Datenschutz, German</a>).</p>
+    <button class="btn" id="load-giscus" type="button"
+      data-repo="{{ site.Params.giscus.repo }}"
+      data-repo-id="{{ site.Params.giscus.repoId }}"
+      data-category="{{ site.Params.giscus.category }}"
+      data-category-id="{{ site.Params.giscus.categoryId }}">Load comment form</button>
+    <div id="giscus-container"></div>
+  </div>
   {{ end }}
 </section>

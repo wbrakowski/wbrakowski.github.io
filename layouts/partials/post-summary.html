@@ -1,5 +1,11 @@
-<article class="post-summary">
+<article class="card">
+  <p class="meta">
+    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time> · {{ .ReadingTime }} min read
+  </p>
   <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
-  <p class="meta">{{ .Date.Format "January 2, 2006" }}{{ with .Params.category }} · {{ range $i, $c := . }}{{ if $i }}, {{ end }}<a href="/category/{{ $c | urlize }}/">{{ $c }}</a>{{ end }}{{ end }}</p>
-  <p>{{ with .Description }}{{ . }}{{ else }}{{ .Summary | plainify | truncate 280 }}{{ end }}</p>
+  <p class="excerpt">{{ with .Description }}{{ . }}{{ else }}{{ .Summary | plainify | truncate 260 }}{{ end }}</p>
+  <p class="card-foot">
+    {{ range .Params.category }}<a class="pill" href="/category/{{ . | urlize }}/">{{ . }}</a>{{ end }}
+    <a class="more" href="{{ .RelPermalink }}">Read more →</a>
+  </p>
 </article>

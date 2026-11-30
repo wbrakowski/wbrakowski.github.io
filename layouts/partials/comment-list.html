@@ -5,8 +5,13 @@
   {{ range . }}
   {{ $c := . }}
   <li id="comment-{{ $c.id }}">
-    <div class="comment-meta"><strong>{{ if $c.url }}<a href="{{ $c.url }}" rel="nofollow ugc noopener">{{ $c.author }}</a>{{ else }}{{ $c.author }}{{ end }}</strong> · <a href="#comment-{{ $c.id }}">{{ $c.date }}</a></div>
-    <div class="comment-body">{{ $c.content | safeHTML }}</div>
+    <div class="comment">
+      <span class="avatar" aria-hidden="true">{{ substr $c.author 0 1 | upper }}</span>
+      <div class="comment-main">
+        <div class="comment-meta"><strong>{{ if $c.url }}<a href="{{ $c.url }}" rel="nofollow ugc noopener">{{ $c.author }}</a>{{ else }}{{ $c.author }}{{ end }}</strong> <a class="date" href="#comment-{{ $c.id }}">{{ $c.date }}</a></div>
+        <div class="comment-body">{{ $c.content | safeHTML }}</div>
+      </div>
+    </div>
     {{ partial "comment-list.html" (dict "all" $all "parent" $c.id) }}
   </li>
   {{ end }}

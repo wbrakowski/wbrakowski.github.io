@@ -41,6 +41,3 @@ menus:
     - name: Downloads
       url: /downloads/
       weight: 3
-    - name: Legal Notice
-      url: /legal-notice/
-      weight: 4
