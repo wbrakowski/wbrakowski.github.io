@@ -38,6 +38,3 @@ menus:
     - name: About
       url: /about/
       weight: 2
-    - name: Downloads
-      url: /downloads/
-      weight: 3
