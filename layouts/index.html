@@ -6,7 +6,7 @@
     <p class="hero-sub">{{ site.Params.description }}</p>
     <p class="hero-stats">{{ len (where site.RegularPages "Type" "posts") }} posts · since {{ (index (where site.RegularPages "Type" "posts").ByDate 0).Date.Year }}</p>
     <p class="hero-actions">
-      <a class="btn" href="/downloads/">My tools</a>
+      <a class="btn" href="{{ site.Params.github }}">My tools on GitHub</a>
       <a class="btn btn-ghost" href="/about/">About me</a>
     </p>
   </div>
