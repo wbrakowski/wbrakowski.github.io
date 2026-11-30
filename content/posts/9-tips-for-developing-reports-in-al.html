@@ -1,0 +1,208 @@
+---
+title: "9 Tips For Developing Reports in AL"
+date: 2020-11-30T17:43:38
+lastmod: 2023-06-09T13:09:02
+slug: "9-tips-for-developing-reports-in-al"
+url: "/2020/11/30/9-tips-for-developing-reports-in-al/"
+wpid: 812
+description: "Damn it. I gave everything to write 10 tips together, but in the end there were only 9. Reports can drive you to despair in AL. While extensions have been available for tables and pages for a long time, we have to be patient with reports until the following screenshot of a report extension becomes…"
+category: ["AL","AL Navigator","Microsoft RDLC","Microsoft Word","VS Code Extensions","VS Code Tips & Tricks"]
+tag: ["AL Navigator","AL Toolbox","AL Variable Helper","Business Central","Extension","Report Design","Visual Studio Code","Visual Studio Marketplace"]
+---
+<p>Damn it. I gave everything to write 10 tips together, but in the end there were only 9. Reports can drive you to despair in AL. While extensions have been available for tables and pages for a long time, we have to be patient with reports until the following screenshot of a report extension becomes reality.</p>
+
+
+
+<p>Update 09.06.2023: Finally I can make the 10 tips full. My 10th tip is a special one. Learn in <a href="/2023/06/09/how-to-copy-reports-in-vs-code-the-smart-way/">this blogpost</a> how to copy reports in AL very quickly and easily.</p>
+
+
+
+<figure class="wp-block-image"><img src="https://user-images.githubusercontent.com/28434210/100234425-5caef080-2f2b-11eb-8143-3871dd1ac3fc.png" alt="" loading="lazy" /></figure>
+
+
+
+<p>To make your life as easy as possible until then, I&#8217;d like to share a few tips for developing reports in AL. For some of you there might be nothing new, but some of you might take something with you. </p>
+
+
+
+<p>All right. Let&#8217;s go.</p>
+
+
+
+<h2 class="wp-block-heading">#1 Navigate Through Your Symbols with Ctrl + Shift + O</h2>
+
+
+
+<p>Reports can have a high complexity. The standard &#8220;Sales &#8211; Order Conf.&#8221; (Report 1305) in Business Central has 5 DataItems. This makes it difficult to navigate through the different DataItems, triggers and other code locations.</p>
+
+
+
+<p>Therefore, it is advisable to use the command &#8220;Go to Symbol in Editor…&#8221;. (Ctrl + Shift + O). The command shows you a list of your symbols and allows you to search the symbols.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/11/image-2.png" alt="" width="824" height="172" class="wp-image-985" loading="lazy" /></figure>
+
+
+
+<p>For example, you can search for &#8220;@onafter&#8221; and quickly jump to your OnAfterGetRecord triggers.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/11/image-3.png" alt="" width="504" height="172" class="wp-image-986" loading="lazy" /></figure>
+
+
+
+<p>You can quickly jump to your request page with the search term &#8220;@req&#8221;.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/11/image-4.png" alt="" width="508" height="119" class="wp-image-987" loading="lazy" /></figure>
+
+
+
+<p>…or even search for the individual fields in your request page.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/11/image-5.png" alt="" width="507" height="203" class="wp-image-988" loading="lazy" /></figure>
+
+
+
+<h2 class="wp-block-heading">#2 Jump To The Start/End Of Your DataItem With Ctrl + Shift + ^</h2>
+
+
+
+<p>This one will be new for some people. With the command &#8220;Go to Bracket&#8221; (Ctrl + Shift + ^) you can comfortably jump either to the end or start of an indentation or bracket.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/11/image-6.png" alt="" width="813" height="145" class="wp-image-989" loading="lazy" /></figure>
+
+
+
+<p>For example, if you stand in the beginning bracket of your DataItem (line 13) and execute the command, your cursor will be moved to the end of the DataItem &#8211; where the triggers are located. Cool shit, right?</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/11/GoToBracket-1.gif" alt="" width="512" height="684" class="wp-image-1006" loading="lazy" /></figure>
+
+
+
+<h2 class="wp-block-heading">#3 Jump To The Start Of Your Global Variables With Ctrl + G</h2>
+
+
+
+<p>If you have a report with more than 1000 lines, you may not always want to scroll to your global variables. Use <a href="https://marketplace.visualstudio.com/items?itemName=rasmus.al-var-helper">Rasmus Aaen&#8217;s Variable Helper</a> to jump to the beginning of your global variables.</p>
+
+
+
+<p>The command &#8220;AL-Var: Global Variables&#8221; (Ctrl + G) is a real time saver…</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/11/image-7.png" alt="" width="795" height="200" class="wp-image-992" loading="lazy" /></figure>
+
+
+
+<p>…and gets you over here real quick:</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/11/image-8.png" alt="" width="662" height="386" class="wp-image-993" loading="lazy" /></figure>
+
+
+
+<h2 class="wp-block-heading">#4 Jump To The End Of Your Global Variables With Ctrl + Alt+ G</h2>
+
+
+
+<p>If you have many variables in your report, it might not be enough to jump to the beginning of these variables. Use my extension <a href="https://marketplace.visualstudio.com/items?itemName=wbrakowski.al-navigator">AL Navigator</a> to jump to the end of your variables.</p>
+
+
+
+<p>The extension provides a command &#8220;AL: Navigator: Last global var line&#8221; (Ctrl + Alt + G).</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/11/image-9.png" alt="" width="792" height="178" class="wp-image-994" loading="lazy" /></figure>
+
+
+
+<h2 class="wp-block-heading">#5 Jump Through Your DataItems With Ctrl + Alt + D Or Shift + Alt + D</h2>
+
+
+
+<p>My extension <a href="https://marketplace.visualstudio.com/items?itemName=wbrakowski.al-navigator">AL Navigator</a> offers other functionalities. Use the commands &#8220;AL Navigator: Next DataItem (starting from bottom)&#8221; (Shift + Alt + D) or &#8220;AL Navigator: Next DataItem (starting from top)&#8221; (Ctrl + Alt + D) to &#8220;jump&#8221; through your DataItems.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/11/image-10.png" alt="" width="796" height="196" class="wp-image-995" loading="lazy" /></figure>
+
+
+
+<p>With each call of the command the cursor jumps to the next DataItem:</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/11/JumpToDataItemResized2-1.gif" alt="" width="512" height="386" class="wp-image-1005" loading="lazy" /></figure>
+
+
+
+<h2 class="wp-block-heading">#6 Add New Variables With The Quick Fix Lamp (Ctrl + .)</h2>
+
+
+
+<p>Sometimes you just want to pass a new variable as column in the dataset. You can use the CodeAction &#8220;Add global Variable&#8221; of the AL Navigator to create the new variable from the column. Pretty comfortable, isn&#8217;t it? 😉</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/11/CreateVariable.gif" alt="" width="512" height="585" class="wp-image-1009" loading="lazy" /></figure>
+
+
+
+<p>Of course this CodeAction also works in functions and triggers, as you can see below. In the following gif I am standing in the OnInitReport-Trigger and create a global record &#8220;Company Information&#8221; from there.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/11/CreateVariable2.gif" alt="" width="512" height="585" class="wp-image-1011" loading="lazy" /></figure>
+
+
+
+<h2 class="wp-block-heading">#7 Translate Your Copied Standard Report With Poedit</h2>
+
+
+
+<p>As long as we don&#8217;t have report extensions, we have to copy standard reports to customize them. Unfortunately the copied reports are not automatically translated. Use Poedit to automatically add the translations for the copied standard reports. <a href="/2020/11/17/how-to-translate-copied-reports/">In this tutorial</a> I explained how this works.</p>
+
+
+
+<h2 class="wp-block-heading">#8 Export Your Dataset By Using The Mini Report Inspector</h2>
+
+
+
+<p>In the Windows client we were able to view the dataset of a report. In the Web Client this is no longer possible in the standard. However, Steven Renders has built a Mini Report Inspector that we can integrate into our custom reports. With it we are able to view our datasets. You can find the GitHub project for the Mini Report Inspector <a href="https://github.com/srenders/blog/tree/master/ExportReportDataset">here</a>. <a href="https://thinkaboutit.be/2020/06/how-do-i-create-a-mini-report-inspector/">In this link</a> Steven Renders describes the Mini Report Inspector. Extremely useful!</p>
+
+
+
+<h2 class="wp-block-heading">#9 Create Regions for AL DataItems and Columns with AL Toolbox</h2>
+
+
+
+<p>In the extension <a href="https://marketplace.visualstudio.com/items?itemName=BartPermentier.al-toolbox">AL Toolbox by Bart Permentier</a> you can find another gem &#8211; the command &#8220;ALTB: Create regions for AL dataitems and columns&#8221;.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/11/image.jpeg" alt="" width="500" height="80" class="wp-image-1093" loading="lazy" /></figure>
+
+
+
+<p>After executing the command your DataItems and Columns are &#8220;wrapped&#8221; in regions. This has the advantage that you can expand and collapse your DataItems and Columns as you like. The more complex the report, the more useful this command is.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/11/image-2.jpeg" alt="" width="750" height="497" class="wp-image-1095" loading="lazy" /></figure>
+
+
+
+<p>That was it for this time. If you can think of any other tips, please comment. The more I can learn, the better 🙂</p>

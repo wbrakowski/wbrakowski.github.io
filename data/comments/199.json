@@ -1,0 +1,122 @@
+[
+  {
+    "id": 25,
+    "parent": 0,
+    "author": "siva",
+    "url": "",
+    "date": "2020-02-13 14:13",
+    "content": "<p>Is it possible to add field on standard report</p>"
+  },
+  {
+    "id": 34,
+    "parent": 25,
+    "author": "Waldemar Brakowski",
+    "url": "",
+    "date": "2020-03-15 15:00",
+    "content": "<p>Hey Siva,<br />\nwhat exactly do you mean? Add a field like a page extension without copying the original report? I&#8217;m afraid that this is not possible at the moment. At least I have not heard of any way to accomplish that.</p>\n<p>Cheers</p>"
+  },
+  {
+    "id": 52,
+    "parent": 0,
+    "author": "annivasu",
+    "url": "http://gravatar.com/annivasu",
+    "date": "2020-06-25 08:44",
+    "content": "<p>Hi with this post, I am able to add fields which are standard, but I am not able to add Custom field in this report.</p>\n<p>Please help.</p>"
+  },
+  {
+    "id": 53,
+    "parent": 52,
+    "author": "Waldemar Brakowski",
+    "url": "",
+    "date": "2020-06-25 18:37",
+    "content": "<p>Hey annivasu,<br />\nif you want to add fields that are not standard, then you first have to add them in your table. In this tutorial, we used the sales invoice. So you would need to create a table extension of the Sales Invoice Header and add the desired field there before you can add it to your report.<br />\nYou can also add a global variable in your report and add it to your dataset if you do not want to store the information in a table.<br />\nHope this helps.</p>\n<p>Kind regards<br />\nWaldemar</p>"
+  },
+  {
+    "id": 54,
+    "parent": 0,
+    "author": "Nitin Verma",
+    "url": "",
+    "date": "2020-06-25 20:04",
+    "content": "<p>Thanks for your reply, I have already added the custom field in sales invoice header table and added in dataset as well, also available in word XML mapping too, but when I am saving this docx file and importing as a layout in custom layout and then trying to run this report, it giving me message and not showing that field in report preview.</p>"
+  },
+  {
+    "id": 56,
+    "parent": 54,
+    "author": "Waldemar Brakowski",
+    "url": "",
+    "date": "2020-06-26 13:23",
+    "content": "<p>Why exactly are you trying to import the layout in custom layouts?<br />\nYou do not have to import anything back to the custom layouts.<br />\nPlease try this instead:<br />\n1. Build and publish your extension.<br />\n2. Go to Report Selection &#8211; Sales. Select Usage &#8211; &#8220;Invoice&#8221; and pick your created report ID.<br />\n3. Go to your Posted Sales Invoices and print.</p>"
+  },
+  {
+    "id": 646,
+    "parent": 0,
+    "author": "Tatenda Ngorima",
+    "url": "",
+    "date": "2021-03-02 14:28",
+    "content": "<p>Hie<br />\nI have been following your tutorial but after I opened the base app in AL Object browser and searched for my report and right clicked on it and select Go to definition, it only showed me the variables not the other source code. How do I deal with this situation?</p>"
+  },
+  {
+    "id": 648,
+    "parent": 646,
+    "author": "Waldemar Brakowski",
+    "url": "",
+    "date": "2021-03-03 07:51",
+    "content": "<p>Hey Tatenda,<br />\nwhich Business Central version are you using? Versions prior to Business Central 15 do not show the source code properly.<br />\nIf you are using a version prior to 15, you have to get the source files from the installation DVD or from your docker container.<br />\nCheck <a href=\"/2020/11/13/how-to-get-translation-files-from-base-app/\">this blog post</a> if you do not know how to get files from your installation DVD or docker container.</p>\n<p>Kind regards</p>"
+  },
+  {
+    "id": 690,
+    "parent": 648,
+    "author": "Tatenda Ngorima",
+    "url": "",
+    "date": "2021-03-12 09:07",
+    "content": "<p>Thank you, I got them from the installation DVD.</p>\n<p>Cheers!!!</p>"
+  },
+  {
+    "id": 61,
+    "parent": 0,
+    "author": "Waldemar Brakowski",
+    "url": "https://navinsights.net/2020/11/17/how-to-translate-copied-reports/",
+    "date": "2022-04-13 09:35",
+    "content": "<p>There are already some tutorials that are dedicated to the topic of translations. But I haven’t found one yet that is specifically for reports. That’s why I will take on this task today.</p>\n<p>For reports, we currently have the special case that we do not create “empty” objects, but often copy standard reports and customize them for customers. At least this is the case now, maybe this will change in 2021 with the <a href=\"https://pbs.twimg.com/media/El45gcSWMAEXILd?format=jpg&amp;name=4096x4096\">announced report extensions</a>.</p>\n<p>Unfortunately, the copied reports are not automatically translated, because you change the IDs – that is, you create a “new” report based on the existing standard report. The translation files of the base application are ID-bound and translate only the standard objects .</p>\n<p>In this tutorial we will therefore look at how to create translations for our copied reports using the translation files of the Base App. </p>\n<p>How To Translate a Copied Report </p>\n<p><strong>Get Translation Files</strong> <a href=\"/2020/11/13/how-to-get-translation-files-from-base-app/\">Get Base App Translation Files</a>. </p>\n<p><strong>Download Poedit and Load Translation Files Into Memory</strong> Download <a href=\"http://poedit.net/download\">Poedit</a>. Install and run it. Go to “preferences”. Import translation files in tab “Translation Memory”. </p>\n<p><strong>Install XLIFF Sync</strong> Install <a href=\"https://marketplace.visualstudio.com/items?itemName=rvanbekkum.xliff-sync\">XLIFF Sync</a> by Rob van Bekkum. </p>\n<p><strong>Prepare AL Project</strong> Create a new AL Project (AL: Go!). <a href=\"/2019/11/18/adding-a-field-to-a-standard-word-report-in-business-central/\">Copy a standard report. </a>Activate feature: TranslationFile in app.json. </p>\n<p><strong>Compile the Project</strong> Compile the project so that a translation file is being generated. </p>\n<p><strong>Create Target Translation File</strong> Use “XLIFF: Create Target Translation File” to create a new translation file. </p>\n<p><strong> Translate Target Translation File in Poedit </strong> Open your Target Translation File in Poedit (Open Externally). Pretranslate the file. Save the file. </p>\n<p><strong>Continue Developing Your Report</strong> Make the changes you need for your report. Use “XLIFF: Synchronize Translation Units” to update target translation files for new captions. </p>\n<p>Get Translation Files</p>\n<p>To translate our copied reports, you need the translation files of the Base App for our target language. In our example I would like to have the German translations. If you do not know how to get the translation files, you can read about it in <a href=\"/2020/11/13/how-to-get-translation-files-from-base-app/\">this post</a>. </p>\n<p>Download Poedit and Load Translation Files Into Memory</p>\n<p>Download <a href=\"https://poedit.net/download\">Poedit</a>. Install it and run it. Go to “File” -&gt; “Preferences”.</p>\n<p>Click “Manage” in the tab “Translation Memory”.</p>\n<p>Select “Import translation files…”</p>\n<p>Select your target translation file, in my case that’s the german translation file.</p>\n<p>You should now see the progress and the values for “Stored translations” and “Database size on disk” are increased.</p>\n<p>Install XLIFF Sync</p>\n<p>Search for the extension XLIFF Sync by Rob van Bekkum and install it.</p>\n<p>Alternatively, download it from the <a href=\"https://marketplace.visualstudio.com/items?itemName=rvanbekkum.xliff-sync\">Visual Studio Code Marketplace</a>.</p>\n<p>Prepare AL Project</p>\n<p>I assume that you are able to create an AL project. If not – learn how to get started <a href=\"https://docs.microsoft.com/en-us/dynamics365/business-central/dev-itpro/developer/devenv-get-started\">here</a>. Also you should already have copied a standard report that we can work with. If not, follow the instructions in <a href=\"/2019/11/18/adding-a-field-to-a-standard-word-report-in-business-central/\">this tutorial </a>to copy a report.</p>\n<p>I created a simple AL Project called TranslateStandardReport and downloaded the symbols. Then i copied the report 1305 “Standard Sales – Order Conf.”. </p>\n<p>Next, activate the feature “TranslationFile” in your app.json.</p>\n<p>Compile the Project</p>\n<p>Compile the project so that a first translation file is generated.</p>\n<p>Create Target Translation File</p>\n<p>Use the XLIFF Sync function “XLIFF: Create New Target File(s)” to create a new target translation file.</p>\n<p>If you receive this error…</p>\n<p>…use the function Developer: Reload Window and try again.</p>\n<p>Select the default workspace folder.</p>\n<p>Next, choose your target language file.</p>\n<p>A new translation file will be created for your target language.</p>\n<p>Translate File in Poedit</p>\n<p>Right Click on your created target translation file and select “Open Externally”. The xliff file should open in Poedit. </p>\n<p> If it does not, open your project folder and change the settings of your translation file so that it opens with Poedit. </p>\n<p>Use the function Pretranslate in Poedit.</p>\n<p>A new dialog opens. Check “Only fill in exact matches” if it is not already checked! If you do not check it, then inaccurate translations may also be filled in.</p>\n<p>You will be notified that the operation was succesful.</p>\n<p>Save the file in Poedit. The standard translations are now in your translation files.</p>\n<p>Continue Developing Your Report</p>\n<p>If you continue to change something in your report and there are new captions to be translated, you will need to synchronize your translation units so that your target translation file gets updated.</p>\n<p>That’s it. Have fun.</p>"
+  },
+  {
+    "id": 35,
+    "parent": 0,
+    "author": "Waldemar Brakowski",
+    "url": "https://navinsights.net/2020/03/24/do-not-print-zero-values-in-word-reports/",
+    "date": "2022-04-13 09:37",
+    "content": "<p>Today we look at how to hide zero values in Word Reports. Sometimes it makes sense not to print the value 0 in reports to protect the user from a flood of information.</p>\n<p>With the help of two small procedures we can achieve this behavior in Word Reports. If you are familiar with RDLC reports, you will know the function BlankZero. In this post, we are going to implement something similiar.</p>\n<p>BlankZero in RDLC Reports</p>\n<p><a href=\"https://docs.microsoft.com/en-us/previous-versions/dynamicsnav-2009/dd355272(v=nav.60)?redirectedfrom=MSDN\">With RDLC Reports, we have the possibility to use this code to not print 0 values in our reports</a>.</p>\n<p><code>Public Function BlankZero(ByVal Value As Decimal)<br />\n     if Value = 0 then<br />\n         Return \"\"<br />\n     end if<br />\n     Return Value<br />\nEnd Function</code></p>\n<p>BlankZero in Word Reports</p>\n<p>So far I have not discovered any possibility to implement something similar in the Word layout itself. But with little manual work we can make sure that the desired value is already passed in the dataset of the .al file. Our big advantage is that we don’t have to touch the layout at all and our changes are easily tracable.</p>\n<p>Example: Regular Sales Invoice</p>\n<p>Let us first look at a posted sales invoice. This invoice contains a 0 price (“Unit Price Excl. VAT”). </p>\n<p>If we print out this invoice, we see that a value of 0.00 is displayed as “Unit Price Excl. VAT”. Our customer does not want “0.00” to be printed, but simply left “empty”. At this point, let’s neglect the question of whether this makes sense. This example is for demonstration purposes only.</p>\n<p>The Word layout belonging to the sales invoice looks like shown in the following screenshot. The field “UnitPrice” is printed from the dataset.</p>\n<p>In the dataset, the field is transferred as follows:</p>\n<p>In fact, it is not the UnitPrice itself that is transferred here, but the “FormattedUnitPrice”. Now we could look at the procedure in which the UnitPrice is formatted, put our dirty fingers inside and somehow try to change the formatting from there.</p>\n<p>But we don’t want to do that because it’s too complicated. Instead, we’d like a “general” approach. We decide to take the already formatted value “FormattedUnitPrice” and throw it into our own procedure.</p>\n<p>Example: Sales Invoice with BlankZero</p>\n<p>For this purpose we create a new codeunit “Report Document Mgt”. Why do we create our own codeunit and do not create our funny procedure in the report? Because it is very likely that we want to use the function in other reports as well.</p>\n<p>In our codeunit we add two procedures:</p>\n<p>BlankZero(Number. Decimal): Text<br />\nBlankZeroFormatted(NumberFormatted: Text): Text</p>\n<p>We can use the BlankZero procedure if we have a numeric value. It checks whether the value is not equal to 0. If the value is not 0, it is formatted, otherwise we get an empty string back.</p>\n<p>Our second procedure BlankZeroFormatted on the other hand receives a formatted text, in our case “NumberFormatted”. It tries to convert the text to an integer. If this works and the value is 0, it returns an empty string.</p>\n<p>In our report we create a global variable “ReportDocumentMgt” for our codeunit.</p>\n<p>We comment out this original line in the dataset:</p>\n<p><code>column(UnitPrice; FormattedUnitPrice)</code></p>\n<p>…and replace it with this line:</p>\n<p><code>column(UnitPrice; ReportDocumentMgt.BlankZeroFormatted(FormattedUnitPrice))</code></p>\n<p>The result of this witchcraft is that nothing is printed in our invoice at “Unit Price Excl. VAT” if the value is 0.</p>\n<p>If, on the other hand, the value is not null, it will be printed in the usual way:</p>\n<p>I hope this helps some of you. To be honest, I don’t know if there is perhaps a simpler and more sensible method to not print zero values in Word Reports. Therefore I am happy to receive suggestions.</p>\n<p>If you are wondering where I get the Word layouts and the .al files for the reports, take a look at this post:<a href=\"/2019/11/18/adding-a-field-to-a-standard-word-report-in-business-central/\">Adding a Field To a Standard Word Report in Business Central</a></p>\n<p>Have a nice week.</p>\n<p>Keep well!</p>"
+  },
+  {
+    "id": 11557,
+    "parent": 0,
+    "author": "Vijay",
+    "url": "https://demanddynamics.com/microsoft-dynamics-365-erp-implementation-partner/",
+    "date": "2024-06-20 19:35",
+    "content": "<p>Thank you for the detailed guide on adding fields to a Word report in Business Central. Your step-by-step instructions are incredibly helpful for anyone looking to customize standard reports. As a company specializing in Dynamics 365 Business Central implementation, this information is highly relevant and valuable. Your insights into using Visual Studio Code and the various extensions streamline the process, making it accessible even for those new to customizing reports. We appreciate the clarity and thoroughness of your tutorial, which will undoubtedly assist us in delivering enhanced reporting solutions to our clients.</p>"
+  },
+  {
+    "id": 11590,
+    "parent": 11557,
+    "author": "Waldemar Brakowski",
+    "url": "",
+    "date": "2024-06-25 09:06",
+    "content": "<p>Thank you!</p>"
+  },
+  {
+    "id": 12091,
+    "parent": 0,
+    "author": "Syuhadah",
+    "url": "",
+    "date": "2024-08-08 11:21",
+    "content": "<p>Hi Waldemar,<br />\nI&#8217;m trying to follow your steps but stopped at adding the new field in the report. I can&#8217;t find my fields in the XML mapping. </p>\n<p>In my case, I want to add new fields in Purchase &#8211; Order report (Report ID: 1322), then I changed the ID to 50100. However, in the XML Part link only shown 1322 hence I think that&#8217;s why I can&#8217;t find my custom fields. Fyi, I already did the table extension as well. Now I am not sure which part I&#8217;ve missed out. Really appreciate your help. Thank you in advance!</p>"
+  },
+  {
+    "id": 12207,
+    "parent": 0,
+    "author": "Waldemar Brakowski",
+    "url": "",
+    "date": "2024-08-21 10:00",
+    "content": "<p>Hi Syuhadah,<br />\nhave you changed the line in your .al file that links the layout file to your .al file? I am talking about these 2 steps. Maybe you can search for the text and check the steps in the tutorial again. If you have done these 2 steps, the layout file should have the correct XML Part link.</p>\n<p>1)<br />\n&#8220;There is one last thing we have to do. Right now, our new “.al” file is not linked to our new “.docx” layout. So let’s fix it. Change the WordLayout in our “.al” file from this:&#8221;</p>\n<p>2)<br />\n&#8220;Use Ctrl + Shift + B to run the build task. If you do not do this, then our new field in the dataset will not be accessible in our layout:&#8221;</p>\n<p>Hope this helps.<br />\nKind regards</p>"
+  }
+]

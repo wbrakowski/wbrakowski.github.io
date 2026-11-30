@@ -1,0 +1,114 @@
+[
+  {
+    "id": 5330,
+    "parent": 0,
+    "author": "Jeremy Vyska 🎳🧠💡 | 🌈 #MSDYN365BC MVP",
+    "url": "https://twitter.com/JeremyVyska",
+    "date": "2022-08-17 12:55",
+    "content": "<p>From blog post to company policy in 3&#8230; 2&#8230; 1&#8230;</p>\n<p>🥰  Thanks, this is great!</p>"
+  },
+  {
+    "id": 5335,
+    "parent": 0,
+    "author": "Luc Van Dyck 🇧🇪 🇺🇦",
+    "url": "https://twitter.com/luc_vandyck",
+    "date": "2022-08-17 13:00",
+    "content": "<p>SortVariables! Sweet 👍</p>"
+  },
+  {
+    "id": 5337,
+    "parent": 0,
+    "author": "MECA",
+    "url": "https://twitter.com/MECANAV",
+    "date": "2022-08-17 13:05",
+    "content": "<p>We use it already, just the &#8220;run on it&#8221; &#8211; extension looks great.<br />\nThank you for the great post!</p>"
+  },
+  {
+    "id": 5578,
+    "parent": 0,
+    "author": "MECA",
+    "url": "https://twitter.com/MECANAV",
+    "date": "2022-08-17 13:08",
+    "content": "<p>We created a vscode account and added necessary (company) settings and extensions to it. So, if a new developer joins he just needs to login sync the settings, logout and voila &#8230; everything prepared for the start.</p>"
+  },
+  {
+    "id": 5576,
+    "parent": 0,
+    "author": "Waldemar Brakowski",
+    "url": "https://twitter.com/wbrakowski365",
+    "date": "2022-08-17 13:38",
+    "content": "<p>Sounds good 🙂</p>"
+  },
+  {
+    "id": 5571,
+    "parent": 0,
+    "author": "Christian Lenz",
+    "url": "https://twitter.com/Curate_Ideas",
+    "date": "2022-08-25 09:40",
+    "content": "<p>This is great! </p>\n<p>Do I miss something after installing &#8220;RunItOn&#8221;? There&#8217;s no execution. If I run it from command pallet I get an error:</p>"
+  },
+  {
+    "id": 5572,
+    "parent": 0,
+    "author": "Christian Lenz",
+    "url": "https://twitter.com/Curate_Ideas",
+    "date": "2022-08-25 09:53",
+    "content": "<p>Do you use it in the user settings of each developer or in the workspace settings of each project to enforce the policy?</p>"
+  },
+  {
+    "id": 5577,
+    "parent": 0,
+    "author": "Waldemar Brakowski",
+    "url": "https://twitter.com/wbrakowski365",
+    "date": "2022-08-25 15:14",
+    "content": "<p>I get the same error when trying to run it from the command pallete. Is AZ AL DevTools installed? Did you add this code in your settings.json?</p>"
+  },
+  {
+    "id": 5579,
+    "parent": 0,
+    "author": "Christian Lenz",
+    "url": "https://twitter.com/Curate_Ideas",
+    "date": "2022-08-25 16:30",
+    "content": "<p>Yes and yes. I double checked the settings. There were some glitches with indentation and comma. Now it works as described.</p>"
+  },
+  {
+    "id": 5580,
+    "parent": 0,
+    "author": "Christian Lenz",
+    "url": "https://twitter.com/Curate_Ideas",
+    "date": "2022-08-25 16:31",
+    "content": "<p>Is it intended that once you hit &#8220;Save&#8221; and all fixes were applied, you have to hit &#8220;Save&#8221; again to save the fixes?</p>"
+  },
+  {
+    "id": 5617,
+    "parent": 0,
+    "author": "Morten Seifert",
+    "url": "https://twitter.com/mortenseifert",
+    "date": "2022-08-26 18:04",
+    "content": "<p>Good point. I would put it in the project. If you have just one person with different settings your git history will be a mess.<br />\nAlso you can add the setting and perform the task i  one PR.</p>"
+  },
+  {
+    "id": 5683,
+    "parent": 0,
+    "author": "Manish Kutar",
+    "url": "",
+    "date": "2022-08-29 12:01",
+    "content": "<p>Great post and good for adapting this method.</p>"
+  },
+  {
+    "id": 8524,
+    "parent": 0,
+    "author": "Dominykas",
+    "url": "",
+    "date": "2023-06-13 11:04",
+    "content": "<p>Hi! Is it possible to modify RunEditorCodeCleanup command of the AZ Al Dev Tools Extension? For my type of work I do not need some of these commands being execute.</p>"
+  },
+  {
+    "id": 8525,
+    "parent": 8524,
+    "author": "Waldemar Brakowski",
+    "url": "",
+    "date": "2023-06-13 12:18",
+    "content": "<p>Yes. You can do that in your user settings in VS Code:<br />\n&#8211; Open VS Code<br />\n&#8211; Hit F1 (Command Palette)<br />\n&#8211; Type in &#8220;Preferences: Open User Settings (JSON)<br />\n&#8211; Change the values for the setting &#8220;alOutline.codeCleanupActions&#8221;</p>"
+  }
+]

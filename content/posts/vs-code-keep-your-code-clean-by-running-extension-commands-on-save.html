@@ -1,0 +1,68 @@
+---
+title: "VS Code: Keep Your Code Clean by Running Extension Commands on Save"
+date: 2022-08-17T12:48:17
+lastmod: 2022-08-17T12:49:32
+slug: "vs-code-keep-your-code-clean-by-running-extension-commands-on-save"
+url: "/2022/08/17/vs-code-keep-your-code-clean-by-running-extension-commands-on-save/"
+wpid: 1567
+description: "There are many VS Code Extensions that make our lives as developers easier. If I think of the AL programming language, for example, they help us with the following things: Replace missing brackets Correct the casing of words Sort fields in tables …and the list could go on forever. That’s why I thought a while…"
+category: ["AL","VS Code Extensions","VS Code Tips & Tricks"]
+tag: ["AL","Extensions","VS Code"]
+---
+<p>There are many VS Code Extensions that make our lives as developers easier. If I think of the AL programming language, for example, they help us with the following things:</p>
+
+
+
+<ul class="wp-block-list"><li> Replace missing brackets </li><li> Correct the casing of words  </li><li> Sort fields in tables </li><li>  …and the list could go on forever. </li></ul>
+
+
+
+<p>That&#8217;s why I thought a while back that it would actually be cool to automatically execute a few of these commands when I save a file in Visual Studio Code. The VS Code Extension <a href="https://marketplace.visualstudio.com/items?itemName=andrzejzwierzchowski.al-code-outline">AZ AL Dev Tools</a> for example has a setting &#8220;alOutline.codeActionsOnSave&#8221; which allows us to define a few commands. </p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2022/08/image-2.png" alt="" width="536" height="201" class="wp-image-1573" loading="lazy" /></figure>
+
+
+
+<p>That was a good start, but I wanted to be able to use similar functionality for other extensions. So I went searching and found a cool VS Code extension that helped me do that:  <a href="https://marketplace.visualstudio.com/items?itemName=fsevenm.run-it-on">Run It On</a> </p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2022/08/image.png" alt="" width="864" height="339" class="wp-image-1571" loading="lazy" /></figure>
+
+
+
+<p>After installing the extension, open your &#8220;User Settings&#8221; via the Command Palette:</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2022/08/image-3.png" alt="" width="231" height="58" class="wp-image-1574" loading="lazy" /></figure>
+
+
+
+<p>And enter this code here:</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2022/08/image-4.png" alt="" width="422" height="139" class="wp-image-1575" loading="lazy" /></figure>
+
+
+
+<p>Match defines for which files in Visual Studio Code the command should be executed. The command at &#8220;cmd&#8221; is interesting for you here. There you enter the command of the extension that should be executed. You can find the command by looking in the &#8220;Feature Contributions&#8221; of the extension:</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2022/08/image-6.png" alt="" width="753" height="554" class="wp-image-1577" loading="lazy" /></figure>
+
+
+
+<p>In the example I have chosen the RunEditorCodeCleanup command of the AZ Al Dev Tools Extension, which in turn executes these commands:</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2022/08/image-5.png" alt="" width="259" height="150" class="wp-image-1576" loading="lazy" /></figure>
+
+
+
+<p>Maybe it is also useful for one of you. Have fun with it 😉</p>

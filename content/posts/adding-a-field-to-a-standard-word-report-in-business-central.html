@@ -1,0 +1,420 @@
+---
+title: "Add Fields to a Word Report in Business Central"
+date: 2019-11-18T07:30:04
+lastmod: 2022-04-13T09:38:51
+slug: "adding-a-field-to-a-standard-word-report-in-business-central"
+url: "/2019/11/18/adding-a-field-to-a-standard-word-report-in-business-central/"
+wpid: 199
+description: "Well, how do I…where is the… alright, I will checkout a tutorial first. This was my reaction when someone asked me to add fields to a Word Report and I opened a Microsoft Word layout for the first time. What You Will Learn In this post you will learn how to add a field to…"
+category: ["Business Central","Microsoft Word"]
+tag: ["ALRunner","AZ AL Dev Tools","Business Central","CRS AL Language Extension","Extension","Microsoft Word","Report Design","Visual Studio Code"]
+---
+<p>Well, how do I&#8230;where is the&#8230; alright, I will checkout a tutorial first. This was my reaction when someone asked me to add fields to a Word Report and I opened a Microsoft Word layout for the first time.</p>
+
+
+
+<h2 class="wp-block-heading">What You Will Learn</h2>
+
+
+
+<p>In this post you will learn how to add a field to an already existing standard report invoice in Visual Studio Code. My examples are done in a docker container with Business Central 15.</p>
+
+
+
+<p><strong>Update 13.11.2020</strong>: The approach taken in this tutorial is still valid and can also be used for RDLC reports, except of step 5.</p>
+
+
+
+<p>I assume that you already have set up an environment with business central. You will also need the extensions <a href="https://marketplace.visualstudio.com/items?itemName=andrzejzwierzchowski.al-code-outline">AZ AL Dev Tools/AL Code Outline</a> by Andrzej Zwierzchowski and <a href="https://marketplace.visualstudio.com/items?itemName=tfenster.alrunner">ALRunner</a> by Tobias Fenster. Having installed  <a href="https://marketplace.visualstudio.com/items?itemName=waldo.crs-al-language-extension">Waldo&#8217;s  CRS AL Language Extension</a> is optional but also recommended. </p>
+
+
+
+<h2 class="wp-block-heading">What We Will Do</h2>
+
+
+
+<p>Basically we need to take these steps to accomplish our goal:</p>
+
+
+
+<ol class="wp-block-list"><li>Create a new A/L Project with our running sandbox</li><li>Copy standard report to a new number and name</li><li>Add a new column to the dataset</li><li>Include layout in the project</li><li>Add the new field in the layout</li><li>Publish report</li><li>Enjoy</li></ol>
+
+
+
+<h2 class="wp-block-heading">1. Create a new A/L Project with our running sandbox</h2>
+
+
+
+<p>First, we need to create a new A/L Project in Visual Studio Code. If you have not setup a running sandbox container yet, you can checkout <a href="https://docs.microsoft.com/en-us/dynamics365/business-central/dev-itpro/developer/devenv-get-started">this post</a>. For the next steps, I will assume that you have a running container and already downloaded the symbols.</p>
+
+
+
+<p>It is also a good idea to set &#8220;launchBrowser&#8221; in your &#8220;launch.json&#8221; to &#8220;false&#8221;.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2019/11/image-44.png" alt="" width="329" height="297" class="wp-image-365" loading="lazy" /></figure>
+
+
+
+<h2 class="wp-block-heading">2. Copy Standard Report To a New Number and Name</h2>
+
+
+
+<p>We use the AZ AL Dev Tools to open the base application in the AL Object Browser. Rightclick on the Base Application and select &#8220;Open in AL Object Browser&#8221;.</p>
+
+
+
+<p><strong>Update 13.11.2020: </strong> You do not have to use the right click anymore. Just left click on the Base Application once.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2019/11/image-3.png" alt="" width="463" height="463" class="wp-image-317" loading="lazy" /></figure>
+
+
+
+<p>This window will show up:</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2019/11/image-4.png" alt="" width="601" height="540" class="wp-image-318" loading="lazy" /></figure>
+
+
+
+<p>Select the object type &#8220;Reports&#8221; and search for ID &#8220;1306&#8221;.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2019/11/image-5.png" alt="" width="641" height="393" class="wp-image-319" loading="lazy" /></figure>
+
+
+
+<ul class="wp-block-list"><li>Right click the result. Select &#8220;Go to definition&#8221;.</li></ul>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2019/11/image-6.png" alt="" width="559" height="287" class="wp-image-320" loading="lazy" /></figure>
+
+
+
+<ul class="wp-block-list"><li>Use Ctrl + A to select the whole file text. Copy it.</li></ul>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2019/11/image-7.png" alt="" width="488" height="354" class="wp-image-321" loading="lazy" /></figure>
+
+
+
+<p>Right click in the empty space below your last file. Select &#8220;New File&#8221;.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2019/11/image-8.png" alt="" width="349" height="591" class="wp-image-322" loading="lazy" /></figure>
+
+
+
+<p>I will call my file &#8220;StandardSalesInvoiceCopy.al&#8221;.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2019/11/image-9.png" alt="" width="324" height="371" class="wp-image-323" loading="lazy" /></figure>
+
+
+
+<p>Open the created file. Paste the copied text from the standard report into the blank file. If you now hover over the first line, you will see this error:</p>
+
+
+
+<p>&#8220;An application object of type &#8216;Report&#8217; with name &#8216;Standard Sales &#8211; Invoice&#8217; is already declared&#8221;.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2019/11/image-11.png" alt="" width="716" height="158" class="wp-image-325" loading="lazy" /></figure>
+
+
+
+<p>That is because we are using the same name and ID as the standard report. So let&#8217;s change the ID to 50100 and the name to &#8220;Standard Sales &#8211; Invoice Copy&#8221;.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2019/11/image-10.png" alt="" width="921" height="454" class="wp-image-324" loading="lazy" /></figure>
+
+
+
+<p>This step is optional. We are all good people. So let&#8217;s stick to the file naming conventions.  <a href="https://marketplace.visualstudio.com/items?itemName=waldo.crs-al-language-extension">Waldo&#8217;s  CRS AL Language Extension</a> has a wonderful renaming feature. Press Ctrl + Shift + P. Search for CRS: Rename &#8211; Current File. Rename the file and checkout the result:</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2019/11/image-12.png" alt="" width="924" height="363" class="wp-image-326" loading="lazy" /></figure>
+
+
+
+<p><strong>Update 25.04.2020</strong>: We could also have used the Reorganizing functionality of the CRS Language Extension. This would have created a separate folder for our report file. If you want to find out more about the CRS Language Extension and its useful features, you can read more <a href="/2020/02/10/boost-your-productivity-with-al-bc-crs-language-extension/">here</a>.</p>
+
+
+
+<h2 class="wp-block-heading">3. Add New Column To the Dataset</h2>
+
+
+
+<p>Uh yes. The fun part starts here. Our next step is to include our new field in the dataset. We want to see the field &#8220;VAT Bus. Posting Group&#8221; in our invoice. Not the regular customer requirement, but let&#8217;s go with it for demonstration purposes.</p>
+
+
+
+<p>Navigate to the last dataset column of the header and place your new field below it. You can use the &#8220;Add multiple fields&#8221; feature from the dev tools in order to add &#8220;the VAT Bus. Posting Group&#8221; to the dataset.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2019/11/image-13.png" alt="" width="857" height="591" class="wp-image-329" loading="lazy" /></figure>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2019/11/image-14.png" alt="" width="465" height="91" class="wp-image-330" loading="lazy" /></figure>
+
+
+
+<p>Why add the column after the last one? We place it below the last one because it is easier to see later that this field is a customization. If you always place your new code &#8220;somewhere&#8221; in the middle of already existing code and other people do it as well, you get some good old coleslaw. Coleslaw not good for developers. It should be easy to see what is the standard code and what is customization code.</p>
+
+
+
+<p>Long talk, no walk. Here is where we are now:</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2019/11/image-15.png" alt="" width="908" height="608" class="wp-image-331" loading="lazy" /></figure>
+
+
+
+<h2 class="wp-block-heading">4. Include Layout in The Project</h2>
+
+
+
+<p>So far we have only been working with the .al file of our report. But our report does not only consist of an &#8220;.al&#8221; file. It also needs a &#8220;.docx&#8221; file if we want to &#8220;see something&#8221;. So let&#8217;s go get the layout.</p>
+
+
+
+<p>Open your sandbox in the web client. Search for &#8220;Custom Report Layouts&#8221;. You can use the reading glass or ALT + Q to search:</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2019/11/image-18-1024x240.png" alt="" width="1024" height="240" class="wp-image-335" loading="lazy" /></figure>
+
+
+
+<p>Search for Report ID 1306.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2019/11/image-19.png" alt="" width="961" height="606" class="wp-image-336" loading="lazy" /></figure>
+
+
+
+<p>Select the first report. Click on &#8220;Layout&#8221; -&gt; &#8220;Export Layout&#8221; to export the Word layout.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2019/11/image-20.png" alt="" width="977" height="619" class="wp-image-337" loading="lazy" /></figure>
+
+
+
+<p><strong>Update 25.04.2020</strong>: If you cannot find your report in the Custom Report Layouts, you can create a new record by clicking &#8220;New&#8221; and filling out the necessary fields. It is also possible to export RDL layouts &#8211; just in case you were confused that you can only see Word layouts in this screenshot.</p>
+
+
+
+<p>Navigate to the folder of the downloaded file.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2019/11/image-21-767x1024.png" alt="" width="767" height="1024" class="wp-image-338" loading="lazy" /></figure>
+
+
+
+<p>Drag and drop the file from the Windows Explorer to your Visual Studio Code Project:</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2019/11/image-22.png" alt="" width="1007" height="682" class="wp-image-339" loading="lazy" /></figure>
+
+
+
+<p>Yes. We are getting forward. This is where we are now:</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2019/11/image-24.png" alt="" width="336" height="345" class="wp-image-341" loading="lazy" /></figure>
+
+
+
+<p>Right click on your al file. Choose &#8220;Rename&#8221;. Copy the file name except the file ending (.al).</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2019/11/image-25.png" alt="" width="375" height="589" class="wp-image-342" loading="lazy" /></figure>
+
+
+
+<p>Use the copied file name to rename the downloaded layout:</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2019/11/image-26.png" alt="" width="300" height="335" class="wp-image-343" loading="lazy" /></figure>
+
+
+
+<p>There is one last thing we have to do. Right now, our new &#8220;.al&#8221; file is not linked to our new &#8220;.docx&#8221; layout. So let&#8217;s fix it. Change the WordLayout in our &#8220;.al&#8221; file from this:</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2019/11/image-27-1024x318.png" alt="" width="1024" height="318" class="wp-image-344" loading="lazy" /></figure>
+
+
+
+<p>&#8230; to this:</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2019/11/image-28.png" alt="" width="946" height="349" class="wp-image-345" loading="lazy" /></figure>
+
+
+
+<p>Use Ctrl + Shift + B to run the build task. If you do not do this, then our new field in the dataset will not be accessible in our layout:</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2019/11/image-29.png" alt="" width="463" height="346" class="wp-image-346" loading="lazy" /></figure>
+
+
+
+<h2 class="wp-block-heading">5. Add New Field in the Layout</h2>
+
+
+
+<p>Do you smell the finish already? We are almost there. Our field is included in the dataset. Microsoft Word is already waiting for us. If you have never made changes to a word layout yet, be ready for a little surprise. </p>
+
+
+
+<p>Right click on the &#8220;.docx&#8221; file and select &#8220;Open Externally&#8221;.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2019/11/image-30.png" alt="" width="507" height="400" class="wp-image-347" loading="lazy" /></figure>
+
+
+
+<p>Microsoft Word launches. Activate the showing of paragraphs. This will make it easier to find spots where we can insert text:</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2019/11/image-35.png" alt="" width="1021" height="258" class="wp-image-353" loading="lazy" /></figure>
+
+
+
+<p>Check if you can see the Developer Tab.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2019/11/image-31.png" alt="" width="950" height="180" class="wp-image-348" loading="lazy" /></figure>
+
+
+
+<p>If not, you are doomed. No, just kidding. You can make it visible by <a href="/2019/09/16/show-developer-tab-in-microsoft-word/">following the steps in this tutorial</a>. </p>
+
+
+
+<p>Navigate to your &#8220;Developer&#8221; tab and open the XML Mapping Pane.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2019/11/image-32.png" alt="" width="952" height="169" class="wp-image-350" loading="lazy" /></figure>
+
+
+
+<p>Find the report XML part.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2019/11/image-33.png" alt="" width="463" height="251" class="wp-image-351" loading="lazy" /></figure>
+
+
+
+<p>Search for our &#8220;VAT Bus Posting Group&#8221; field below the &#8220;Header&#8221; DataItem :</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2019/11/image-34.png" alt="" width="324" height="647" class="wp-image-352" loading="lazy" /></figure>
+
+
+
+<p>Click in the space where we want to add our new field. We want it below the Work description:</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2019/11/image-38-1024x551.png" alt="" width="1024" height="551" class="wp-image-356" loading="lazy" /></figure>
+
+
+
+<p>Right click on our VATBusPostingGroup. Select &#8220;Insert Content Control&#8221; -&gt; &#8220;Plain Text&#8221;.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2019/11/image-37.png" alt="" width="424" height="219" class="wp-image-355" loading="lazy" /></figure>
+
+
+
+<p>Result:</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2019/11/image-39-1024x576.png" alt="" width="1024" height="576" class="wp-image-357" loading="lazy" /></figure>
+
+
+
+<p>Save and close the file.</p>
+
+
+
+<h2 class="wp-block-heading">6. Publish Report</h2>
+
+
+
+<p>Now start your project without debugging (Ctrl + F5) to publish the report:</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2019/11/image-40.png" alt="" width="468" height="339" class="wp-image-359" loading="lazy" /></figure>
+
+
+
+<p>If you have specified in your launch file to launch the browser, ignore the now opened browser.</p>
+
+
+
+<p>Go to the first line of your report .al file. Run the selection with &#8220;Alt + R&#8221;. This will run the report in your sandbox:</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2019/11/image-41.png" alt="" width="958" height="244" class="wp-image-360" loading="lazy" /></figure>
+
+
+
+<p>Filter for a &#8220;Posted Sales Invoice&#8221; No. and click &#8220;Preview&#8221;:</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2019/11/image-42.png" alt="" width="625" height="845" class="wp-image-361" loading="lazy" /></figure>
+
+
+
+<h2 class="wp-block-heading">7. Enjoy!</h2>
+
+
+
+<p>This is our result. Our field &#8220;VAT Bus. Posting Group&#8221; is being printed:</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2019/11/image-43.png" alt="" width="585" height="498" class="wp-image-362" loading="lazy" /></figure>
+
+
+
+<p>Congratulations. Have a nice week 🙂</p>

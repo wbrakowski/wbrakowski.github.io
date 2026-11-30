@@ -1,0 +1,188 @@
+---
+title: "Boost Your Productivity with AL/BC  – AL Variable Helper"
+date: 2019-12-23T07:30:46
+lastmod: 2022-04-13T09:38:13
+slug: "boost-your-productivity-with-al-bc-al-variable-helper"
+url: "/2019/12/23/boost-your-productivity-with-al-bc-al-variable-helper/"
+wpid: 384
+description: "This is the first post of the blog post series “Boost Your Productivity with AL and Business Central”. If you want to know more about what this series is about and why I created it, you can checkout this post. Today’s post will feature the AL Variable Helper by Rasmus Aaen. According to his own…"
+category: ["AL","VS Code Extensions","VS Code Tips & Tricks"]
+tag: ["AL","AL Variable Helper","Business Central","Extension","Fix Keyword Casing","Sort","Tips","Tricks","Variables","Visual Studio Code"]
+---
+<p>This is the first post of the blog post series &#8220;Boost Your Productivity with AL and Business Central&#8221;. If you want to know more about what this series is about and why I created it, you can checkout <a href="/?p=390">this post</a>. Today&#8217;s post will feature the  <a href="https://marketplace.visualstudio.com/items?itemName=rasmus.al-var-helper">AL Variable Helper by Rasmus Aaen</a>. According to his own readme file, it provides the following features:</p>
+
+
+
+<ul class="wp-block-list"><li>Easy variable assignment</li><li>Go to global/local variables &#8211; like in the C/SIDE environment.</li><li>Sort Variables</li><li>Fix keyword casing</li></ul>
+
+
+
+<p>Let&#8217;s checkout what it does. </p>
+
+
+
+<h2 class="wp-block-heading">Easy Variable Assignment</h2>
+
+
+
+<p>Coming from C/SIDE, you are probably used to using a separate window to declare local or global variables. It is a bit different in AL. Like in most other languages that I know, you instead declare your variables in the code.</p>
+
+
+
+<p>The var section of a procedure or trigger is used for this purpose:</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2019/12/image-1.png" alt="" width="552" height="117" class="wp-image-399" loading="lazy" /></figure>
+
+
+
+<p>Unfortunately, there is no standard functionality to declare a record variable in a fast way. AL Variable Helper is your fellow friend in this situation. It comes with a snippet to declare record variables easily. </p>
+
+
+
+<p>By simply typing &#8220;Re&#8221; and using the Record snippet, you can easily declare a record variable. Alternatively, you can also type &#8220;tr&#8221; (abbreviation for trecord snippet).</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2019/12/image-2.png" alt="" width="550" height="126" class="wp-image-400" loading="lazy" /></figure>
+
+
+
+<p>Just type &#8220;Re&#8221;, take the first value by pressing &#8220;TAB. Notice that some words have a light grey background. The words with the light grey background (&#8220;v&#8221; and &#8220;temporary&#8221;) indicate that you can jump to these positions by using &#8220;TAB&#8221;.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2019/12/image-3.png" alt="" width="567" height="132" class="wp-image-401" loading="lazy" /></figure>
+
+
+
+<p>Now press Ctrl + Space to get the list of records that you can declare. Start typing and choose your record.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2019/12/image-4.png" alt="" width="557" height="122" class="wp-image-402" loading="lazy" /></figure>
+
+
+
+<p>Press &#8220;TAB&#8221; again. Remove the block &#8220;temporary&#8221; if not need. </p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2019/12/image-5.png" alt="" width="577" height="124" class="wp-image-403" loading="lazy" /></figure>
+
+
+
+<p>One more time &#8220;TAB&#8221;. You will jump to the next position of the snippet. Press Ctrl + Space to see what you can do here:</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2019/12/image-6.png" alt="" width="556" height="123" class="wp-image-404" loading="lazy" /></figure>
+
+
+
+<p>Select full to get the full variable name. </p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2019/12/image-7.png" alt="" width="572" height="123" class="wp-image-405" loading="lazy" /></figure>
+
+
+
+<p>You might notice, that I did something stupid. I declared the variable SalesHeader twice. Please do not be as stupid as I was when creating this example. 😉</p>
+
+
+
+<h2 class="wp-block-heading">Go to Global/Local Variables </h2>
+
+
+
+<p>This one is pretty easy. Instead of having a separate window for declaring local and global variables like in C/AL, in AL we declare variables in code. This happens in sections marked as &#8220;var&#8221;. </p>
+
+
+
+<p>AL Variable Helper comes with a shortcut to jump to these sections.</p>
+
+
+
+<p>If you use the shortcut Ctrl + Shift + P and type al var, you can see the list of available commands provided by the AL Var Helper.</p>
+
+
+
+<p>As you can see, the shortcut Ctrl + G is used to jump to the global variables and the shortcut Ctrl + L to jump to the local variables.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2019/12/image-9.png" alt="" width="655" height="206" class="wp-image-408" loading="lazy" /></figure>
+
+
+
+<h2 class="wp-block-heading">Sort Variables</h2>
+
+
+
+<p>I do not know how you feel about it, but I like to keep my workspaces tidy. AL Var Helper offers a wonderful feature to help you keep your workspace tidy: &#8220;Sort Variables&#8221;. </p>
+
+
+
+<p>What does it do? It sortes the variables declared in your var section &#8211; by type and by name. So if you have declared variables like this:</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2019/12/image-10.png" alt="" width="343" height="150" class="wp-image-409" loading="lazy" /></figure>
+
+
+
+<p>&#8230;and use Sort Variables, this will be the result:</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2019/12/image-11.png" alt="" width="574" height="222" class="wp-image-410" loading="lazy" /></figure>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2019/12/image-12.png" alt="" width="320" height="155" class="wp-image-411" loading="lazy" /></figure>
+
+
+
+<p>How cool is that? The feature does not come with a standard shortcut. This is why I assigned my own shortcut to it (NumPad3).</p>
+
+
+
+<h2 class="wp-block-heading">Fix Keyword Casing</h2>
+
+
+
+<p>
+
+One of the things that changed with al is the casing of keywords. Keywords that &#8220;IF&#8221;, &#8220;BEGIN&#8221;, &#8220;END&#8221; used to be written in capital letters. With AL they are now written in small letters.
+
+</p>
+
+
+
+<p>You might run into situations, where you want to copy C/AL code to your new AL Project. To avoid having a wild mix between writing your keywords in small letters AND in big letters like in this example&#8230;</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2019/12/image-13.png" alt="" width="297" height="207" class="wp-image-412" loading="lazy" /></figure>
+
+
+
+<p>&#8230;you can use the &#8220;Fix Casing&#8221; feature of AL Variable Helper to help you out in this situation.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2019/12/image-14.png" alt="" width="562" height="326" class="wp-image-413" loading="lazy" /></figure>
+
+
+
+<p>Works like a charm.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2019/12/image-15.png" alt="" width="305" height="215" class="wp-image-414" loading="lazy" /></figure>
+
+
+
+<p>Have a nice week. 🙂</p>

@@ -1,0 +1,107 @@
+---
+title: "Show Microsoft Translations in VS Code"
+date: 2021-05-18T13:56:44
+lastmod: 2022-04-13T09:33:41
+slug: "show-microsoft-translations-in-vs-code"
+url: "/2021/05/18/show-microsoft-translations-in-vs-code/"
+wpid: 1377
+description: "This post is especially interesting for the people whose native language is not English. Do you know the feeling? You are looking at the source code of some .al object and you come across a field name that means absolutely nothing to you. It would be helpful for you if you could see the translation…"
+category: ["AL","AL Navigator","VS Code Extensions","VS Code Tips & Tricks"]
+---
+<p>This post is especially interesting for the people whose native language is not English. Do you know the feeling? You are looking at the source code of some .al object and you come across a field name that means absolutely nothing to you. It would be helpful for you if you could see the translation of this field name into your native language. Often this is already sufficient. In the old C/SIDE client we had the field &#8220;Caption&#8221; in the table designer to see the translation.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2021/05/image.png" alt="" width="644" height="408" class="wp-image-1378" loading="lazy" /></figure>
+
+
+
+<h2 class="wp-block-heading">AL Navigator: Open/Show Microsoft Translation</h2>
+
+
+
+<p>To bring the functionality back to you a bit, I added four new commands to my Visual Studio Code Extension <a href="https://marketplace.visualstudio.com/items?itemName=wbrakowski.al-navigator">AL Navigator</a>:</p>
+
+
+
+<ul class="wp-block-list"><li>Show Microsoft Translation (English -> Target Language)</li><li>Show Microsoft Translation (Target Language -> English)</li><li>Open Microsoft Translation (English -> Target Language)</li><li>Open Microsoft Translation (Target Language -> English)</li></ul>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2021/05/image-1.png" alt="" width="507" height="124" class="wp-image-1379" loading="lazy" /></figure>
+
+
+
+<p>Since pictures and videos are worth a thousand words, check out my examples below.</p>
+
+
+
+<h3 class="wp-block-heading">Show Microsoft Translation (English -> Target Language)</h3>
+
+
+
+<p>I am in the table &#8220;Sales Header&#8221; and would like to display the translation of &#8220;Sell-to Customer No.&#8221;. To do this, I highlight the field name and execute the command &#8220;AL Navigator: Show Microsoft Translation (English -> Target Language). The translation is then displayed with a small information message at the bottom of the screen, in this case in German.</p>
+
+
+
+<figure class="wp-block-image"><img src="https://github.com/wbrakowski/AL-Navigator/blob/master/resources/ShowTargetTranslation.gif?raw=true" alt="ShowTargetTranslation.gif" loading="lazy" /></figure>
+
+
+
+<h3 class="wp-block-heading">Show Microsoft Translation (Target Language -> English)</h3>
+
+
+
+<p>If, on the other hand, I know the name in the target language and want to have it translated into English, I execute the command &#8220;AL Navigator: Show Microsoft Translation (Target Language -> English)&#8221;. In the following example, I translate &#8220;Artikelnr.&#8221; (Item No.).</p>
+
+
+
+<figure class="wp-block-image"><img src="https://github.com/wbrakowski/AL-Navigator/blob/master/resources/ShowEnglishTranslation.gif?raw=true" alt="ShowEnglishTranslation.gif" loading="lazy" /></figure>
+
+
+
+<h3 class="wp-block-heading">Open Microsoft Translation (English -> Target Language)</h3>
+
+
+
+<p>When you execute the command &#8220;AL Navigator: Open Microsoft Translation (English -> Target Language)&#8221; a window with the Microsoft translation will be opened in your browser. This allows you to view all translations if there is more than one. In the following example we open the translations of &#8220;Document Type&#8221;.</p>
+
+
+
+<figure class="wp-block-image"><img src="https://github.com/wbrakowski/AL-Navigator/blob/master/resources/OpenTargetTranslation.gif?raw=true" alt="OpenTargetTranslation.gif" loading="lazy" /></figure>
+
+
+
+<h3 class="wp-block-heading">Open Microsoft Translation (Target Language -> English)</h3>
+
+
+
+<p>The same applies again to the translation from your target language into English. In this example we will display the translations of &#8220;Artikelnr.&#8221; (&#8220;Item No.&#8221;).</p>
+
+
+
+<figure class="wp-block-image"><img src="https://github.com/wbrakowski/AL-Navigator/blob/master/resources/OpenEnglishTranslation.gif?raw=true" alt="OpenEnglishTranslation.gif" loading="lazy" /></figure>
+
+
+
+<p>It is not only possible to translate field names with these commands. In principle, you can translate any term that is contained in the Microsoft Dynamics Base app and for which a translation exists in the translation files.</p>
+
+
+
+<p>Of course, the target language can be changed by the user. To do this, open your settings in Visual Studio Code (Ctrl + ,).</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2021/05/image-3.png" alt="" width="301" height="356" class="wp-image-1382" loading="lazy" /></figure>
+
+
+
+<p>Navigate to your Extensions and there to the AL Navigator Configuration. Change the setting &#8220;AL Navigator: Translation Target Language&#8221;.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2021/05/image-2.png" alt="" width="592" height="343" class="wp-image-1381" loading="lazy" /></figure>
+
+
+
+<p>I hope this helps you. Have fun with it.</p>

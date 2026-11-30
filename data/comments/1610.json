@@ -1,0 +1,50 @@
+[
+  {
+    "id": 9893,
+    "parent": 0,
+    "author": "Celicni",
+    "url": "",
+    "date": "2023-11-15 18:56",
+    "content": "<p>Very helpful, thank you for your work!</p>"
+  },
+  {
+    "id": 10424,
+    "parent": 0,
+    "author": "Michael Kyhnel",
+    "url": "",
+    "date": "2024-01-17 18:51",
+    "content": "<p>So used this app a while but today when i needed to copy a standard report it did not work, it ask for the first question but then nothing else comes up</p>\n<p>any sugestions</p>\n<p>Michael</p>"
+  },
+  {
+    "id": 10594,
+    "parent": 0,
+    "author": "Carlos Garcia",
+    "url": "",
+    "date": "2024-02-09 22:26",
+    "content": "<p>Hello<br />\nI downloaded the extension Al Navigator in VS Code and installed in VS Code. I could not see in the AL commands the Al Navigator. What I am missing?</p>"
+  },
+  {
+    "id": 10620,
+    "parent": 10424,
+    "author": "Waldemar Brakowski",
+    "url": "",
+    "date": "2024-02-13 16:21",
+    "content": "<p>Hi Michael,<br />\nsorry to hear that. Are you still facing this problem? Please report issues on <a href=\"https://github.com/wbrakowski/AL-Navigator/issues\" rel=\"nofollow\">github</a>, this way I can track them better.<br />\nThank you. 🙂</p>\n<p>Kind regards</p>"
+  },
+  {
+    "id": 10621,
+    "parent": 10594,
+    "author": "Waldemar Brakowski",
+    "url": "",
+    "date": "2024-02-13 16:22",
+    "content": "<p>Hi Carlos,<br />\nsorry to hear that. Are you still facing this problem? Please report issues on <a href=\"https://github.com/wbrakowski/AL-Navigator/issues\" rel=\"nofollow\">github</a>, this way I can track them better.<br />\nThank you. 🙂</p>\n<p>Kind regards</p>"
+  },
+  {
+    "id": 10622,
+    "parent": 9893,
+    "author": "Waldemar Brakowski",
+    "url": "",
+    "date": "2024-02-13 16:22",
+    "content": "<p>Thank you 🙂</p>"
+  }
+]

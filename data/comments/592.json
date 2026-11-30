@@ -1,0 +1,26 @@
+[
+  {
+    "id": 4012,
+    "parent": 0,
+    "author": "Imanol",
+    "url": "",
+    "date": "2022-05-12 18:31",
+    "content": "<p>Thank you, exactly what I was looking for 😀</p>"
+  },
+  {
+    "id": 6397,
+    "parent": 0,
+    "author": "Timo",
+    "url": "",
+    "date": "2022-10-03 14:37",
+    "content": "<p>Hi, </p>\n<p>Maybe a silly question but what is the definition of &#8220;formatted Unit Price&#8221;?<br />\nIs this a variable in the report being &#8220;text&#8221;? </p>\n<p>Thank you in advance.</p>"
+  },
+  {
+    "id": 6407,
+    "parent": 6397,
+    "author": "Waldemar Brakowski",
+    "url": "",
+    "date": "2022-10-04 10:18",
+    "content": "<p>Hey Timo,</p>\n<p>FormattedUnitPrice is a variable of type text in the report.<br />\nIt is being set in codeunit &#8220;Format Document&#8221; like this:</p>\n<p><code>FormattedUnitPrice := Format(UnitPrice, 0, AutoFormat.ResolveAutoFormat(AutoFormatType::UnitAmountFormat, CurrencyCode));</code></p>\n<p>Hope that helps.</p>"
+  }
+]

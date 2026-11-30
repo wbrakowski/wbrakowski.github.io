@@ -1,0 +1,68 @@
+---
+title: "Automatically Create Procedure Stub / AL Navigator"
+date: 2019-11-04T07:30:20
+lastmod: 2022-04-13T09:39:02
+slug: "create-procedure-stub-for-al-file-with-vs-code-al-navigator"
+url: "/2019/11/04/create-procedure-stub-for-al-file-with-vs-code-al-navigator/"
+wpid: 295
+description: "Last week I added a new feature to my Visual Studio Code Extension AL Navigator that makes it possible to create a procedure stub in AL. If you have not read my post about that extension yet, you can checkout this link. Here is the link to the newest extension on the VS Code Marketplace.…"
+category: ["AL Navigator","VS Code Extensions","VS Code Tips & Tricks"]
+tag: ["AL","AL Navigator","Business Central","Extension","Procedure Stub","Visual Studio Code"]
+---
+<p>Last week I added a new feature to my Visual Studio Code Extension AL Navigator that makes it possible to create a procedure stub in AL. If you have not read my post about that extension yet, you can checkout <a href="/2019/10/28/jump-to-positions-in-al-code-with-al-navigator/">this link</a>. Here is the link to the newest extension on the <a href="https://marketplace.visualstudio.com/items?itemName=wbrakowski.al-navigator">VS Code Marketplace</a>.</p>
+
+
+
+<h2 class="wp-block-heading">What Does It Do?</h2>
+
+
+
+<p>So what does this new feature do? It implements a functionality that I was strongly missing &#8211; detecting a procedure call and automatically creating the stub for it.</p>
+
+
+
+<h2 class="wp-block-heading">When And How To Use It?</h2>
+
+
+
+<p>Sometimes you will have situations, where you are programming something in a trigger or in a function. You already know, that you will split your code up in different functions because otherwise your code will be messy and hard to read. </p>
+
+
+
+<p>You already write your procedure call and are then prompted with an error that the name &#8220;FunctionCall&#8221; does not exist in the current context.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2019/11/image.png" alt="" width="725" height="830" class="wp-image-296" loading="lazy" /></figure>
+
+
+
+<p>I have to admit. When it comes to things like this, I am lazy. I do not want to write the stupid procedure stub if it is already clear what will be in there. We have 3 local variables (a, b, customer) and a procedure name &#8220;ShowExtensionExample&#8221;. This is where the extension comes into play. It provides you the possibility &#8220;Add Procedure Stub&#8221; with a quick fix lamp. This will automatically create the procedure stub in AL for you. If you prefer the keyboard, you can also just use the shortcut &#8220;CTRL&#8221; + &#8220;.&#8221;.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2019/11/image-1.png" alt="" width="567" height="687" class="wp-image-297" loading="lazy" /></figure>
+
+
+
+<p>The procedure stub is now automatically created. It detected the used variables and added a TODO. This is especially cool if you use <a href="https://marketplace.visualstudio.com/items?itemName=Gruntfuggly.todo-tree">Gruntfuggly&#8217;s Todo Tree Extension</a>.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2019/11/image-2-1024x736.png" alt="" width="1024" height="736" class="wp-image-298" loading="lazy" /></figure>
+
+
+
+<p>A few final notes on this extension, what it is able to do now and what it will soon be able to do.</p>
+
+
+
+<h2 class="wp-block-heading">What It Can Do </h2>
+
+
+
+<ul class="wp-block-list"><li>Detect a not existing procedure call in the current file/object</li><li>Create a not existing procedure in the current file/object</li><li>Create a not existing procedure in a another object/file. If we take our example and want to call a not existing procedure in another codeunit, the stub creation is also possible. Something like this:<ul><li><code>OtherCodeunit.ChangeMyIntegerValue(IntegerValue);</code> </li></ul></li><li>Detect local variables and add them to the stub</li><li>Detect global variables and add them into the stub</li><li> Detect the variable type of a return value and create procedure stub properly, something like this:<br><code>LastEntryNo := GetLastEntryNo(); </code> </li><li>Write a TODO in the created stub</li></ul>
+
+
+
+<p>Hope some of you enjoy this new extension feature. Have a nice week!</p>

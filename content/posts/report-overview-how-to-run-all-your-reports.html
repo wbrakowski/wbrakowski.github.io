@@ -1,0 +1,140 @@
+---
+title: "Report Overview – How To Run All Your Reports"
+date: 2020-06-01T09:53:18
+lastmod: 2022-04-13T09:36:06
+slug: "report-overview-how-to-run-all-your-reports"
+url: "/2020/06/01/report-overview-how-to-run-all-your-reports/"
+wpid: 828
+description: "Are you also getting tired of navigating through Business Central to run your reports?Do you want to know which custom reports you created in your extensions and run them easily? Then the Report Overview I created is the cure for your problem. What Is The Report Overview? I created the Report Overview for two reasons:…"
+category: ["AL","BC Apps","Business Central","Microsoft RDLC","Microsoft Word"]
+tag: ["AL","Business Central","Custom Report","Extension","Github","REPORT","Visual Studio Code"]
+---
+<p>Are you also getting tired of navigating through Business Central to run your reports?<br>Do you want to know which custom reports you created in your extensions and run them easily? <br>Then the Report Overview I created is the cure for your problem. </p>
+
+
+
+<h2 class="wp-block-heading">What Is The Report Overview?</h2>
+
+
+<p>I created the Report Overview for two reasons:</p>
+<ul>
+<li>Firstly, I wanted an easy way to run and test reports.</li>
+<li>Secondly, I wanted to open the pages related to my reports so I can create new records.</li>
+</ul>
+<p>As a result, I created an overview that looks like this:</p>
+<p><img src="https://github.com/wbrakowski/Report-Overview/blob/master/resources/ReportOverview.png?raw=true" alt="ReportOverview.png" loading="lazy" /></p>
+
+
+<p>It consists of three areas, which I will explain in the following.</p>
+
+
+
+<h3 class="wp-block-heading">Top Area &#8211; Run Selected Report and Go To Setting/Setup Pages</h3>
+
+
+
+<p>In the top area you can select any report in the field &#8220;Run Report with ID&#8221;.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/05/image-4-1024x143.png" alt="" width="1024" height="143" class="wp-image-831" loading="lazy" /></figure>
+
+
+
+<p>After that, run the selected report via the PageAction &#8220;Report&#8221; -&gt; &#8220;Run Report with ID&#8221;.</p>
+
+
+
+<figure class="wp-block-image"><img src="https://github.com/wbrakowski/Report-Overview/raw/master/resources/Actions1.png" alt="Actions1" loading="lazy" /></figure>
+
+
+
+<p>The PageAction group &#8220;Settings&#8221; takes you to other relevant pages:</p>
+
+
+
+<ul class="wp-block-list"><li>Report Settings</li><li>Report Selection Sales</li><li>Report Selection Purchase</li><li>Company Information</li></ul>
+
+
+
+<figure class="wp-block-image"><img src="https://github.com/wbrakowski/Report-Overview/raw/master/resources/Actions2.png" alt="Actions2" loading="lazy" /></figure>
+
+
+
+<h3 class="wp-block-heading">Middle Area &#8211; Run Custom Reports And Open Report Related Pages</h3>
+
+
+
+<p>In the middle area &#8220;Report Overview&#8221; you will find an overview of your custom reports with these 5 fields:</p>
+
+
+
+<ul class="wp-block-list"><li>Report ID</li><li>Report Caption</li><li>List Page No.</li><li>Card Page No.</li><li>Test Information</li></ul>
+
+
+
+<p>The fields Report ID and Report Caption are filled automatically when the page is opened. Now you might wonder what the other information are for. Good question! </p>
+
+
+
+<p>You can connect your report to a list page via the List Page No. If you then execute the PageAction Manage -&gt; &#8220;Open List Page&#8221;, the corresponding page will be opened. The same principle applies to the Card Page No. This has proven to be very useful for me when I want to create new records for certain reports for testing. The Test Information field allows you to store more information &#8211; possibly something like details about filters or numbers that you would like to test.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/05/image-5-1024x142.png" alt="" width="1024" height="142" class="wp-image-832" loading="lazy" /></figure>
+
+
+
+<p>Here it is also possible to execute the selected report via Manage -&gt; &#8220;Run Selected Report&#8221;. </p>
+
+
+
+<p>PageActions of the middle area:</p>
+
+
+
+<ul class="wp-block-list"><li>Run Selected Report</li><li>Open Card Page</li><li>Open List Page</li></ul>
+
+
+
+<figure class="wp-block-image"><img src="https://github.com/wbrakowski/Report-Overview/raw/master/resources/Actions3.png" alt="Actions3" loading="lazy" /></figure>
+
+
+
+<h3 class="wp-block-heading">Bottom Area &#8211; Run Report Selection Reports And Open Report Related Pages</h3>
+
+
+
+<p>In the lower area &#8220;Report Selections&#8221; you see the most important report selections. For this purpose I use a fixed filter in the background. As in the middle area, the &#8220;List Page No.&#8221; and &#8220;Card Page No.&#8221; Pages link to the reports. But these Pages are assigned automatically!</p>
+
+
+
+<p>For instance, the Card Page No. for the report &#8220;Sales Invoice&#8221; links to the &#8220;Sales Invoice Card&#8221;, the List Page No. for the same report links to the &#8220;Sales Invoices&#8221;. </p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/05/image-6-1024x235.png" alt="" width="1024" height="235" class="wp-image-833" loading="lazy" /></figure>
+
+
+
+<p>PageActions of the bottom area correspond to those of the middle area:</p>
+
+
+
+<ul class="wp-block-list"><li>Run Selected Report</li><li>Open Card Page</li><li>Open List Page</li></ul>
+
+
+
+<figure class="wp-block-image"><img src="https://github.com/wbrakowski/Report-Overview/raw/master/resources/Actions4.png" alt="Actions4" loading="lazy" /></figure>
+
+
+
+<p>Enjoy 🙂</p>
+
+
+
+<h2 class="wp-block-heading">Download of Report Overview</h2>
+
+
+
+<p>All files of this project can be downloaded on github following<a href="https://github.com/wbrakowski/Report-Overview"> this link</a>.</p>

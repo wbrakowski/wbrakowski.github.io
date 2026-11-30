@@ -1,0 +1,168 @@
+---
+title: "Boost Your Productivity with AL/BC – Breadcrumbs"
+date: 2020-02-17T08:00:05
+lastmod: 2022-04-13T09:37:37
+slug: "productivity-breadcrumbs"
+url: "/2020/02/17/productivity-breadcrumbs/"
+wpid: 388
+description: "This post is part of the blog post series “Boost Your Productivity with AL and Business Central”. If you want to know more about what this series is about and why I created it, you can checkout this post. Today we will deal with the breadcrumbs in Visual Studio Code. What Are These Breadcrumbs? Breadcrumbs…"
+category: ["AL","Business Central","VS Code Tips & Tricks"]
+tag: ["AL","Breadcrumbs","Business Central","Navigation","Search","Tips","Tricks","Visual Studio Code"]
+---
+<p>This post is part of the blog post series &#8220;Boost Your Productivity with AL and Business Central&#8221;. If you want to know more about what this series is about and why I created it, you can checkout <a href="/?p=390">this post</a>.   </p>
+
+
+
+<p>Today we will deal with the breadcrumbs in Visual Studio Code.</p>
+
+
+
+<h2 class="wp-block-heading">What Are These Breadcrumbs?</h2>
+
+
+
+<p>Breadcrumbs in Visual Studio allow us to navigate to our symbols or files in a fast way. Pictures speak more than a thousand words, so let&#8217;s take a look at an example. For this I created the table &#8220;MyTable&#8221;.</p>
+
+
+
+<p>When I open the AL file, I see a navigation bar above the code &#8211; these are our breadcrumbs.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/02/image-15.png" alt="" width="780" height="606" class="wp-image-470" loading="lazy" /></figure>
+
+
+
+<p>Please note that they change depending on the cursor position. In the screenshot above, our cursor is on the first line &#8211; therefore we see &#8220;Table 50100 MyTable&#8221; as the last element.</p>
+
+
+
+<p>If we place the cursor under line 7 &#8211; Fields, the breadcrumbs expand:</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/02/image-16.png" alt="" width="778" height="576" class="wp-image-471" loading="lazy" /></figure>
+
+
+
+<p>If we put it at the bottom of the line of the first global variable (24) instead, our breadcrumbs look like this:</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/02/image-17.png" alt="" width="770" height="579" class="wp-image-472" loading="lazy" /></figure>
+
+
+
+<p>So much for the general understanding. Depending on where we are in our file, the breadcrumbs change accordingly.</p>
+
+
+
+<h2 class="wp-block-heading">Use Breadcrumbs To Navigate Through Your File Like a Boss</h2>
+
+
+
+<p>We are programmers. If you&#8217;re even a little bit like me, you don&#8217;t like to click the mouse anywhere. That takes time and requires fine motor skills. So I&#8217;ll tell you a fantastic information: You can activate the breadcrumbs with the shortcut &#8220;Ctrl + Shift + . </p>
+
+
+
+<p>In general the following shortcuts are available for the breadcrumbs. </p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/02/image-18-1024x416.png" alt="" width="1024" height="416" class="wp-image-473" loading="lazy" /></figure>
+
+
+
+<p>With the breadcrumbs you can not only see what is included in a file, but you can also search in it. This makes them a powerful tool in programming. Let&#8217;s examine this with an example.</p>
+
+
+
+<h2 class="wp-block-heading">Examples Where Using Breadcrumbs Is Useful</h2>
+
+
+
+<p>In the next example I have created a copy of the standard sales invoice. We are in the layout of the opened .al file.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/02/image-19-1024x555.png" alt="" width="1024" height="555" class="wp-image-481" loading="lazy" /></figure>
+
+
+
+<h3 class="wp-block-heading">Navigating to the Request Page</h3>
+
+
+
+<p>For our customization we would like to add a new option in the request page. Instead of scrolling through the large file, we simply use the breadcrumbs.</p>
+
+
+
+<p>We place the cursor in the first line of the file, press &#8220;CTRL&#8221; + &#8220;SHIFT&#8221; + &#8220;. As a result the breadcrumbs open.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/02/image-20.png" alt="" width="859" height="387" class="wp-image-482" loading="lazy" /></figure>
+
+
+
+<p>An additional click on &#8220;SPACE&#8221; will expand the breadcrumbs. We see that the &#8220;requestpage&#8221; is two entries below the report. </p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/02/image-21.png" alt="" width="811" height="485" class="wp-image-483" loading="lazy" /></figure>
+
+
+
+<p>Now, if we use the down arrow key twice, we are already at the right place to look at the request page. There we can insert our new option. Pretty fast, isn&#8217;t it? </p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/02/image-22.png" alt="" width="811" height="490" class="wp-image-484" loading="lazy" /></figure>
+
+
+
+<h3 class="wp-block-heading">Finding Procedures Like a Boss</h3>
+
+
+
+<p>Well, let&#8217;s look at another example. We are interested in the function responsible for calculating the sums. From experience we know that it contains the word &#8220;total&#8221; in the function name. Thus we open the breadcrumbs again and search for &#8220;total&#8221;.</p>
+
+
+
+<p>By using DownArrow we can jump through the results. The first result is the function <code>"procedure InitializeRequest(NewLogInteraction: Boolean; DisplayAsmInfo: Boolean)"</code>.</p>
+
+
+
+<p>Did Visual Studio Code have one beer too many yesterday? Not at all. It doesn&#8217;t look at the search to see if the word &#8220;total&#8221; spelled together is present in any of the entries. Instead, it finds &#8220;fragmented&#8221; results as long as the individual letters of the word are generally included. In our case it is the letters marked in bold:</p>
+
+
+
+<p><em><code>procedure</code></em><code>&nbsp;InitializeReques</code><strong><code>t</code></strong><code>(NewL</code><strong><code>o</code></strong><code>gIn</code><strong><code>t</code></strong><code>er</code><strong><code>a</code></strong><code>ction:&nbsp;Boo</code><strong><code>l</code></strong><code>ean;&nbsp;DisplayAsmInfo:&nbsp;Boolean)  </code></p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/02/image-23.png" alt="" width="924" height="319" class="wp-image-486" loading="lazy" /></figure>
+
+
+
+<p>Looking at the second result, we are more in the right place. That also worked pretty fast. </p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/02/image-24.png" alt="" width="953" height="331" class="wp-image-487" loading="lazy" /></figure>
+
+
+
+<p>Using the breadcrumbs search can be very useful if you are searching for function names, for example. With the normal search you would get much more results, because all variables would be found as well.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/02/image-25-1024x411.png" alt="" width="1024" height="411" class="wp-image-488" loading="lazy" /></figure>
+
+
+
+<p>For additional information you can checkout this <a href="https://code.visualstudio.com/Docs/editor/editingevolved#_breadcrumbs">this article</a> .</p>
+
+
+
+<p>Have a nice week.</p>

@@ -1,0 +1,176 @@
+---
+title: "VS Code November Release – Most Important New Changes for AL Developers"
+date: 2020-12-14T20:58:09
+lastmod: 2022-04-13T09:34:22
+slug: "vs-code-november-release-features-most-important-new-features-for-al-developers"
+url: "/2020/12/14/vs-code-november-release-features-most-important-new-features-for-al-developers/"
+wpid: 1195
+description: "Last week the new November release of Visual Studio Code was published. There are a lot of changes in this release. In this post here I want to show a few changes that caught my attention. This post is not meant to document all changes, but only the most interesting ones for me. You can…"
+category: ["AL","VS Code Tips & Tricks"]
+tag: ["AL","Extension","Release","Update","Visual Studio Code"]
+---
+<p>Last week the new November release of Visual Studio Code was published. There are a lot of changes in this release. In this post here I want to show a few changes that caught my attention. This post is not meant to document all changes, but only the most interesting ones for me. You can find a complete overview following <a href="https://code.visualstudio.com/updates/v1_52">this link</a>. </p>
+
+
+
+<p><strong>A little spoiler</strong>: There is an awesome snippet deactivation feature in this release!</p>
+
+
+
+<h2 class="wp-block-heading"><strong>Preview Editor Improvements</strong></h2>
+
+
+
+<p>There have been some changes to the Preview Editor in Visual Studio Code. To understand these changes, I first had to check what Preview Mode even is. </p>
+
+
+
+<p>If you left-click on a file in the File Explorer, it will be opened in preview mode. It can be recognized by the fact that the file name is displayed in <em>italics </em>in the editor. This preview mode causes that when you click on another file in the file explorer, you do not create a new tab for the file, but use the previous tab for the new file. This is useful if you are quickly browsing files and don&#8217;t want every visited file to have its own Tab. </p>
+
+
+
+<p>If you click on a file with your mouse wheel, it will be opened in non-preview mode. Each file clicked with the mouse wheel gets its own tab. The next screenshot illustrates the whole thing:</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/12/image-52.png" alt="" width="748" height="390" class="wp-image-1230" loading="lazy" /></figure>
+
+
+
+<p>The following two changes were made to the preview mode. It is good to know this in order to understand why and when tabs are being reused or not.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"><p>When you start a code navigation (for example, with&nbsp;<strong>Go to Definition</strong>), the editor you start from will move out of preview mode and stay open, while the new editor will be in preview mode until you navigate further.</p></blockquote>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"><p>When you start a code navigation (for example, with&nbsp;<strong>Go to Definition</strong>), the editor you start from will move out of preview mode and stay open, while the new editor will be in preview mode until you navigate further. </p><p> A new menu item,&nbsp;<strong>Keep Editors Open</strong>, in the editor overflow menu allows you to quickly turn off preview editors altogether: </p></blockquote>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/12/image-47.png" alt="" width="308" height="204" class="wp-image-1215" loading="lazy" /></figure>
+
+
+
+<h2 class="wp-block-heading" id="_undo-file-operations-in-explorer">Undo File Operations in Explorer</h2>
+
+
+
+<p>I think this one speaks for itself. </p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"><p>The File Explorer now supports&nbsp;<strong>Undo</strong>&nbsp;and&nbsp;<strong>Redo</strong>&nbsp;for all file operations: delete, rename, copy, move, new file, and new folder. Make sure the focus is in the File Explorer and trigger the&nbsp;<strong>Undo</strong>&nbsp;or&nbsp;<strong>Redo</strong>&nbsp;commands and your last file operation will be undone or redone respectively. Keep in mind that we have separate undo stacks for the editor and the File Explorer, and we choose which one to undo based on focus.</p></blockquote>
+
+
+
+<h2 class="wp-block-heading" id="_git-new-commands">Source Control</h2>
+
+
+
+<p>Some changes have been made in the source control area (GIT). None of the changes blew me away so much that I want to mention them here. You can find the detailed changes <a href="https://code.visualstudio.com/updates/v1_52#_source-control">here</a>.</p>
+
+
+
+<h2 class="wp-block-heading">Extensions</h2>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"><p>An extension&#8217;s details page now shows a context menu with all of the actions for an extension, like in the Extensions view.  </p></blockquote>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/12/image-48.png" alt="" width="527" height="311" class="wp-image-1216" loading="lazy" /></figure>
+
+
+
+<h3 class="wp-block-heading" id="_troubleshooting-extension-bisect">Troubleshooting: Extension bisect</h3>
+
+
+
+<p>I really like this one. You can now trouble shoot your extensions and find out which extension causes problems in VS Code. For me this is the second best new feature after the snippet deactivation feature.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"><p>The true power of VS Code is its extensions: theme extensions add pretty colors and icons, language extensions provide IntelliSense and enable code navigation, debugger extensions enable you to drill into bugs. Sometimes it isn&#8217;t obvious if an issue is caused by an extension, and if so, by which extension. Until today, you needed to disable all extensions and then one by one re-enable extensions to find a problematic extension. This process is now getting easy with a new feature called&nbsp;<strong>extension bisect</strong>. It uses the binary search algorithm to quickly identify an extension that causes trouble. In essence, it disables half your extensions and asks you to check for the issue you were seeing. If the issue is gone, the bad extension must have been in the list of disabled extensions, not in the list of currently enabled extensions. This process is repeated until only a single extension is left.</p><p>You can start extension bisect via the&nbsp;<strong>Help</strong>&nbsp;&gt;&nbsp;<strong>Start Extension Bisect</strong>&nbsp;command. It then guides you through the process of repeatedly disabling and re-enabling extensions. After each reload, you will be prompted to confirm if the issue is still there.</p></blockquote>
+
+
+
+<h2 class="wp-block-heading" id="_keyboard-shortcuts-editor">Keyboard Shortcuts editor</h2>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"><p>We&#8217;ve added several improvements to the Keyboard Shortcuts editor in this milestone.</p><p>You can now configure a keybinding for a command from the Command Palette, via the&nbsp;<strong>Configure Keybinding</strong>&nbsp;gear button on the right.</p></blockquote>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/12/image-55.png" alt="" width="512" height="127" class="wp-image-1233" loading="lazy" /></figure>
+
+
+
+<p>Clicking the gear button will open the Keyboard Shortcuts filtered on your command.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/12/image-53.png" alt="" width="877" height="196" class="wp-image-1231" loading="lazy" /></figure>
+
+
+
+<h2 class="wp-block-heading" id="_hide-inline-details">Hide inline details</h2>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"><p>Suggestions in VS Code have details that are displayed in a separate flyout beside the suggestion. The details view can be closed and then a preview of the details will be shown inline with the suggestions. Showing the details inline with the suggestion can take away too much space and so can now be disabled via a new boolean setting,&nbsp;<code>editor.suggest.showInlineDetails</code>.</p></blockquote>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/12/image-56.png" alt="" width="349" height="92" class="wp-image-1234" loading="lazy" /></figure>
+
+
+
+<p>Clicking the &#8220;arrow without tail&#8221; (is that a triangle? I don&#8217;t know) will expand the details of the snippet.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/12/image-57.png" alt="" width="554" height="114" class="wp-image-1235" loading="lazy" /></figure>
+
+
+
+<h2 class="wp-block-heading" id="_hide-extension-snippet">Hide Extension Snippet</h2>
+
+
+
+<p>This one is definitely a new killer feature I absolutely fell in love with. My favorite in the new features of this release.</p>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"><p>Snippets contributed by extensions can now be hidden from IntelliSense. This feature is available from the Insert Snippet picker when you run&nbsp;<strong>Insert Snippet</strong>. Find an extension snippet that you want to hide, and select the eye-icon on the right.</p></blockquote>
+
+
+
+<p>So go ahead, open the command window and type &#8220;Insert Snippet&#8221;.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/12/image-58.png" alt="" width="244" height="86" class="wp-image-1236" loading="lazy" /></figure>
+
+
+
+<p>Search for your snippet and click on the eye: &#8220;Hide from IntelliSense&#8221;.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/12/image-59.png" alt="" width="651" height="126" class="wp-image-1237" loading="lazy" /></figure>
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow"><p>Hidden snippets aren&#8217;t showing in IntelliSense but can still be used via&nbsp;<strong>Insert Snippet</strong>. Last, when using Settings Sync, the hidden snippet preferences will be synchronized across your devices.</p></blockquote>
+
+
+
+<p>It seems that you cannot find all extension snippets with Insert Snippet though. I tried to find the snippets from the extension <a href="https://marketplace.visualstudio.com/items?itemName=BartPermentier.al-toolbox">AL Toolbox</a> but they were not in that list.</p>
+
+
+
+<p>Enjoy the new features 🙂</p>

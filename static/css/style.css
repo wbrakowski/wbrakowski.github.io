@@ -1,0 +1,36 @@
+:root { --fg:#1f2328; --bg:#fff; --muted:#656d76; --accent:#0b6bcb; --border:#d8dee4; --code:#f6f8fa; }
+@media (prefers-color-scheme: dark) {
+  :root { --fg:#e6edf3; --bg:#0d1117; --muted:#8b949e; --accent:#58a6ff; --border:#30363d; --code:#161b22; }
+}
+* { box-sizing: border-box; }
+body { margin:0; font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--fg); background:var(--bg); }
+.wrap { max-width:760px; margin:0 auto; padding:0 20px; }
+a { color:var(--accent); }
+.site-header { border-bottom:1px solid var(--border); padding:24px 0 12px; margin-bottom:32px; }
+.site-title { font-size:1.6rem; font-weight:700; color:var(--fg); text-decoration:none; }
+.site-sub { margin:0; color:var(--muted); font-size:.9rem; }
+nav a { margin-right:16px; text-decoration:none; }
+nav a[aria-current] { font-weight:600; }
+.post-summary { margin-bottom:32px; }
+.post-summary h2 { margin:0 0 4px; font-size:1.35rem; }
+.post-summary h2 a { color:var(--fg); text-decoration:none; }
+.meta { margin:0 0 8px; color:var(--muted); font-size:.9rem; }
+.post h1 { margin-bottom:4px; line-height:1.25; }
+.content img { max-width:100%; height:auto; }
+.content figure { margin:1.5em 0; }
+.content pre { background:var(--code); border:1px solid var(--border); border-radius:6px; padding:12px 14px; overflow:auto; font-size:.88rem; line-height:1.45; }
+.content code { background:var(--code); border-radius:4px; padding:.1em .3em; font-size:.9em; }
+.content pre code { background:none; padding:0; }
+.content iframe { max-width:100%; }
+.tags { color:var(--muted); font-size:.9rem; }
+.pagination { display:flex; justify-content:space-between; margin:40px 0; color:var(--muted); }
+.comments { margin-top:56px; border-top:1px solid var(--border); padding-top:8px; }
+.comment-list { list-style:none; padding-left:0; }
+.comment-list .comment-list { padding-left:24px; border-left:2px solid var(--border); margin-left:4px; }
+.comment-list li { margin:16px 0; }
+.comment-meta { font-size:.85rem; color:var(--muted); }
+.comment-meta a { color:var(--muted); }
+.comment-body p { margin:.4em 0; }
+.note { color:var(--muted); font-size:.9rem; }
+.site-footer { border-top:1px solid var(--border); margin-top:64px; padding:20px 0 40px; color:var(--muted); font-size:.9rem; }
+.term-list { columns:2; }

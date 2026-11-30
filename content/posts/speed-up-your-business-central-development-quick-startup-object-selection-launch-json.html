@@ -1,0 +1,262 @@
+---
+title: "Speed Up Your Business Central Development: Quick Startup Object Selection (launch.json)"
+date: 2025-12-11T13:01:56
+lastmod: 2025-12-11T13:20:39
+slug: "speed-up-your-business-central-development-quick-startup-object-selection-launch-json"
+url: "/2025/12/11/speed-up-your-business-central-development-quick-startup-object-selection-launch-json/"
+wpid: 1745
+description: "As a Business Central developer, how many times a day do you manually edit launch.json just to change which page or report opens when you press F5? Maybe you don’t do it quite as often as me, but I have to admit sometimes I do feel like a stupid monkey always doing the same. If you’re testing…"
+category: ["AL"]
+---
+<p>As a Business Central developer, how many times a day do you manually edit&nbsp;<code>launch.json</code>&nbsp;just to change which page or report opens when you press F5? Maybe you don&#8217;t do it quite as often as me, but I have to admit sometimes I do feel like a stupid monkey always doing the same.</p>
+
+
+
+<p>If you&#8217;re testing different pages, you know the drill:</p>
+
+
+
+<ol class="wp-block-list">
+<li>Open&nbsp;<strong>launch.json</strong></li>
+
+
+
+<li>Find the right configuration</li>
+
+
+
+<li>Locate the&nbsp;<strong>startupObjectId&nbsp;</strong>line</li>
+
+
+
+<li>Change the <strong>ID </strong>number</li>
+
+
+
+<li>Maybe change&nbsp;<strong>startupObjectType&nbsp;</strong>too</li>
+
+
+
+<li>Save the file</li>
+
+
+
+<li>Finally press F5</li>
+</ol>
+
+
+
+<p><strong>AL Navigator eliminates all of this with a single click from your status bar.</strong></p>
+
+
+
+<h2 class="wp-block-heading">What Is the Startup Object?</h2>
+
+
+
+<p>When you debug or publish your AL extension in VS Code, Business Central can automatically open a specific page or report &#8211; that&#8217;s your&nbsp;<strong>startup object</strong>. It&#8217;s defined in your&nbsp;<code>launch.json</code>&nbsp;like this:</p>
+
+
+
+<pre class="wp-block-code"><code>{
+  "type": "al",
+  "request": "launch",
+  "name": "Your Own Server",
+  "server": "http://localhost",
+  "startupObjectId": 22,
+  "startupObjectType": "Page"
+}</code></pre>
+
+
+
+<p>This configuration would open Page 22 (Customer List) every time you launch.</p>
+
+
+
+<h2 class="wp-block-heading">How Does <a href="https://marketplace.visualstudio.com/items?itemName=wbrakowski.al-navigator">AL Navigator</a> Solve That?</h2>
+
+
+
+<p><a href="https://marketplace.visualstudio.com/items?itemName=wbrakowski.al-navigator">AL Navigator</a> adds a <strong>rocket icon</strong> to your VS Code status bar showing your current startup object:</p>
+
+
+
+<p>Click it anytime to change the startup object.</p>
+
+
+
+<figure class="wp-block-image size-full"><a href="/wp-content/uploads/2025/12/grafik-1.png"><img src="/wp-content/uploads/2025/12/grafik-1.png" alt="Status bar showing rocket icon with current startup object" width="612" height="425" class="wp-image-1747" loading="lazy" /></a></figure>
+
+
+
+<h3 class="wp-block-heading">When you click the status bar, you get four ways to select your startup object:</h3>
+
+
+
+<figure class="wp-block-image size-full"><a href="/wp-content/uploads/2025/12/grafik-2.png"><img src="/wp-content/uploads/2025/12/grafik-2.png" alt="" width="749" height="342" class="wp-image-1748" loading="lazy" /></a></figure>
+
+
+
+<h4 class="wp-block-heading">📄 Current Object</h4>
+
+
+
+<p>If you have a page or report file open in your editor, <a href="https://marketplace.visualstudio.com/items?itemName=wbrakowski.al-navigator">AL Navigator</a> offers to use it directly.</p>
+
+
+
+<p><strong>Use case:</strong>&nbsp;You just created a new page and want to test it immediately.</p>
+
+
+
+<h4 class="wp-block-heading">🕒 Recently Used Objects</h4>
+
+
+
+<p><a href="https://marketplace.visualstudio.com/items?itemName=wbrakowski.al-navigator">AL Navigator</a> remembers the last objects you used as startup objects. Quick access to your recent testing targets.</p>
+
+
+
+<p><strong>Use case:</strong>&nbsp;You&#8217;re testing three different pages back and forth.</p>
+
+
+
+<h4 class="wp-block-heading">⭐ Popular Objects</h4>
+
+
+
+<p>Pre-configured list of the most commonly used Business Central pages:</p>
+
+
+
+<ul class="wp-block-list">
+<li>Sales Order List (9305)</li>
+
+
+
+<li>Customer List (22)</li>
+
+
+
+<li>Item List (31)</li>
+
+
+
+<li>General Journal (39)</li>
+
+
+
+<li>And many more&#8230;</li>
+</ul>
+
+
+
+<p><strong>Use case:</strong>&nbsp;You&#8217;re working on sales functionality and need quick access to standard BC pages.</p>
+
+
+
+<h4 class="wp-block-heading">📋 All Objects</h4>
+
+
+
+<p>Browse&nbsp;<strong>all</strong>&nbsp;pages and reports from:</p>
+
+
+
+<ul class="wp-block-list">
+<li>Your workspace AL files</li>
+
+
+
+<li>All&nbsp;<code>.app</code>&nbsp;files in your workspace</li>
+
+
+
+<li>Dependencies and base app objects</li>
+</ul>
+
+
+
+<p>Searchable, filterable list with object IDs and names.</p>
+
+
+
+<p><strong>Use case:</strong>&nbsp;You need to find a specific page in a dependency or the base app.</p>
+
+
+
+<h3 class="wp-block-heading">Multi-Workspace Support</h3>
+
+
+
+<p>If you have multiple <code>launch.json</code> files in your workspace (multi-root workspaces or complex projects), <a href="https://marketplace.visualstudio.com/items?itemName=wbrakowski.al-navigator">AL Navigator</a> lets you choose:</p>
+
+
+
+<ul class="wp-block-list">
+<li>Update just one specific&nbsp;<code>launch.json</code></li>
+
+
+
+<li>Update&nbsp;<strong>all</strong>&nbsp;<code>launch.json</code>&nbsp;files at once</li>
+
+
+
+<li></li>
+</ul>
+
+
+
+<h2 class="wp-block-heading">Setup</h2>
+
+
+
+<h3 class="wp-block-heading">Prerequisites</h3>
+
+
+
+<ul class="wp-block-list">
+<li><a href="https://marketplace.visualstudio.com/items?itemName=wbrakowski.al-navigator">AL Navigator</a> extension installed</li>
+
+
+
+<li>A workspace with AL files</li>
+
+
+
+<li>An existing&nbsp;<code>launch.json</code>&nbsp;file in&nbsp;.vscode&nbsp;folder</li>
+</ul>
+
+
+
+<h3 class="wp-block-heading">Enable the Feature</h3>
+
+
+
+<p>The status bar appears automatically when:</p>
+
+
+
+<ul class="wp-block-list">
+<li><a href="https://marketplace.visualstudio.com/items?itemName=wbrakowski.al-navigator">AL Navigator</a> is installed and active</li>
+
+
+
+<li>Your workspace contains a&nbsp;<code>launch.json</code>&nbsp;file</li>
+
+
+
+<li>At least one configuration exists</li>
+</ul>
+
+
+
+<p><strong>No additional configuration needed!</strong></p>
+
+
+
+<p>You can also use the Command palette to use the function:<br></p>
+
+
+
+<figure class="wp-block-image size-full"><a href="/wp-content/uploads/2025/12/grafik-3.png"><img src="/wp-content/uploads/2025/12/grafik-3.png" alt="" width="630" height="123" class="wp-image-1749" loading="lazy" /></a></figure>

@@ -1,0 +1,159 @@
+---
+title: "Admin Toolbox 3.0 – Integrated Table Editor and License Warnings for Test Environments (Must Have for OnPrem Installations)"
+date: 2021-10-06T16:23:00
+lastmod: 2022-04-13T09:32:50
+slug: "admin-toolbox-3-0-integrated-table-editor-and-license-warnings-for-test-environments"
+url: "/2021/10/06/admin-toolbox-3-0-integrated-table-editor-and-license-warnings-for-test-environments/"
+wpid: 1405
+description: "Some of you may remember that I created a very powerful Admin Toolbox for Business Central OnPrem installations. This toolbox provided you with functions to delete records, view or import licenses and publish + install apps. There was one thing on the to do list for the app that was still missing: a table editor…"
+category: ["AL","BC Apps","Business Central"]
+---
+<p>Some of you may remember that I created a very powerful Admin Toolbox for Business Central OnPrem installations. This toolbox provided you with functions to delete records, view or import licenses and publish + install apps.</p>
+
+
+
+<p>There was one thing on the to do list for the app that was still missing: <strong>a table editor that let&#8217;s you modify or delete single records or a selection of records</strong>. Luckily, a very competent developer and former colleague <a href="https://www.linkedin.com/in/yuri-mishin-2a08a71b4/">Yuri Mishin</a> developed this and gave me his source code so I can put it in my Admin Toolbox.<br>Before anyone screams: Please note that this solution is different from the <a href="https://vld-nav.com/table-data-editor-for-bc">solution provided by Volodymyr Dvernytskyi</a> (btw: great work done there). As far as I know, Yuri&#8217;s solution was already developed and in use before the release of the blog post. Anyway, both of them did a great job and it&#8217;s open source, so who cares.</p>
+
+
+
+<p>The Admin Toolbox now combines features from different blogposts and people and works for all versions up to BC18 but can be easily upgraded to BC19:</p>
+
+
+
+<ul class="wp-block-list"><li><a href="/2020/04/02/record-deletion-tool/">Record Deletion Tool, Waldemar Brakowski</a></li><li>Table Editor, Yuri Mishin</li><li><a href="https://www.waldo.be/2021/01/07/check-customer-license-in-an-onprem-db-from-the-web-client/">View License Information, Waldo</a></li><li><a href="https://www.imbatman.info/post/using-powershell-in-microsoft-al-for-business-central-onprem">Import Licenses, Neil Roberts</a></li><li>Show Developer License Warning, Yuri Mishin</li><li><a href="https://www.waldo.be/2020/05/26/getting-not-out-of-the-box-information-with-the-out-of-the-box-web-client/">Not out of the box information for consultants, Waldo</a></li><li><a href="https://www.waldo.be/2020/06/15/deploying-from-devops-the-right-way-enabling-external-deployment-in-onprem-business-central-environments/">Enabling External Deployment in OnPrem Business Central Environments, Waldo</a></li></ul>
+
+
+
+<p><strong>IMPORTANT: This app contains very powerful features. Be careful when using them. If not used with care, you may lose data or create a mess in your system. Please make sure to create backups of your company before deleting or modifying records with this app!</strong></p>
+
+
+
+<p>In this blog post I will only present the new features. The whole documentation and source code can be found <a href="https://github.com/wbrakowski/Admin-Toolbox-OnPrem">here</a>. </p>
+
+
+
+<h2 class="wp-block-heading">New Features</h2>
+
+
+
+<h3 class="wp-block-heading">Table Editor</h3>
+
+
+
+<p>A big thanks goes to my former colleague&nbsp;<a href="https://www.linkedin.com/in/yuri-mishin-2a08a71b4/">Yuri Mishin</a>&nbsp;who programmed the main functionality of this table editor.</p>
+
+
+
+<p>Select any table in the table overview and use the page action &#8220;Edit Table&#8221;.</p>
+
+
+
+<figure class="wp-block-image"><a href="https://github.com/wbrakowski/Admin-Toolbox-OnPrem/blob/main/images/SelectRecordAndEditTable.png" target="_blank" rel="noreferrer noopener"><img src="https://github.com/wbrakowski/Admin-Toolbox-OnPrem/raw/main/images/SelectRecordAndEditTable.png" alt="SelectRecordsAndEditTable" loading="lazy" /></a></figure>
+
+
+
+<p>This will open the table editor where you can use the following fields:</p>
+
+
+
+<figure class="wp-block-image"><a href="https://github.com/wbrakowski/Admin-Toolbox-OnPrem/blob/main/images/TableEditor_Fields.png" target="_blank" rel="noreferrer noopener"><img src="https://github.com/wbrakowski/Admin-Toolbox-OnPrem/raw/main/images/TableEditor_Fields.png" alt="TableEditorFields" loading="lazy" /></a></figure>
+
+
+
+<ol class="wp-block-list"><li>ID: This is preselected with the table that you selected in the table overview. It is the table where you want to edit or delete records.</li><li>Use Trigger: If enabled, the table triggers OnModify/OnDelete will be used when deleting or modifying records.</li><li>View: Opens a request page to filter the records that you want to modify or delete.</li><li>No.: If you want to modify a field in your filtered records, select the field here.</li><li>Value: The new value for the selected field after modifying the records.</li><li>Validate: If enabled, the OnValidate trigger of the field will be used when modifying the records.</li></ol>
+
+
+
+<p>After you have set your values, use the actions &#8220;Delete Table Records&#8221; or &#8220;Modify Table Records&#8221; to delete or modify the records. A confirmation dialog will appear before the operation is being executed.</p>
+
+
+
+<figure class="wp-block-image"><a href="https://github.com/wbrakowski/Admin-Toolbox-OnPrem/blob/main/images/Delete_Modify_Records.png" target="_blank" rel="noreferrer noopener"><img src="https://github.com/wbrakowski/Admin-Toolbox-OnPrem/raw/main/images/Delete_Modify_Records.png" alt="DeleteModifyRecords" loading="lazy" /></a></figure>
+
+
+
+<p>When deleting:</p>
+
+
+
+<figure class="wp-block-image"><a href="https://github.com/wbrakowski/Admin-Toolbox-OnPrem/blob/main/images/TableEditor_DeleteRecords.png" target="_blank" rel="noreferrer noopener"><img src="https://github.com/wbrakowski/Admin-Toolbox-OnPrem/raw/main/images/TableEditor_DeleteRecords.png" alt="TableEditorDeleteRecords" loading="lazy" /></a></figure>
+
+
+
+<p>When modifying:</p>
+
+
+
+<figure class="wp-block-image"><a href="https://github.com/wbrakowski/Admin-Toolbox-OnPrem/blob/main/images/TableEditor_ModifyRecords.png" target="_blank" rel="noreferrer noopener"><img src="https://github.com/wbrakowski/Admin-Toolbox-OnPrem/raw/main/images/TableEditor_ModifyRecords.png" alt="TableEditorModifyRecords" loading="lazy" /></a></figure>
+
+
+
+<h3 class="wp-block-heading">Guided Tour</h3>
+
+
+
+<p>When opening the Admin Toolbox the first time, you can take a guided tour to show you the functionalities. If you open the page again and the guided tour does not appear, just click the page caption &#8220;Admin Toolbox&#8221; to reenable it.</p>
+
+
+
+<figure class="wp-block-image"><a href="https://github.com/wbrakowski/Admin-Toolbox-OnPrem/blob/main/images/AdminToolbox_Guided_Tour.png" target="_blank" rel="noreferrer noopener"><img src="https://github.com/wbrakowski/Admin-Toolbox-OnPrem/raw/main/images/AdminToolbox_Guided_Tour.png" alt="Guided Tour" loading="lazy" /></a></figure>
+
+
+
+<h3 class="wp-block-heading">Check If the Current License Is a Developer License</h3>
+
+
+
+<p>There is a boolean field &#8220;Developer License&#8221; showing you if your active license is a developer license.</p>
+
+
+
+<figure class="wp-block-image"><a href="https://github.com/wbrakowski/Admin-Toolbox-OnPrem/blob/main/images/DeveloperLicense.png" target="_blank" rel="noreferrer noopener"><img src="https://github.com/wbrakowski/Admin-Toolbox-OnPrem/raw/main/images/DeveloperLicense.png" alt="DeveloperLicense" loading="lazy" /></a></figure>
+
+
+
+<h3 class="wp-block-heading">Show Warning If OnCompanyOpen If Developer License Is Active (For Test Environments)</h3>
+
+
+
+<p>Thanks again to Yuri Mishin who hat the idea for this function. <br>Open the setup for the Admin Toolbox if you want to activate additional functionalities of the Admin Toolbox. Currently, there is only one additional functionality.</p>
+
+
+
+<figure class="wp-block-image"><a href="https://github.com/wbrakowski/Admin-Toolbox-OnPrem/blob/main/images/OpenSetup.png" target="_blank" rel="noreferrer noopener"><img src="https://github.com/wbrakowski/Admin-Toolbox-OnPrem/raw/main/images/OpenSetup.png" alt="OpenSetup" loading="lazy" /></a></figure>
+
+
+
+<p>If &#8220;Developer License Warning&#8221; is enabled, a message will be shown OnCompanyOpen that the developer license is active. Enable this field in test environments to make sure that no developer license is wrongfully imported.</p>
+
+
+
+<figure class="wp-block-image"><a href="https://github.com/wbrakowski/Admin-Toolbox-OnPrem/blob/main/images/DeveloperLicenseWarning.png" target="_blank" rel="noreferrer noopener"><img src="https://github.com/wbrakowski/Admin-Toolbox-OnPrem/raw/main/images/DeveloperLicenseWarning.png" alt="DeveloperLicenseWarning" loading="lazy" /></a></figure>
+
+
+
+<p>When opening Business Central, users with SUPER rights will receive this message:</p>
+
+
+
+<figure class="wp-block-image"><a href="https://github.com/wbrakowski/Admin-Toolbox-OnPrem/blob/main/images/DeveloperLicenseWarningMsg.png" target="_blank" rel="noreferrer noopener"><img src="https://github.com/wbrakowski/Admin-Toolbox-OnPrem/raw/main/images/DeveloperLicenseWarningMsg.png" alt="DeveloperLicenseWarningMsg" loading="lazy" /></a></figure>
+
+
+
+<h3 class="wp-block-heading">Spanish Translations</h3>
+
+
+
+<p>The app is now also translated into Spanish. Please note that DeepL was used to translate it so it may not be 100% accurate.</p>
+
+
+
+<h3 class="wp-block-heading">Only Super Users Can Open Admin Toolbox</h3>
+
+
+
+<p>If a user does not have super rights, he will receive an error when trying to open the Admin Toolbox.</p>
+
+
+
+<p>Suggestions, ideas? Let me know and have fun with the app. 🙂</p>

@@ -1,0 +1,76 @@
+---
+title: "ID Assigning – Boost Your Productivity with AL/BC"
+date: 2020-02-24T07:30:55
+lastmod: 2022-04-13T09:37:25
+slug: "id-assigning-boost-your-productivity-with-al-bc"
+url: "/2020/02/24/id-assigning-boost-your-productivity-with-al-bc/"
+wpid: 513
+description: "This post is part of the blog post series “Boost Your Productivity with AL and Business Central”. If you want to know more about what this series is about and why I created it, you can checkout this post. What This Post Is About Today I deliberately keep the post short. It is about the…"
+category: ["AL","Business Central","VS Code Tips & Tricks"]
+tag: ["AL","Business Central","ID","Shortcuts","Suggestions","Tips","Tricks","Visual Studio Code"]
+---
+<p>This post is part of the blog post series &#8220;Boost Your Productivity with AL and Business Central&#8221;. If you want to know more about what this series is about and why I created it, you can checkout <a href="/?p=390">this post</a>.  </p>
+
+
+
+<h2 class="wp-block-heading">What This Post Is About</h2>
+
+
+
+<p>Today I deliberately keep the post short. It is about the automatic assignment of an ID for .al objects. Some of you may already know this trick. For others, who do not know it yet, it will make your work much easier.</p>
+
+
+
+<p>You will from now on never have to go through your objects or remember which IDs are still free. Yippee-ki-yay, …!</p>
+
+
+
+<h2 class="wp-block-heading">Example: Assigning an ID automatically</h2>
+
+
+
+<p>The app.json file of our example has an ID range of 50100-50149. This defined range is used to assign the next possible ID. <a href="https://docs.microsoft.com/en-us/dynamics365/business-central/dev-itpro/developer/devenv-json-files">Follow this link</a> for more information about JSON files in Business Central.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/02/image-33.png" alt="id range" width="437" height="666" class="wp-image-529" loading="lazy" /></figure>
+
+
+
+<p>For our example we create a new table in our project. We use the &#8220;ttable&#8221; snippet. </p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/02/image-30-1024x372.png" alt="ttable snippet" width="1024" height="372" class="wp-image-526" loading="lazy" /></figure>
+
+
+
+<p>But instead of assigning the ID ourselves after careful consideration, we let Visual Studio Code help us. To do this, we use &#8220;LEFTARROW&#8221; once. This will move the cursor to the beginning &#8220;ID&#8221; part of the snippet. </p>
+
+
+
+<p>It is important that we place the cursor in front of the &#8220;id&#8221;. If we do not place it there, the suggestion list of possible  actions will be different.</p>
+
+
+
+<p>Press &#8220;CTRL&#8221; + &#8220;SPACE&#8221; to open a list of suggestions. Also included in this list is our ID. How cool is that?  </p>
+
+
+
+<p>Navigate with &#8220;DOWNARROW&#8221; to the suggested number and press &#8220;ENTER&#8221;. Done. Happy faces. Cheering. Wow. Awesome.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/02/image-31.png" alt="id" width="564" height="302" class="wp-image-527" loading="lazy" /></figure>
+
+
+
+<p>Note: Depending on what extensions you have installed, it may be more difficult to find the ID in the list of suggestions. Sometimes &#8220;penetrating&#8221; snippets can be the first choice here. Therefore, it can save you time if you type in the first digit yourself after opening the suggestion list. Only one suggestion will then appear, which you can select directly.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/02/image-32.png" alt="first digit" width="578" height="381" class="wp-image-528" loading="lazy" /></figure>
+
+
+
+<p>Hope this helps. Have a nice week! 🙂</p>

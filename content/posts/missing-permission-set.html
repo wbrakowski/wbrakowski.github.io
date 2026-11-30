@@ -1,0 +1,76 @@
+---
+title: "Missing Permission Set"
+date: 2020-02-27T06:27:16
+lastmod: 2022-04-13T09:37:12
+slug: "missing-permission-set"
+url: "/2020/02/27/missing-permission-set/"
+wpid: 515
+description: "A while ago, I came across an interesting error message that I had not seen before. The error message occurred when I created an empty table with the “ttable” snippet, claiming that my extension has a “missing permission set”. PerTenantExtensionCop Ruleset Apparently the PerTenantExtensionCop felt that we had stepped on his toes. Recently, the rule…"
+category: ["AL","Business Central"]
+tag: ["Business Central","Permission Set","Snippet","Visual Studio Code"]
+---
+<p>A while ago, I came across an interesting error message that I had not seen before. The error message occurred when I created an empty table with the &#8220;ttable&#8221; snippet, claiming that my extension has a &#8220;missing permission set&#8221;.</p>
+
+
+
+<h2 class="wp-block-heading">PerTenantExtensionCop Ruleset</h2>
+
+
+
+<p>Apparently the PerTenantExtensionCop felt that we had stepped on his toes. Recently, the rule &#8220;PTE0004&#8221; forces all table definitions to have a matching permission set. If not, you will get an error. <a href="https://docs.microsoft.com/en-us/dynamics365/business-central/dev-itpro/developer/analyzers/pertenantextensioncop">Here</a> you can look up the rules of the PerTenantExtensionCop.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/02/image-34-1024x804.png" alt="PerTenantExtensionCop" width="1024" height="804" class="wp-image-540" loading="lazy" /></figure>
+
+
+
+<p></p>
+
+
+
+<h2 class="wp-block-heading">Missing Permission Set Error Message</h2>
+
+
+
+<p>As a result, Visual Studio Code shows the following ugly message.</p>
+
+
+
+<p>&#8220;Table &#8216;xxx&#8217; is missing a matching permission set.&#8221; This confused me at first, because I have not yet been confronted with this error message. </p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/02/image-26.png" alt="Missing Permission Set" class="wp-image-519" loading="lazy" /></figure>
+
+
+
+<h2 class="wp-block-heading">Solution</h2>
+
+
+
+<p>Fortunately, the solution is not far away. Open the command window via &#8220;CTRL&#8221; + &#8220;SHIFT&#8221; + &#8220;P&#8221;. Type &#8220;perm&#8221;. After that the function &#8220;AL: Generate permission set containing current extension objects&#8221; appears. This function creates the permission set as XML structure and you can happily continue programming.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/02/image-28.png" alt="Create Permission Set" width="995" height="476" class="wp-image-521" loading="lazy" /></figure>
+
+
+
+<p>From Business Central you can also export permission sets. For more information about that, <a href="https://docs.microsoft.com/en-us/dynamics365/business-central/dev-itpro/developer/devenv-export-permission-sets">checkout this link</a>. </p>
+
+
+
+<p>By coincidence, I stumbled across <a href="https://codethecoffee.wordpress.com/2019/09/03/how-to-generate-permission-sets-using-the-visual-studio-code-for-business-central-extensions/">another post</a> here after finishing this post. It contains even more detailed information about the Permission Sets for people who are not only interested in a quick solution.</p>
+
+
+
+<p>If you have not checked out my series about<a href="/2019/12/16/boost-your-productivity-with-al-and-business-central/"> how to boost your productivity with AL and Business Central</a>, make sure you change that. 🙂</p>
+
+
+
+<p>
+
+I hope this helps. Have a nice week.
+
+</p>

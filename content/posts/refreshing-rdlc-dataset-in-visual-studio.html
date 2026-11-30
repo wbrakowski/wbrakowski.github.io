@@ -1,0 +1,123 @@
+---
+title: "Refreshing RDLC Dataset in Visual Studio"
+date: 2019-09-08T14:15:51
+lastmod: 2020-04-10T13:43:12
+slug: "refreshing-rdlc-dataset-in-visual-studio"
+url: "/2019/09/08/refreshing-rdlc-dataset-in-visual-studio/"
+wpid: 89
+description: "Getting Changes from the RDLC Dataset When you design RDL(C) Layouts, you usually work with datasets. The dataset defines which data you can use in your report. When you worked with C/SIDE, there has always been a difference how changes in the RDLC dataset were handled by Visual Studio and Report Builder. Once you had…"
+category: ["Microsoft RDLC"]
+tag: ["C/SIDE","Dataset","RDLC","Refresh","Report Builder","Visual Studio Code"]
+---
+<p><!--StartFragment--></p>
+
+
+<h2 class="wp-block-heading">Getting Changes from the RDLC Dataset</h2>
+
+
+
+<p>When you design RDL(C) Layouts, you usually work with datasets. The dataset defines which data you can use in your report. When you worked with C/SIDE, there has always been a difference how changes in the RDLC dataset were handled by Visual Studio and Report Builder.</p>
+
+
+
+<p>Once you had Report Builder opened with a specific dataset, you could not change the dataset and reload the changes without reopening Report Builder. For Visual Studio on the other hand you could reload the dataset in Visual Studio if you changed it in C/SIDE. You can read more details about RDLC dataset refreshing  <a href="https://docs.microsoft.com/en-us/dynamics-nav/updating-report-layouts-to-dataset-changes">here</a>.</p>
+
+
+
+<p>Let&#8217;s say you have a simple report that prints a list with all your customers and some information about them. While you have your layout open, you decide that you want to print a new text on your report.</p>
+
+
+
+<p>With C/SIDE, you could simply add a new TextConstant to your dataset and then reload the dataset in Visual Studio. No need to reopen Visual Studio. Sadly this does not seem to work anymore when having a Visual Studio Code Project and designing the RDLC Layout in Visual Studio.</p>
+
+
+
+<h2 class="wp-block-heading"><strong>A real example</strong></h2>
+
+
+
+<p>I can show you an example for this:</p>
+
+
+
+<p> For this purpose we will use the standard report 101  (Customer &#8211; List). </p>
+
+
+
+<p>To get the RDLC Layout and the AL Code, follow the steps in <a href="/2019/11/18/adding-a-field-to-a-standard-word-report-in-business-central/">this tutoria</a><a href="/">l</a>. After getting the &#8220;.al&#8221; and &#8220;.rdlc&#8221; files I change the ID to 50100 and change the name to make this message disappear:</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2019/09/image-22-1024x503.png" alt="" width="1024" height="503" class="wp-image-182" loading="lazy" /></figure>
+
+
+
+<p>Now we are good to go:</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2019/09/image-23-1024x471.png" alt="" width="1024" height="471" class="wp-image-183" loading="lazy" /></figure>
+
+
+
+<p>Right click on &#8220;Customer &#8211; List.rdlc&#8221; and open it externally:</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2019/09/image-25-1024x552.png" alt="" width="1024" height="552" class="wp-image-185" loading="lazy" /></figure>
+
+
+
+<p>We can see our dataset inside Visual Studio:</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2019/09/image-26-1024x542.png" alt="" width="1024" height="542" class="wp-image-186" loading="lazy" /></figure>
+
+
+
+<p>Scroll down our &#8220;CustomerList.al&#8221; file and define our label like this:</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2019/09/image-27-1024x811.png" alt="" width="1024" height="811" class="wp-image-187" loading="lazy" /></figure>
+
+
+
+<p>This is not enough. To include the new text in our dataset, we add our text after the last column of the dataset:</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2019/09/image-28-1024x637.png" alt="" width="1024" height="637" class="wp-image-188" loading="lazy" /></figure>
+
+
+
+<p>Build the project with &#8220;Terminal -&gt; Run Build Task (Ctrl+Shift+B)&#8221;</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2019/09/image-30-1024x462.png" alt="" width="1024" height="462" class="wp-image-190" loading="lazy" /></figure>
+
+
+
+<p>When you saved your changes in C/SIDE, you were informed in Visual Studio that something changed and you could load the changes. This does not happen with Visual Studio Code and Visual Studio.</p>
+
+
+
+<p>If I now try to refresh the DataSet_Result manually, I get this:</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2019/09/image-31-1024x612.png" alt="" width="1024" height="612" class="wp-image-192" loading="lazy" /></figure>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2019/09/image-32-1024x325.png" alt="" width="1024" height="325" class="wp-image-193" loading="lazy" /></figure>
+
+
+
+<p>&#8220;The report editor did not behave correctly. To avoid losing work, please save your solution, close then reopen the report.&#8221;</p>
+
+
+
+<p>A  refresh does not bring you the desired effect. You will have to reopen Visual Studio to let the changes take effect. </p>

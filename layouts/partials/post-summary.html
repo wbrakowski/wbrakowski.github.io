@@ -1,0 +1,5 @@
+<article class="post-summary">
+  <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+  <p class="meta">{{ .Date.Format "January 2, 2006" }}{{ with .Params.category }} · {{ range $i, $c := . }}{{ if $i }}, {{ end }}<a href="/category/{{ $c | urlize }}/">{{ $c }}</a>{{ end }}{{ end }}</p>
+  <p>{{ with .Description }}{{ . }}{{ else }}{{ .Summary | plainify | truncate 280 }}{{ end }}</p>
+</article>

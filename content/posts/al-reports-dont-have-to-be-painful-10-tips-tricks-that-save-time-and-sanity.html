@@ -1,0 +1,705 @@
+---
+title: "AL Reports Don’t Have to Be Painful – 10 Tips & Tricks That Save Time (and Sanity)"
+date: 2025-12-15T18:36:17
+lastmod: 2025-12-15T18:52:12
+slug: "al-reports-dont-have-to-be-painful-10-tips-tricks-that-save-time-and-sanity"
+url: "/2025/12/15/al-reports-dont-have-to-be-painful-10-tips-tricks-that-save-time-and-sanity/"
+wpid: 1758
+description: "If you’ve ever developed reports in AL, you know exactly what I mean. Reports are powerful. They are flexible. And sometimes… they are just painful 😄. Back in 2020, I wrote a blog post called “9 Tips for Developing Reports in AL”. A lot of those tips are still valid today — but what has…"
+category: ["AL"]
+---
+<p><em>If you’ve ever developed reports in AL, you know exactly what I mean.</em></p>
+
+
+
+<p>Reports are powerful. They are flexible. And sometimes… they are just painful 😄.</p>
+
+
+
+<p>Back in 2020, I wrote a blog post called <strong>“<a href="/2020/11/30/9-tips-for-developing-reports-in-al/">9 Tips for Developing Reports in AL</a>”</strong>. A lot of those tips are still valid today — but what has changed massively is the tooling around AL development.</p>
+
+
+
+<p>Reports didn’t magically become easier. But with the right tools, they definitely became <em>less painful</em>.</p>
+
+
+
+<p>In this post, I’m sharing <strong>10 practical tips &amp; tricks</strong> that help me save time (and sanity) when developing AL reports in 2025 — especially when using <strong><a href="https://marketplace.visualstudio.com/items?itemName=wbrakowski.al-navigator">AL Navigator</a></strong>, <strong><a href="https://marketplace.visualstudio.com/items?itemName=vdevmt.al-advanced-tools-suite">AL Advanced Tools Suite</a></strong>, <strong><a href="https://marketplace.visualstudio.com/items?itemName=rasmus.al-var-helper">AL Variable Helper</a></strong>, <a href="https://marketplace.visualstudio.com/items?itemName=BartPermentier.al-toolbox"><strong>AL Toolbox</strong></a> and <a href="https://marketplace.visualstudio.com/items?itemName=nabsolutions.nab-al-tools"><strong>NAB AL Tools</strong></a>.</p>
+
+
+
+<p>No theory. No buzzwords. Just things that actually help.</p>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<h2 class="wp-block-heading">1️⃣ Plan the Report Before Writing Code</h2>
+
+
+
+<p>I know this sounds boring — but skipping this step always costs more time later.</p>
+
+
+
+<p>Before opening VS Code, quickly think about:</p>
+
+
+
+<ul class="wp-block-list">
+<li>Am I creating a new report or customizing an existing one?</li>
+
+
+
+<li>Which tables do I really need?</li>
+
+
+
+<li>How should the dataset roughly look?</li>
+</ul>
+
+
+
+<p>You don’t need fancy diagrams. A rough mental plan is usually enough.</p>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<h2 class="wp-block-heading">2️⃣ Copy an Existing Report Instead of Starting from Scratch</h2>
+
+
+
+<p>In real-world projects, most reports are based on standard objects. You don&#8217;t often want to start from scratch. Instead, you want to copy an existing report or create a report extension based on an existing report.</p>
+
+
+
+<p><a href="https://marketplace.visualstudio.com/items?itemName=wbrakowski.al-navigator"><strong>AL Navigator</strong> </a>makes this extremely easy:</p>
+
+
+
+<ul class="wp-block-list">
+<li>Copy reports directly from the app file</li>
+
+
+
+<li>Automatically extract the AL file <em>and</em> the layout (RDLC or Word)</li>
+</ul>
+
+
+
+<p>No manual copying. No broken layout references. You immediately get a clean, working starting point.</p>
+
+
+
+<p>Use the command: <strong>&#8220;AL Navigator: Create a new report&#8221;</strong></p>
+
+
+
+<figure class="wp-block-image size-full"><a href="/wp-content/uploads/2025/12/grafik-4.png"><img src="/wp-content/uploads/2025/12/grafik-4.png" alt="" width="255" height="70" class="wp-image-1759" loading="lazy" /></a></figure>
+
+
+
+<p>Select if you want a report extension or a report:</p>
+
+
+
+<figure class="wp-block-image size-full"><a href="/wp-content/uploads/2025/12/grafik-5.png"><img src="/wp-content/uploads/2025/12/grafik-5.png" alt="" width="289" height="104" class="wp-image-1760" loading="lazy" /></a></figure>
+
+
+
+<p>You will be presented with a list of all reports that you can copy including a translation of the report to make it easier to find the right one.</p>
+
+
+
+<p>Select the report that you want to copy.</p>
+
+
+
+<figure class="wp-block-image size-full"><a href="/wp-content/uploads/2025/12/grafik-6.png"><img src="/wp-content/uploads/2025/12/grafik-6.png" alt="" width="581" height="594" class="wp-image-1761" loading="lazy" /></a></figure>
+
+
+
+<p>Select a name:</p>
+
+
+
+<figure class="wp-block-image size-full"><a href="/wp-content/uploads/2025/12/grafik-7.png"><img src="/wp-content/uploads/2025/12/grafik-7.png" alt="" width="308" height="114" class="wp-image-1762" loading="lazy" /></a></figure>
+
+
+
+<p>The report will be copied including all layouts to your workspace. If you have a report and/or layout folder, the report or layout will be copied to these folders.</p>
+
+
+
+<figure class="wp-block-image size-large"><a href="/wp-content/uploads/2025/12/grafik-8.png"><img src="/wp-content/uploads/2025/12/grafik-8-1024x799.png" alt="" width="1024" height="799" class="wp-image-1763" loading="lazy" /></a></figure>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<h2 class="wp-block-heading">3️⃣ Update Your Startup Object Id and Startup Object Type</h2>
+
+
+
+<p>Updating your launch.json startup object manually is always a pain in the ass. <br>You can let <a href="https://marketplace.visualstudio.com/items?itemName=wbrakowski.al-navigator">AL Navigator</a> update your launch.json startup object by simply opening the report AL file and using the launch.json status bar. Click on the icon on the bottom of your vs code window:</p>
+
+
+
+<figure class="wp-block-image size-full"><a href="/wp-content/uploads/2025/12/grafik-9.png"><img src="/wp-content/uploads/2025/12/grafik-9.png" alt="" width="875" height="777" class="wp-image-1765" loading="lazy" /></a></figure>
+
+
+
+<p>This will prompt a dialog where you can select the current object to be the startup object.</p>
+
+
+
+<figure class="wp-block-image size-full"><a href="/wp-content/uploads/2025/12/grafik-10.png"><img src="/wp-content/uploads/2025/12/grafik-10.png" alt="" width="952" height="347" class="wp-image-1766" loading="lazy" /></a></figure>
+
+
+
+<figure class="wp-block-image size-full"><a href="/wp-content/uploads/2025/12/grafik-11.png"><img src="/wp-content/uploads/2025/12/grafik-11.png" alt="" width="456" height="119" class="wp-image-1767" loading="lazy" /></a></figure>
+
+
+
+<p>Set this up once — and forget about it.</p>
+
+
+
+<p>You can read more about the functionality in my blog post <a href="/2025/12/11/speed-up-your-business-central-development-quick-startup-object-selection-launch-json/">Speed Up Your Business Central Development: Quick Startup Object Selection (launch.json)</a>. </p>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<h2 class="wp-block-heading">4️⃣ Navigate Large Reports Without Losing Your Mind</h2>
+
+
+
+<p>Reports get big. Very big. So learn how to navigate them efficiently if you want to keep sane. This sounds like a small thing — but it completely changes how it feels to work with reports unless you love to scroll like an idiot.</p>
+
+
+
+<h2 class="wp-block-heading">4.1 Use The AL Object Info of <strong><a href="https://marketplace.visualstudio.com/items?itemName=vdevmt.al-advanced-tools-suite">AL Advanced Tools Suite</a></strong> to Get An Overview of Your Report</h2>
+
+
+
+<p>Click the icon &#8220;AL Object Info&#8221; to get details about the report.</p>
+
+
+
+<figure class="wp-block-image size-full"><a href="/wp-content/uploads/2025/12/grafik-12.png"><img src="/wp-content/uploads/2025/12/grafik-12.png" alt="" width="980" height="860" class="wp-image-1769" loading="lazy" /></a></figure>
+
+
+
+<p>Clicking on the various options opens the details and let&#8217;s you navigate directly to these parts of the object. This is extremely helpful for large report objects.</p>
+
+
+
+<figure class="wp-block-image size-full"><a href="/wp-content/uploads/2025/12/grafik-13.png"><img src="/wp-content/uploads/2025/12/grafik-13.png" alt="" width="607" height="287" class="wp-image-1770" loading="lazy" /></a></figure>
+
+
+
+<p>For example, by clicking dataitems you can see all the data items and by clicking on a specific data item you will jump the the line in the code.</p>
+
+
+
+<figure class="wp-block-image size-full"><a href="/wp-content/uploads/2025/12/grafik-14.png"><img src="/wp-content/uploads/2025/12/grafik-14.png" alt="" width="630" height="294" class="wp-image-1771" loading="lazy" /></a></figure>
+
+
+
+<figure class="wp-block-image size-full"><a href="/wp-content/uploads/2025/12/grafik-15.png"><img src="/wp-content/uploads/2025/12/grafik-15.png" alt="" width="621" height="517" class="wp-image-1772" loading="lazy" /></a></figure>
+
+
+
+<p>There is also the option to use the corresponding commands if you do not want to click too much:</p>
+
+
+
+<figure class="wp-block-image size-full"><a href="/wp-content/uploads/2025/12/grafik-16.png"><img src="/wp-content/uploads/2025/12/grafik-16.png" alt="" width="498" height="346" class="wp-image-1773" loading="lazy" /></a></figure>
+
+
+
+<h2 class="wp-block-heading">4.2 Jump To The Start Of Your Global Variables With Ctrl + G</h2>
+
+
+
+<p>If you have a report with more than 1000 lines, you may not always want to scroll to your global variables. Use <a href="https://marketplace.visualstudio.com/items?itemName=rasmus.al-var-helper">Rasmus Aaen’s Variable Helper</a> to jump to the beginning of your global variables.</p>
+
+
+
+<p>The command “AL-Var: Global Variables” (Ctrl + G) is a real time saver…</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/11/image-7.png" alt="" width="795" height="200" class="wp-image-992" loading="lazy" /></figure>
+
+
+
+<p>…and gets you over here real quick:</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/11/image-8.png" alt="" width="662" height="386" class="wp-image-993" loading="lazy" /></figure>
+
+
+
+<h2 class="wp-block-heading">4.3 Jump To The End Of Your Global Variables With Ctrl + Alt+ G</h2>
+
+
+
+<p>If you have many variables in your report, it might not be enough to jump to the beginning of these variables. Use my extension <a href="https://marketplace.visualstudio.com/items?itemName=wbrakowski.al-navigator">AL Navigator</a> to jump to the end of your variables.</p>
+
+
+
+<p>The extension provides a command “AL: Navigator: Last global var line” (Ctrl + Alt + G).</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/11/image-9.png" alt="" width="792" height="178" class="wp-image-994" loading="lazy" /></figure>
+
+
+
+<h2 class="wp-block-heading">4.4 Jump To The Start/End Of Your DataItem With Ctrl + Shift + ^</h2>
+
+
+
+<p>This one will be new for some people. With the command “Go to Bracket” (Ctrl + Shift + ^) you can comfortably jump either to the end or start of an indentation or bracket.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/11/image-6.png" alt="" width="813" height="145" class="wp-image-989" loading="lazy" /></figure>
+
+
+
+<p>For example, if you stand in the beginning bracket of your DataItem (line 13) and execute the command, your cursor will be moved to the end of the DataItem – where the triggers are located. Cool shit, right?</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/11/GoToBracket-1.gif" alt="" width="512" height="684" class="wp-image-1006" loading="lazy" /></figure>
+
+
+
+<h2 class="wp-block-heading">4.5 Jump Through Your DataItems With Ctrl + Alt + D Or Shift + Alt + D</h2>
+
+
+
+<p><a href="https://marketplace.visualstudio.com/items?itemName=wbrakowski.al-navigator">AL Navigator</a> offers other functionalities. Use the commands “AL Navigator: Next DataItem (starting from bottom)” (Shift + Alt + D) or “AL Navigator: Next DataItem (starting from top)” (Ctrl + Alt + D) to “jump” through your DataItems.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/11/image-10.png" alt="" width="796" height="196" class="wp-image-995" loading="lazy" /></figure>
+
+
+
+<p>With each call of the command the cursor jumps to the next DataItem:</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/11/JumpToDataItemResized2-1.gif" alt="" width="512" height="386" class="wp-image-1005" loading="lazy" /></figure>
+
+
+
+<h2 class="wp-block-heading">4.6 Navigate Through Your Symbols with Ctrl + Shift + O</h2>
+
+
+
+<p>Reports can have a high complexity. The standard “Sales – Order Conf.” (Report 1305) in Business Central has 5 DataItems. This makes it difficult to navigate through the different DataItems, triggers and other code locations.</p>
+
+
+
+<p>Therefore, it is advisable to use the command “Go to Symbol in Editor…”. (Ctrl + Shift + O). The command shows you a list of your symbols and allows you to search the symbols.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/11/image-2.png" alt="" width="824" height="172" class="wp-image-985" loading="lazy" /></figure>
+
+
+
+<p>For example, you can search for “@onafter” and quickly jump to your OnAfterGetRecord triggers.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/11/image-3.png" alt="" width="504" height="172" class="wp-image-986" loading="lazy" /></figure>
+
+
+
+<p>You can quickly jump to your request page with the search term “@req”.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/11/image-4.png" alt="" width="508" height="119" class="wp-image-987" loading="lazy" /></figure>
+
+
+
+<p>…or even search for the individual fields in your request page.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/11/image-5.png" alt="" width="507" height="203" class="wp-image-988" loading="lazy" /></figure>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<h2 class="wp-block-heading">5️⃣ Understand the Existing Logic Before Changing It</h2>
+
+
+
+<p>This is especially important when you copy standard reports.</p>
+
+
+
+<p><strong><a href="https://marketplace.visualstudio.com/items?itemName=vdevmt.al-advanced-tools-suite">AL Advanced Tools Suite</a></strong> allows you to:</p>
+
+
+
+<ul class="wp-block-list">
+<li>Show all triggers of a report</li>
+
+
+
+<li>Visualize region structures</li>
+
+
+
+<li>Understand grouping and calculation logic faster</li>
+</ul>
+
+
+
+<p>Spending a few minutes understanding the existing logic often saves hours of debugging later.</p>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<h2 class="wp-block-heading">6️⃣ Stop Fighting with Variables</h2>
+
+
+
+<p>Manual variable handling in reports is error-prone.</p>
+
+
+
+<p><strong>AL Navigator</strong> helps by:</p>
+
+
+
+<ul class="wp-block-list">
+<li>Creating variables in the correct section</li>
+
+
+
+<li>Keeping naming consistent</li>
+
+
+
+<li>Synchronizing dataset field names with the layout</li>
+</ul>
+
+
+
+<p>Less friction. Fewer mistakes. Cleaner code.</p>
+
+
+
+<h2 class="wp-block-heading">6.1 Add New Variables With The Quick Fix Lamp (Ctrl + .)</h2>
+
+
+
+<p>Sometimes you just want to pass a new variable as column in the dataset. You can use the CodeAction “Add global Variable” of the AL Navigator to create the new variable from the column. Pretty comfortable, isn’t it? 😉</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/11/CreateVariable.gif" alt="" width="512" height="585" class="wp-image-1009" loading="lazy" /></figure>
+
+
+
+<p>Of course this CodeAction also works in functions and triggers, as you can see below. In the following gif I am standing in the OnInitReport-Trigger and create a global record “Company Information” from there.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/11/CreateVariable2.gif" alt="" width="512" height="585" class="wp-image-1011" loading="lazy" /></figure>
+
+
+
+<h2 class="wp-block-heading">6.2 Rename existing variables</h2>
+
+
+
+<p>If you rename variables in AL that are also used in RDL(C), the variables in RDL(C) will <strong>not </strong>be automatically updated. <a href="https://marketplace.visualstudio.com/items?itemName=wbrakowski.al-navigator">AL Navigator</a> helps you out. Place your cursor on the variable that you want to rename and use the command &#8220;<strong>AL Navigator: Rename report dataitem column</strong>&#8220;:</p>
+
+
+
+<figure class="wp-block-image size-full"><a href="/wp-content/uploads/2025/12/grafik-17.png"><img src="/wp-content/uploads/2025/12/grafik-17.png" alt="" width="499" height="207" class="wp-image-1775" loading="lazy" /></a></figure>
+
+
+
+<figure class="wp-block-image size-full"><a href="/wp-content/uploads/2025/12/grafik-18.png"><img src="/wp-content/uploads/2025/12/grafik-18.png" alt="" width="342" height="78" class="wp-image-1776" loading="lazy" /></a></figure>
+
+
+
+<p>Choose the new name of the variable:</p>
+
+
+
+<figure class="wp-block-image size-full"><a href="/wp-content/uploads/2025/12/grafik-19.png"><img src="/wp-content/uploads/2025/12/grafik-19.png" alt="" width="491" height="75" class="wp-image-1777" loading="lazy" /></a></figure>
+
+
+
+<p>This will update the variable in the RDL(C) layout and in the AL file.</p>
+
+
+
+<p>You can read more about the functionality in my blogpost <a href="/2024/12/16/how-to-stop-fighting-al-and-rdlc-rename-report-columns-like-a-pro/">How To Stop Fighting AL and RDL(C): Rename Report columns Like a Pro</a>.</p>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<h2 class="wp-block-heading">7️⃣ Clean Up the Dataset Regularly</h2>
+
+
+
+<p>Reports love to accumulate unused fields over time.</p>
+
+
+
+<p>If a field is:</p>
+
+
+
+<ul class="wp-block-list">
+<li>Not used in the layout</li>
+
+
+
+<li>Left over from experiments</li>
+
+
+
+<li>Only there “just in case”</li>
+</ul>
+
+
+
+<p>…it probably shouldn’t be in your dataset.</p>
+
+
+
+<p><strong>AL Navigator</strong> can help identify and remove unused variables from both the AL code and the report dataset.</p>
+
+
+
+<p>Your future self will thank you.</p>
+
+
+
+<p>Use the command &#8220;<strong>AL Navigator Analyze and Optimize Report</strong>&#8220;</p>
+
+
+
+<figure class="wp-block-image size-full"><a href="/wp-content/uploads/2025/12/grafik-20.png"><img src="/wp-content/uploads/2025/12/grafik-20.png" alt="" width="798" height="120" class="wp-image-1779" loading="lazy" /></a></figure>
+
+
+
+<p>Select &#8220;<strong>Analyze Dataset Variables</strong>&#8220;</p>
+
+
+
+<figure class="wp-block-image size-full"><a href="/wp-content/uploads/2025/12/grafik-21.png"><img src="/wp-content/uploads/2025/12/grafik-21.png" alt="" width="452" height="252" class="wp-image-1780" loading="lazy" /></a></figure>
+
+
+
+<p>You will be presented with a report that shows you the issues of the report, in this case the variables that are definied in the dataset in AL but are never used in the corresponding RDL(C) layout. Click &#8220;Fix Issues&#8221; to remove these variables from the dataset.</p>
+
+
+
+<figure class="wp-block-image size-large"><a href="/wp-content/uploads/2025/12/grafik-22.png"><img src="/wp-content/uploads/2025/12/grafik-22-1024x870.png" alt="" width="1024" height="870" class="wp-image-1781" loading="lazy" /></a></figure>
+
+
+
+<figure class="wp-block-image size-full"><a href="/wp-content/uploads/2025/12/grafik-23.png"><img src="/wp-content/uploads/2025/12/grafik-23.png" alt="" width="448" height="524" class="wp-image-1782" loading="lazy" /></a></figure>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<h2 class="wp-block-heading">8️⃣ Use Regions to Keep Large Reports Maintainable</h2>
+
+
+
+<p>As reports grow, structure becomes critical.</p>
+
+
+
+<p>In the extension <a href="https://marketplace.visualstudio.com/items?itemName=BartPermentier.al-toolbox">AL Toolbox by Bart Permentier</a> you can find another gem – the command “ALTB: Create regions for AL dataitems and columns”.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/11/image.jpeg" alt="" width="500" height="80" class="wp-image-1093" loading="lazy" /></figure>
+
+
+
+<p>After executing the command your DataItems and Columns are “wrapped” in regions. This has the advantage that you can expand and collapse your DataItems and Columns as you like. The more complex the report, the more useful this command is.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/11/image-2.jpeg" alt="" width="750" height="497" class="wp-image-1095" loading="lazy" /></figure>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<h2 class="wp-block-heading">9️⃣ Preview Layouts Early and Often</h2>
+
+
+
+<p>This tip hasn’t aged at all since 2020.</p>
+
+
+
+<p>Small dataset changes can have huge effects on the layout.</p>
+
+
+
+<ul class="wp-block-list">
+<li>Preview RDLC or Word layouts regularly</li>
+
+
+
+<li>Check grouping, totals, and visibility logic</li>
+
+
+
+<li>Don’t wait until “the end”</li>
+</ul>
+
+
+
+<p>Frequent previews mean fewer unpleasant surprises.</p>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<h2 class="wp-block-heading">🔟 Analyze and Optimize Report Fonts and Expression Irregularities</h2>
+
+
+
+<h2 class="wp-block-heading">10.1 Analyze And Fix Report Fonts</h2>
+
+
+
+<p>If you want to check if all of your elements in RDL(C) are using the right font family (Segoe UI), you can use the command &#8220;<strong>Analyze and Optimize Report</strong>&#8220;:</p>
+
+
+
+<figure class="wp-block-image size-full"><a href="/wp-content/uploads/2025/12/grafik-20.png"><img src="/wp-content/uploads/2025/12/grafik-20.png" alt="" width="798" height="120" class="wp-image-1779" loading="lazy" /></a></figure>
+
+
+
+<p>Select &#8220;<strong>Analyze Report Fonts</strong>&#8220;</p>
+
+
+
+<figure class="wp-block-image size-full"><a href="/wp-content/uploads/2025/12/grafik-26.png"><img src="/wp-content/uploads/2025/12/grafik-26.png" alt="" width="460" height="220" class="wp-image-1785" loading="lazy" /></a></figure>
+
+
+
+<p>This will give you a detailled report and a possibility to fix the font families in the RDL(C) layout. Barcodes with a font family different than Segoe UI are of course not considered an issue.</p>
+
+
+
+<figure class="wp-block-image size-large"><a href="/wp-content/uploads/2025/12/grafik-24.png"><img src="/wp-content/uploads/2025/12/grafik-24-1024x747.png" alt="" width="1024" height="747" class="wp-image-1783" loading="lazy" /></a></figure>
+
+
+
+<h2 class="wp-block-heading">10.2 Analyze and Fix &#8220;Expression Irregularities&#8221;</h2>
+
+
+
+<p>Sometimes there is an error in the RLD(C) layout that is hard to spot and may only cause an error in runtime. Use the command &#8220;<strong>Analyze Expression Irregularities</strong>&#8221; to help you find and fix them.</p>
+
+
+
+<figure class="wp-block-image size-full"><a href="/wp-content/uploads/2025/12/grafik-20.png"><img src="/wp-content/uploads/2025/12/grafik-20.png" alt="" width="798" height="120" class="wp-image-1779" loading="lazy" /></a></figure>
+
+
+
+<figure class="wp-block-image size-full"><a href="/wp-content/uploads/2025/12/grafik-25.png"><img src="/wp-content/uploads/2025/12/grafik-25.png" alt="" width="609" height="234" class="wp-image-1784" loading="lazy" /></a></figure>
+
+
+
+<figure class="wp-block-image size-large"><a href="/wp-content/uploads/2025/12/grafik-27.png"><img src="/wp-content/uploads/2025/12/grafik-27-1024x615.png" alt="" width="1024" height="615" class="wp-image-1786" loading="lazy" /></a></figure>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<h2 class="wp-block-heading">Bonus Tip: Translate by using <a href="https://marketplace.visualstudio.com/items?itemName=nabsolutions.nab-al-tools">NAB AL Tools</a></h2>
+
+
+
+<p>It would be a bit too much to also explain this tool here, but if you want to translate your reports and don&#8217;t know how, read the documentation of the extension <a href="https://marketplace.visualstudio.com/items?itemName=nabsolutions.nab-al-tools">NAB AL Tools</a> and use it, it can save you a lot of time!</p>
+
+
+
+<h2 class="wp-block-heading">Final Thoughts</h2>
+
+
+
+<p>Back in 2020, developing reports in AL often felt like navigating a maze without a map.</p>
+
+
+
+<p>In 2025, with the right tools, it’s a completely different experience:</p>
+
+
+
+<ul class="wp-block-list">
+<li>Reports are easier to copy</li>
+
+
+
+<li>Code is easier to understand</li>
+
+
+
+<li>Datasets are easier to clean up</li>
+
+
+
+<li>Debugging is less painful</li>
+</ul>
+
+
+
+<p>If you combine the different extensions, report development becomes faster, cleaner — and yes, sometimes even enjoyable 😄.</p>
+
+
+
+<p><strong>AL reports don’t have to be painful.</strong></p>

@@ -1,0 +1,202 @@
+---
+title: "Blog Post: Automatically Remove Unused Variables from Business Central Report Datasets with AL Navigator"
+date: 2024-12-05T09:44:22
+lastmod: 2024-12-05T09:48:17
+slug: "blog-post-automatically-remove-unused-variables-from-business-central-report-datasets-with-al-navigator"
+url: "/2024/12/05/blog-post-automatically-remove-unused-variables-from-business-central-report-datasets-with-al-navigator/"
+wpid: 1688
+description: "As Business Central developers, we all know that report datasets can get messy over time. Variables are added, requirements change, and soon you’re left with unused columns cluttering your .al and .rdlc files. While these unused variables aren’t harmful, they make your code harder to read and maintain. To address this, I’ve added a simple but practical feature to AL…"
+category: ["AL"]
+---
+<p>As Business Central developers, we all know that report datasets can get messy over time. Variables are added, requirements change, and soon you’re left with unused columns cluttering your&nbsp;<code>.al</code>&nbsp;and&nbsp;<code>.rdlc</code>&nbsp;files. While these unused variables aren’t harmful, they make your code harder to read and maintain.</p>
+
+
+
+<p>To address this, I’ve added a simple but practical feature to&nbsp;<strong><a href="https://marketplace.visualstudio.com/items?itemName=wbrakowski.al-navigator">AL Navigator</a></strong>: the ability to automatically remove unused variables from report datasets.</p>
+
+
+
+<hr class="wp-block-separator"/>
+
+
+
+<h2 class="wp-block-heading">Why Does This Matter?</h2>
+
+
+
+<p>Unused variables don’t cause errors, but they do create unnecessary noise. Over time, they make it harder to understand your code and reports. By keeping only the variables you need, you make your datasets cleaner, your reports easier to maintain, and your life as a developer a bit simpler.</p>
+
+
+
+<p>This new feature is specifically designed to help report developers streamline their <code>AL </code>and <code>RDLC </code>files with minimal effort.</p>
+
+
+
+<hr class="wp-block-separator"/>
+
+
+
+<h2 class="wp-block-heading">How It Works</h2>
+
+
+
+<p>Here’s how the functionality operates:</p>
+
+
+
+<ol class="wp-block-list"><li><strong>Analyze the AL File</strong>: The tool scans the dataset definitions in your&nbsp;<code>.al</code>&nbsp;file, identifying variables defined for the report.</li><li><strong>Cross-Reference with the RDLC Layout</strong>: It parses the RDLC file to determine which variables are actually used in the layout.</li><li><strong>Remove the Unused Variables</strong>: Variables in the dataset that are not referenced in the RDLC are removed from the&nbsp;<code>.al</code>&nbsp;file. Similarly, unused fields are cleaned from the RDLC layout.</li></ol>
+
+
+
+<p>The functionality also provides feedback, listing the variables it removed. This ensures transparency and allows you to verify the cleanup.</p>
+
+
+
+<hr class="wp-block-separator"/>
+
+
+
+<h2 class="wp-block-heading">Demo: Removing Unused Variables in Action</h2>
+
+
+
+<p>Let’s walk through a quick example.</p>
+
+
+
+<h3 class="wp-block-heading">Before Cleanup</h3>
+
+
+
+<p>Your&nbsp;<code>.al</code>&nbsp;file might look something like this:</p>
+
+
+
+<pre class="wp-block-preformatted"> report 50100 "Sales Report"
+{
+&nbsp; &nbsp; Caption = 'Sales Report';
+&nbsp; &nbsp; UsageCategory = Administration;
+&nbsp; &nbsp; ApplicationArea = All;
+&nbsp; &nbsp; RDLCLayout = 'SalesReport.rdl';
+
+&nbsp; &nbsp; dataset
+&nbsp; &nbsp; {
+&nbsp; &nbsp; &nbsp; &nbsp; dataitem(Customer; Customer)
+&nbsp; &nbsp; &nbsp; &nbsp; {
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; column(UNUSED_BalanceLCY_Customer; "Balance (LCY)")
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; }
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; column(SalesLCY_Customer; "Sales (LCY)")
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; }
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; column(ProfitLCY_Customer; "Profit (LCY)")
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; }
+&nbsp; &nbsp; &nbsp; &nbsp; }
+&nbsp; &nbsp; }
+} <code>
+</code></pre>
+
+
+
+<p>And your <code>RDLC </code>layout references only&nbsp;<code>SalesLCY_Customer</code>&nbsp;and&nbsp;<code>ProfitLCY_Customer</code>.&nbsp;<code>UNUSED__BalanceLCY_Customer</code>&nbsp;is defined in the dataset but isn’t used anywhere.</p>
+
+
+
+<h3 class="wp-block-heading">Running the Cleanup</h3>
+
+
+
+<p>With the AL file open in Visual Studio Code, trigger the functionality via the command palette (<code>Ctrl+Shift+P</code>)/<code>F1 </code>and select&nbsp;<strong>&#8220;Remove Unused Variables from Report Dataset&#8221;</strong>.</p>
+
+
+
+<p>The tool:</p>
+
+
+
+<ul class="wp-block-list"><li>Analyzes the dataset and layout.</li><li>Removes&nbsp;<code>OldVariable</code>&nbsp;from both the&nbsp;<code>.al</code>&nbsp;file and the <code>RDLC</code> layout.</li><li>Provides feedback like this:</li></ul>
+
+
+
+<pre class="wp-block-preformatted">plaintextCopy code<code>Updated AL file: SalesReport.al
+Removed variables:
+- UNUSED_BalanceLCY_Customer
+Updated RDL file: SalesReport.rdl</code></pre>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2024/12/grafik-2.png" alt="" width="829" height="700" class="wp-image-1693" loading="lazy" /></figure>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2024/12/grafik-1-1024x734.png" alt="" width="1024" height="734" class="wp-image-1691" loading="lazy" /></figure>
+
+
+
+<h3 class="wp-block-heading">After Cleanup</h3>
+
+
+
+<p>Your&nbsp;<code>.al</code>&nbsp;file is now cleaner:</p>
+
+
+
+<pre class="wp-block-preformatted">report 50100 "Sales Report"
+{
+&nbsp; &nbsp; Caption = 'Sales Report';
+&nbsp; &nbsp; UsageCategory = Administration;
+&nbsp; &nbsp; ApplicationArea = All;
+&nbsp; &nbsp; RDLCLayout = 'SalesReport.rdl';
+
+&nbsp; &nbsp; dataset
+&nbsp; &nbsp; {
+&nbsp; &nbsp; &nbsp; &nbsp; dataitem(Customer; Customer)
+&nbsp; &nbsp; &nbsp; &nbsp; {
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; 
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; column(SalesLCY_Customer; "Sales (LCY)")
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; }
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; column(ProfitLCY_Customer; "Profit (LCY)")
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; }
+&nbsp; &nbsp; &nbsp; &nbsp; }
+&nbsp; &nbsp; }
+} <code>
+</code></pre>
+
+
+
+<p>The RDL(C) file is also updated, leaving only the fields referenced in the layout.</p>
+
+
+
+<hr class="wp-block-separator"/>
+
+
+
+<h2 class="wp-block-heading">A Simple but Useful Feature</h2>
+
+
+
+<p>While not groundbreaking, this small addition can save time and reduce clutter for report developers. By automating the cleanup process, you can focus on more important tasks while keeping your codebase tidy.</p>
+
+
+
+<p>If you’re working on reports regularly, this feature is worth a try. It’s available now in the latest version of&nbsp;<strong><a href="https://marketplace.visualstudio.com/items?itemName=wbrakowski.al-navigator">AL Navigator</a></strong>.</p>
+
+
+
+<hr class="wp-block-separator"/>
+
+
+
+<h2 class="wp-block-heading">Try It Out</h2>
+
+
+
+<p>To use the feature, update your AL Navigator extension in Visual Studio Code and look for&nbsp;<strong>&#8220;Remove Unused Variables from Report Dataset&#8221;</strong>&nbsp;in the command palette. Please feel free to share any feedback here in the comments or report any problems on <a href="https://github.com/wbrakowski/AL-Navigator">github</a>. </p>
+
+
+
+<p>If you are a report developer, my <a href="/2020/11/30/9-tips-for-developing-reports-in-al/">9 tips for developing reports</a> might be a good read for you.</p>

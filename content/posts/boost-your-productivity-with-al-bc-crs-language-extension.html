@@ -1,0 +1,212 @@
+---
+title: "CRS Language Extension – Boost Your Productivity with AL/BC"
+date: 2020-02-10T08:00:30
+lastmod: 2022-04-13T09:37:46
+slug: "boost-your-productivity-with-al-bc-crs-language-extension"
+url: "/2020/02/10/boost-your-productivity-with-al-bc-crs-language-extension/"
+wpid: 431
+description: "This is the third post of the blog post series “Boost Your Productivity with AL and Business Central”. If you want to know more about what this series is about and why I created it, you can checkout this post. The CRS Language Extension offers a few features that can make your life a lot…"
+category: ["AL","VS Code Extensions","VS Code Tips & Tricks"]
+tag: ["AL","Business Central","CRS AL Language Extension","Microsoft","Productivity","Renaming Files"]
+---
+<p> This is the third post of the blog post series &#8220;Boost Your Productivity with AL and Business Central&#8221;. If you want to know more about what this series is about and why I created it, you can checkout <a href="/?p=390">this post</a>.  </p>
+
+
+
+<p>The CRS Language Extension offers a few features that can make your life a lot easier when developing in AL. In this post, I will talk about the features that I use the most:</p>
+
+
+
+<ul class="wp-block-list"><li>Rename Files</li><li>Snippets for various situations</li></ul>
+
+
+
+<p>CRS Language Extension has a lot of functionality but today we will focus on the most important ones. If you want to know more about the other features, feel free to check out <a href="https://marketplace.visualstudio.com/items?itemName=waldo.crs-al-language-extension">the description of the extension</a>. </p>
+
+
+
+<p>Probably the most frequently used functionality is &#8220;Renaming File&#8221;. This functionality alone makes the installation worthwhile. For this reason, it is best to talk about it first.</p>
+
+
+
+<h2 class="wp-block-heading"><strong>CRS Language Extension &#8211; Renaming/Reorganizing Files</strong></h2>
+
+
+
+<p>If you&#8217;ve named your files yourself so far, I&#8217;ve got some good news for you right now &#8211; it&#8217;s not necessary. From now on you can let the CRS Language Extension do that for you.</p>
+
+
+
+<p>The extension renames the file names according to Microsoft guidelines. Currently, the naming follows the following structure, which may change in the future:</p>
+
+
+
+<p><code> &lt;ObjectNameExcludingPrefix&gt;.&lt;FullTypeName&gt;.al </code></p>
+
+
+
+<p>For extensions this naming is currently used:</p>
+
+
+
+<p><code> &lt;ObjectNameExcludingPrefix&gt;.&lt;FullTypeName&gt;Ext.al </code></p>
+
+
+
+<p>The latest Best Practices for AL can be found <a href="https://docs.microsoft.com/en-us/dynamics365/business-central/dev-itpro/compliance/apptest-bestpracticesforalcode">here</a>.</p>
+
+
+
+<p>If you have used the CRS Language Extension in the past, I strongly recommend that you read <a href="https://www.waldo.be/2020/01/09/why-and-how-to-rename-all-al-files-of-your-app-with-the-crs-al-language-extension/">this blog post by Waldo</a>. Due to new naming conventions from Microsoft, there will be stricter rules for naming in the future. Therefore, your previous file names may have to be renamed. There are a few things to consider that Waldo explains in more detail in his post.</p>
+
+
+
+<h3 class="wp-block-heading">Available CRS Language Extension Functions</h3>
+
+
+
+<p>Let&#8217;s take a closer look at the functions of the extension. If we open Visual Studio code and execute the keyboard shortcut Ctrl + Shift + P (&#8220;Show All Commands&#8221;), we can see the list of available CRS functions. For this we type &#8220;CRS&#8221;.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/02/image-1024x307.png" alt="CRS functions" width="1024" height="307" class="wp-image-447" loading="lazy" /></figure>
+
+
+
+<p>The following four commands jump out at us:</p>
+
+
+
+<ul class="wp-block-list"><li> Rename &#8211; All Files </li><li> Rename &#8211; Current File</li><li> Reorganize &#8211; All Files</li><li> Reorganize &#8211; Current File </li></ul>
+
+
+
+<h3 class="wp-block-heading">Renaming</h3>
+
+
+
+<p>Okay. Let&#8217;s start with the second function &#8220;Rename &#8211; Current File&#8221;. Why the second one? Because the first function &#8220;Rename &#8211; All Files&#8221; does exactly the same as the second one &#8211; just for all files instead of just the currently opened one.</p>
+
+
+
+<p>I have created a new project. In this project there is an AL file &#8220;examplefile.al&#8221; for table 50100.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/02/image-3.png" alt="Example file" width="750" height="453" class="wp-image-451" loading="lazy" /></figure>
+
+
+
+<p>We use the keyboard shortcut Ctrl + Shift + P to open the command window and execute the function &#8220;Rename &#8211; Current File&#8221;.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/02/image-4-1024x415.png" alt="" width="1024" height="415" class="wp-image-452" loading="lazy" /></figure>
+
+
+
+<p>This will automatically rename my file to &#8220;MyTable.Table.al&#8221;. </p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/02/image-5.png" alt="" width="355" height="462" class="wp-image-453" loading="lazy" /></figure>
+
+
+
+<p><strong>Note</strong>: If you have changed the value of the field &#8220;CRS.FileNamePattern&#8221; in the settings.json file, the extension will rename your file according to the specified pattern. You can also read about the best settings in the settings.json file in <a href="https://www.waldo.be/2020/01/09/why-and-how-to-rename-all-al-files-of-your-app-with-the-crs-al-language-extension/">Waldo&#8217;s blog post</a>.</p>
+
+
+
+<p><strong>Update</strong> 25.04.2020: Also make sure to read <a href="https://www.waldo.be/2020/04/03/how-to-really-rename-all-al-files-of-your-business-central-app/">this post</a> by waldo which includes an update on the best settings in the settings.json file.</p>
+
+
+
+<h3 class="wp-block-heading">Reorganize</h3>
+
+
+
+<p>Afterwards I rename the file once again to &#8220;examplefile.al&#8221;. This time we use the function &#8220;Reorganize &#8211; Current File&#8221;.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/02/image-6-1024x426.png" alt="Reorganize Current file" width="1024" height="426" class="wp-image-454" loading="lazy" /></figure>
+
+
+
+<p>This renames the file and moves it to the &#8220;src\table&#8221; folder.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/02/image-7-1024x436.png" alt="Table Folder" width="1024" height="436" class="wp-image-455" loading="lazy" /></figure>
+
+
+
+<p>The function &#8220;CRS &#8211; Reorganize All Files&#8221; would do the same for all files.</p>
+
+
+
+<h2 class="wp-block-heading">AL Snippets</h2>
+
+
+
+<p>The CRS AL Language Extension comes with many snippets. You can get a good overview of the snippets by opening an AL file and typing &#8220;twaldo&#8221; in the editor. It is best to test the different snippets yourself.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/02/image-8.png" alt="waldo snippets" width="784" height="433" class="wp-image-458" loading="lazy" /></figure>
+
+
+
+<p>Some of the snippets can save you a lot of time. Especially if you are still used to programming with C/AL, you probably type most of the keywords completely by yourself. There are some snippets like &#8220;twhile&#8221;, &#8220;twithdo&#8221; etc. which can save you a lot of work.</p>
+
+
+
+<p>With the help of these snippets the structure is already given to you and you can jump through the different snippets with the Tab key. On the following screenshot I use the snippet &#8220;twhile(waldo)&#8221;.</p>
+
+
+
+<p>The snippet directly creates a complete while block for me. Very useful for programming!</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/02/image-9.png" alt="twhile snippet" width="454" height="70" class="wp-image-459" loading="lazy" /></figure>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/02/image-10.png" alt="twhile snippet used" width="295" height="116" class="wp-image-460" loading="lazy" /></figure>
+
+
+
+<p>Another snippet has caught my eye in the last few days &#8211; &#8220;tProcedureFromClipboard&#8221;. It takes the text from your clipboard and creates a function for it. Excellent!</p>
+
+
+
+<p>For this we take the following sample code:</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/02/image-11.png" alt="sample code" width="252" height="144" class="wp-image-461" loading="lazy" /></figure>
+
+
+
+<p>Then we copy the two lines of code between begin and end.</p>
+
+
+
+<p>We jump to an empty place within our AL file and call the snippet &#8220;tProcedureFromClipboard&#8221;</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/02/image-12-1024x575.png" alt="tprocedurefromclipboard" width="1024" height="575" class="wp-image-462" loading="lazy" /></figure>
+
+
+
+<p>This is the result:</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/02/image-13.png" alt="created procedure" width="353" height="157" class="wp-image-463" loading="lazy" /></figure>
+
+
+
+<p>That&#8217;s it! Hope you got something here for yourself. See you next time.</p>

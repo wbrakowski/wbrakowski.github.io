@@ -1,0 +1,206 @@
+---
+title: "Report Inspector 2.0 – How to Export Your Report Dataset as  Excel, XML or Windows client Style"
+date: 2021-02-08T09:40:12
+lastmod: 2022-04-13T09:34:02
+slug: "report-inspector-2-0-how-to-export-your-report-dataset-as-excel-xml-or-windows-client-style"
+url: "/2021/02/08/report-inspector-2-0-how-to-export-your-report-dataset-as-excel-xml-or-windows-client-style/"
+wpid: 1313
+description: "Today’s post covers some programming that is not of my own making. My colleague Andreas Rascher has built a damn cool functionality that allows you to export the dataset of RDLC reports in different formats. Since we think the functionality is extremely useful, we didn’t want to keep it from you. You may remember the…"
+category: ["AL","BC Apps","Business Central","Microsoft RDLC"]
+tag: ["Business Central","Dataset","REPORT","Resultset","Windows Client"]
+---
+<p>Today&#8217;s post covers some programming that is not of my own making. My colleague Andreas Rascher has built a damn cool functionality that allows you to export the dataset of RDLC reports in different formats. Since we think the functionality is extremely useful, we didn&#8217;t want to keep it from you.</p>
+
+
+
+<p>You may remember the <a href="https://thinkaboutit.be/2020/06/how-do-i-create-a-mini-report-inspector/">Mini Report Inspector by Steven Renders</a>. With it it was possible to export the dataset of a report as XML. The Report Inspector by Andreas also gives you the possibility to export the dataset in the old Windows client DataSet_Result way &#8211; as Excel file or XML! How cool is that?  A lot of black magic was used to make this possible. If you don&#8217;t know what the difference is &#8211; I&#8217;ll show you the exact details further down in the blog post.</p>
+
+
+
+<p>So this is the big strong brother of the Mini Report Inspector &#8211; the Report Inspector on steroids if you will. He would always protect his little brother. I see this as a cool community effort. Steven has laid the foundation with his Mini Report Inspector, Andreas has stepped it up a notch and I&#8217;m the busy writer. If that&#8217;s not what a community is all about, then I don&#8217;t know what is.</p>
+
+
+
+<h2 class="wp-block-heading">What Does the Report Inspector Do</h2>
+
+
+
+<p>The Report Inspector enables you to export informations about the report DataSet in 3 different formats:</p>
+
+
+
+<ul class="wp-block-list"><li> <strong>ResultSet XML</strong>&nbsp;&#8211; The Dataset format known from the windows client as XML File </li><li><strong>SaveAsXML</strong> &#8211; The Result from Report.SaveAsxml</li><li><strong>Excel</strong>&nbsp;&#8211; The Dataset format known from the windows client as Excel File</li></ul>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2021/02/image-11.png" alt="" width="601" height="339" class="wp-image-1332" loading="lazy" /></figure>
+
+
+
+<p>This is not all. You can even extend the Report Layout Selection page and export the dataset for all the RDLC Layouts without having to insert the logic into the reports.</p>
+
+
+
+<h2 class="wp-block-heading">How to Use It in Your Report</h2>
+
+
+
+<p>For my demonstration I will use a copy of the Standard &#8211; Sales Invoice (1306) and Business Central 17. </p>
+
+
+
+<p>First, copy the codeunit from <a href="https://github.com/AndreasRascher/MiniReportInspector/blob/master/src/app/DataSetExportHelper.Codeunit.al">Andreas&#8217; Github</a> and add it to your project.</p>
+
+
+
+<p>Second, add four new global variables to the report. You can also copy the code from the <a href="https://github.com/AndreasRascher/MiniReportInspector/blob/master/src/app/report/SalesShipmentSample.Report.al">report in Andreas&#8217; Github project</a>.</p>
+
+
+
+<pre class="wp-block-code"><code>    var
+        DataSetExportHelper: Codeunit DataSetExportHelper;
+        ExportDatasetOptions: Option "Select an export format","ResultSet XML","ReportSaveAs XML","Excel";
+        [InDataSet]
+        IsRunRequestPageMode: Boolean;
+        ExportDataSet: Boolean;</code></pre>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2021/02/image-1.png" alt="" width="781" height="431" class="wp-image-1319" loading="lazy" /></figure>
+
+
+
+<p>Third, add two new fields to the request page:</p>
+
+
+
+<pre class="wp-block-code"><code> field(ExportDataSetCtrl; ExportDataSet)
+                    {
+                        Caption = 'Export DataSet';
+                        ApplicationArea = all;
+                        Visible = not IsRunRequestPageMode;
+                        trigger OnValidate()
+                        begin
+                            DataSetExportHelper.OpenRequestPageForDatasetExport(CurrReport.ObjectId(false));
+                            ExportDataSet := false;
+                        end;
+                    }
+                    field(DataSetExportOptionsCtrl; ExportDatasetOptions)
+                    {
+                        Caption = 'Export Dataset as';
+                        ShowCaption = false;
+                        ApplicationArea = All;
+                        Visible = IsRunRequestPageMode;
+                    }</code></pre>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2021/02/image-2.png" alt="" width="811" height="480" class="wp-image-1320" loading="lazy" /></figure>
+
+
+
+<p>Fourth, add this line of code to the OnOpenPage trigger.</p>
+
+
+
+<pre class="wp-block-code"><code> IsRunRequestPageMode := DataSetExportHelper.GetRunReqPageMode(); </code></pre>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2021/02/image.png" alt="" width="684" height="421" class="wp-image-1318" loading="lazy" /></figure>
+
+
+
+<p>That&#8217;s it. Now let&#8217;s run the report. When the request page opens, you will see an option &#8220;Export DataSet&#8221;. Click on it.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2021/02/image-3.png" alt="" width="602" height="813" class="wp-image-1321" loading="lazy" /></figure>
+
+
+
+<p>If you click on it, a new request page opens. Here you have to select an export format. </p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2021/02/image-4.png" alt="" width="609" height="725" class="wp-image-1322" loading="lazy" /></figure>
+
+
+
+<p>If you select the option ResultSet XML, the dataset will be exported in the old windows client style. Please make sure that the filter is still correctly set. Otherwise, you may run into errors.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2021/02/image-5.png" alt="" width="604" height="726" class="wp-image-1323" loading="lazy" /></figure>
+
+
+
+<p>Press Ok and enjoy the result, pun intended. You may not see it in the screenshot, but every &lt;Result&gt; contains the fields from every DataItem with a value in it. So one &lt;Result&gt; contains the values from our &#8220;Sales Invoice Header&#8221; as well as all Data Items below it like &#8220;Sales Invoice Line&#8221; etc.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2021/02/image-6.png" alt="" width="872" height="997" class="wp-image-1324" loading="lazy" /></figure>
+
+
+
+<p>Let&#8217;s try to export the dataset in the &#8220;new&#8221; XML format. Select &#8220;ReportSaveAs XML&#8221; and press OK.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2021/02/image-7.png" alt="" width="602" height="729" class="wp-image-1325" loading="lazy" /></figure>
+
+
+
+<p>This is how it looks:</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2021/02/image-8.png" alt="" width="791" height="984" class="wp-image-1326" loading="lazy" /></figure>
+
+
+
+<p>Last but not least, the Excel option is already waiting for us. Select it and click OK.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2021/02/image-9.png" alt="" width="608" height="731" class="wp-image-1327" loading="lazy" /></figure>
+
+
+
+<p>The result:</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2021/02/image-12.png" alt="" width="980" height="616" class="wp-image-1335" loading="lazy" /></figure>
+
+
+
+<h2 class="wp-block-heading">How to Use It in Your Report Layout Selection</h2>
+
+
+
+<p>You think that&#8217;s all? It is not. You can even add a PageAction to your Report Layout Selection that let&#8217;s you export the dataset for <strong>every</strong> report without having to insert the functionality into the reports. Use this if you do not want to insert the functionality into every report. </p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2021/02/image-13.png" alt="" width="995" height="433" class="wp-image-1342" loading="lazy" /></figure>
+
+
+
+<p>Copy the code from<a href="https://github.com/AndreasRascher/MiniReportInspector/blob/master/src/app/pageextension/ReportLayoutSelection.PageExt.al"> this PageExtension in the repository</a> and that&#8217;s it.</p>
+
+
+
+<h2 class="wp-block-heading">Limitations</h2>
+
+
+
+<p>Only available for Reports with integrated RDLC Layout. The data is collected by parsing the SaveAsXML File (Columns) and the RLDC File (Order of Columns). Not all Metadata is available to recreate a complete DataSet.xml like in the windows client (e.g. XSD Section). <br>CurrRerport.PageNo is not being exported when using SaveAsXML &#8211; more a feature than a bug. 😉</p>
+
+
+
+<h2 class="wp-block-heading">Source Code</h2>
+
+
+
+<p>The source code can be found on <a href="https://github.com/AndreasRascher/MiniReportInspector">this Github repository</a>. </p>

@@ -1,0 +1,14 @@
+{{ $all := .all }}
+{{ $items := where $all "parent" .parent }}
+{{ with $items }}
+<ol class="comment-list">
+  {{ range . }}
+  {{ $c := . }}
+  <li id="comment-{{ $c.id }}">
+    <div class="comment-meta"><strong>{{ if $c.url }}<a href="{{ $c.url }}" rel="nofollow ugc noopener">{{ $c.author }}</a>{{ else }}{{ $c.author }}{{ end }}</strong> · <a href="#comment-{{ $c.id }}">{{ $c.date }}</a></div>
+    <div class="comment-body">{{ $c.content | safeHTML }}</div>
+    {{ partial "comment-list.html" (dict "all" $all "parent" $c.id) }}
+  </li>
+  {{ end }}
+</ol>
+{{ end }}

@@ -1,0 +1,316 @@
+---
+title: "4 Ways To Delete Records From a Table"
+date: 2020-10-27T18:28:41
+lastmod: 2022-04-13T09:35:36
+slug: "4-ways-to-delete-records-from-a-table"
+url: "/2020/10/27/4-ways-to-delete-records-from-a-table/"
+wpid: 875
+description: "Update 11.01.2022: Added a new way to delete records from a table -> There are 4 ways now. Select record -> Delete -> Yes…really delete. Next record. Rinse and repeat. 100 times. Have you ever found yourself in a situation like this where you had to delete 100 records or more in Business Central? Often…"
+category: ["AL","BC Apps","Business Central","VS Code Extensions"]
+tag: ["Business Central","Configuration Package","Excel AddIn","Record","Table"]
+---
+<p>Update 11.01.2022: Added a new way to delete records from a table -> There are 4 ways now.</p>
+
+
+
+<p>Select record -> Delete -> Yes…really delete. Next record. Rinse and repeat. 100 times. Have you ever found yourself in a situation like this where you had to delete 100 records or more in Business Central?  Often the reason is that Rapid Start packages have been used to insert masses of incorrect data into the system. The nasty, nasty Rapidstart!  </p>
+
+
+
+<p>Now how to you delete records in Business Central? In good old C/SIDE we would have simply executed the table and deleted the records. In Business Central we no longer have this option. But don&#8217;t worry. We do have other ways to get rid of this annoying wrong data. </p>
+
+
+
+<p>I am aware that there are already posts on this topic out there. But from my point of view none of the posts was so detailed that it was sufficient for me alone. Some information was always missing. In addition, there are so many changes from version to version in Business Central that you never know if the information is really up-to-date. That&#8217;s why I decided to write something about the topic myself.</p>
+
+
+
+<p>In this post we look at the following possibilities:</p>
+
+
+
+<div class="schema-how-to wp-block-yoast-how-to-block"><p class="schema-how-to-description">4 Ways To Delete Records in Business Central</p> <ol class="schema-how-to-steps"><li class="schema-how-to-step" id="how-to-step-1603531993214"><strong class="schema-how-to-step-name">Delete Records Using &#8220;Edit in Excel&#8221;</strong> <p class="schema-how-to-step-text">Open a page. Use &#8220;Edit in Excel&#8221;. Delete/modify the records in excel. Publish it.</p> </li><li class="schema-how-to-step" id="how-to-step-1603532104133"><strong class="schema-how-to-step-name">Delete Records Using the <a href="/2020/04/02/record-deletion-tool/">Record Deletion Tool</a></strong> <p class="schema-how-to-step-text">Download the Record Deletion Tool from <a href="https://github.com/wbrakowski/Record-Deletion-Tool">Github</a>. Install it. Create a backup of your data. Open the page &#8220;Record Deletion&#8221;. Select your records to delete. Use the function &#8220;Delete Records&#8221;.</p> </li><li class="schema-how-to-step" id="how-to-step-1603792145300"><strong class="schema-how-to-step-name">Delete Records With Configuration Packages</strong> <p class="schema-how-to-step-text">Create a new Configuration Package. Select your table. Export the Package. Delete all records except one. Import the package. Apply the package.</p> </li><li class="schema-how-to-step" id="how-to-step-1641924712461"><strong class="schema-how-to-step-name">Delete Records Using the <a href="https://vld-nav.com/table-data-editor-for-bc">Table Data Editor</a></strong> <p class="schema-how-to-step-text">Download the Table Data Editor from <a href="https://github.com/Drakonian/data-editor-for-bc">Github</a>. Install it. Open the Data Editor. Load the table. Filter or select for the relevant records. Delete the records.</p> </li></ol></div>
+
+
+
+<h2 class="wp-block-heading">Delete Records Using &#8220;Edit in Excel&#8221;</h2>
+
+
+
+<p>This is by far the easiest way. If the Excel AddIn for the Business Central Webclient is installed, we have hit the jackpot. </p>
+
+
+
+<p>In this case you open any page &#8211; e.g. the Page Customers. Click on the PageActions &#8220;Page&#8221; -&gt; &#8220;Edit in Excel&#8221;.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/08/image-5-1024x468.png" alt="" width="1024" height="468" class="wp-image-904" loading="lazy" /></figure>
+
+
+
+<p>Excel opens. Here you make your changes and confirm them with &#8220;Publish&#8221;.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/08/image-6-1024x429.png" alt="" width="1024" height="429" class="wp-image-905" loading="lazy" /></figure>
+
+
+
+<p>After successful update, the following message appears: &#8220;Publish successful &#8211; workbook updated&#8221;.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/08/image-7.png" alt="" width="284" height="188" class="wp-image-906" loading="lazy" /></figure>
+
+
+
+<p>If the AddIn is not installed, you can follow <a href="https://docs.microsoft.com/en-us/dynamics365/business-central/dev-itpro/administration/configuring-excel-addin">this link</a> to get more information. There you will also find the requirements that are necessary to use the Excel AddIn.</p>
+
+
+
+<p>I quote the information from Microsoft:</p>
+
+
+
+<p>&#8220;For Business Central on-premises, the&nbsp;<strong>Edit in Excel</strong>&nbsp;action is only available if the Excel add-in has been configured by your administrator, and only available for the Web client. For administrators, if you want to learn how to install the excel add-in, see&nbsp;<a href="https://docs.microsoft.com/en-us/dynamics365/business-central/dev-itpro/administration/configuring-excel-addin">Setting up the Excel Add-In for Editing Business Central Data</a>. &#8220;</p>
+
+
+
+<p><strong>Note</strong>: Tables with transactional data cannot be deleted using this functionality.</p>
+
+
+
+<h2 class="wp-block-heading">Delete Records With the Record Deletion Tool</h2>
+
+
+
+<p>Clone the <a href="https://github.com/wbrakowski/Record-Deletion-Tool">Record Deletion Tool</a>. Add a new launch.json with the connection parameters of your Business Central instance.  In the screenshot below I use a &#8220;launch.json&#8221; for Business Central 17. </p>
+
+
+
+<p>If you are using a version other than Business Central 17, you will also have to adjust the &#8220;app.json&#8221; accordingly.  Then publish the app from Visual Studio Code. </p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/10/image-15-1024x497.png" alt="" width="1024" height="497" class="wp-image-941" loading="lazy" /></figure>
+
+
+
+<p>To install the app in production environments, compile the project and manually upload the generated &#8220;.app&#8221; file via the &#8220;Extension Management&#8221; page.  </p>
+
+
+
+<p>Use the search function (tell me) in Business Central to open the &#8220;Record Deletion&#8221; page.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/10/image-16.png" alt="" width="659" height="316" class="wp-image-942" loading="lazy" /></figure>
+
+
+
+<p>Use the function &#8220;Insert/Update Tables&#8221; here. This ensures that the list is filled with all tables from the database. If you add new tables to the database at some point, just run the function again to update the list.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/10/image-18.png" alt="" width="973" height="336" class="wp-image-945" loading="lazy" /></figure>
+
+
+
+<p>For all tables you want to delete, check the box &#8220;Delete Records&#8221;. I only select the table Customer.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/10/image-19.png" alt="" width="912" height="531" class="wp-image-946" loading="lazy" /></figure>
+
+
+
+<p>With the function &#8220;Clear Records to Delete&#8221; you can remove the mark for the tables to be deleted.</p>
+
+
+
+<p>Now is the time to delete the records in the selected tables. Please make sure to do a backup of your data before doing this. A good idea would be to copy your company before doing this so you have something to fall back on. </p>
+
+
+
+<p>Once you have created the backup, use the &#8220;Delete Records&#8221; function.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/10/image-22-1024x407.png" alt="" width="1024" height="407" class="wp-image-952" loading="lazy" /></figure>
+
+
+
+<p>A new dialog opens and asks if you really want to delete the records. Confirm with &#8220;Yes&#8221;.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/10/image-21.png" alt="" width="504" height="178" class="wp-image-948" loading="lazy" /></figure>
+
+
+
+<p>At this point you are finished. </p>
+
+
+
+<p>The Record Deletion Tool can do more than just delete records. For more information about this I would like to refer to <a href="http://www.olofsimren.com/record-deletion-tool-for-dynamics-nav-2015/">Olof Simren&#8217;s original post</a>. The functionality has not changed since. </p>
+
+
+
+<p>Unfortunately, it is no longer possible to filter on the field &#8220;No. of Records&#8221;, because something has changed in the implementation of the field. (&#8220;The type or method &#8216;Table Information&#8217; cannot be used for &#8216;Extension&#8217; development.)</p>
+
+
+
+<p>From Roberto Stefanetti you can also find a tool to delete records <a href="https://robertostefanettinavblog.com/2018/09/17/business-central-deleting-records-from-some-tables-for-go-live/">here</a>. It was developed for an older version. I have not tested it myself, so I cannot say anything about whether it still works.</p>
+
+
+
+<h2 class="wp-block-heading">Delete Records Using Configuration Packages </h2>
+
+
+
+<p>This way is the most complex from my point of view. But it has the advantage that you neither need the Excel Addin nor any apps installed. Instead you use the standard functionality of the &#8220;Configuration Packages&#8221;.</p>
+
+
+
+<p>Open the &#8220;Configuration Packages&#8221;. Click &#8220;New&#8221; to create a new Configuration Package.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/10/image.png" alt="" width="974" height="269" class="wp-image-923" loading="lazy" /></figure>
+
+
+
+<p>Fill the fields &#8220;Code&#8221; and &#8220;Package Name&#8221;. Then click on the three dots in the &#8220;Table ID&#8221; field to select your desired table via the lookup.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/10/image-1.png" alt="" width="952" height="641" class="wp-image-924" loading="lazy" /></figure>
+
+
+
+<p><strong>Important</strong>: After you have selected your table, check &#8220;Delete Table Records Before Processing&#8221;!</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/10/image-2.png" alt="" width="917" height="604" class="wp-image-925" loading="lazy" /></figure>
+
+
+
+<p>In the next step you export your table to Excel.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/10/image-3.png" alt="" width="937" height="576" class="wp-image-926" loading="lazy" /></figure>
+
+
+
+<p>Then open the downloaded file.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/10/image-4.png" alt="" width="423" height="172" class="wp-image-927" loading="lazy" /></figure>
+
+
+
+<p>The file looks like this:</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/10/image-5-1024x345.png" alt="" width="1024" height="345" class="wp-image-928" loading="lazy" /></figure>
+
+
+
+<p>Select all lines below the headings by clicking and dragging down the first number. </p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/10/image-6.png" alt="" width="542" height="194" class="wp-image-929" loading="lazy" /></figure>
+
+
+
+<p>Then delete the lines with a right click on the left margin and the command &#8220;Delete&#8221;.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/10/image-7.png" alt="" width="163" height="334" class="wp-image-930" loading="lazy" /></figure>
+
+
+
+<p>At this point we insert a new record. This is necessary to be able to use the &#8220;Apply Package&#8221; function later. If we leave the lines completely empty here instead, the &#8220;Apply Package&#8221; function has no effect.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/10/image-13.png" alt="" width="584" height="110" class="wp-image-936" loading="lazy" /></figure>
+
+
+
+<p>Go back to your &#8220;Configuration Package Card&#8221; and call the function &#8220;Package&#8221; -&gt; &#8220;Import from Excel&#8221;.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/10/image-8.png" alt="" width="487" height="349" class="wp-image-931" loading="lazy" /></figure>
+
+
+
+<p>If it asks you to check related tables, click &#8220;No&#8221;.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/10/image-9.png" alt="" width="507" height="176" class="wp-image-932" loading="lazy" /></figure>
+
+
+
+<p>In the dialog that appears, confirm once again by clicking the &#8220;Import&#8221; button.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/10/image-10.png" alt="" width="600" height="439" class="wp-image-933" loading="lazy" /></figure>
+
+
+
+<p>In the &#8220;Configuration Package Card&#8221; you next call the function &#8220;Actions&#8221; -&gt; &#8220;Functions&#8221; -&gt; &#8220;Apply Package&#8221;.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/10/image-11.png" alt="" width="452" height="328" class="wp-image-934" loading="lazy" /></figure>
+
+
+
+<p>Confirm the following dialog with &#8220;Yes&#8221;.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/10/image-12.png" alt="" width="506" height="175" class="wp-image-935" loading="lazy" /></figure>
+
+
+
+<p>Finally, a window appears, telling us which records have been modified or inserted.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/10/image-14.png" alt="" width="500" height="185" class="wp-image-937" loading="lazy" /></figure>
+
+
+
+<h2 class="wp-block-heading">Delete Records Using the Table Data Editor </h2>
+
+
+
+<p>Clone the <a href="https://github.com/Drakonian/data-editor-for-bc">Table Data Editor</a>. Install the app on your Business Central instance. </p>
+
+
+
+<p>Open the data editor. Select your table. Select the records and delete the records as shown in the gif below. The gif was taken from Volodymyr Dvernytskiy and shows the process.</p>
+
+
+
+<figure class="wp-block-image"><img src="https://static.tildacdn.com/tild6134-3865-4031-b133-366530306632/Delete_Selected.gif" alt="" loading="lazy" /></figure>
+
+
+
+<p>For more information, check out <a href="https://vld-nav.com/table-data-editor-for-bc">Volodymyr Dvernytskiy&#8217;s blog post about his Table Data Editor</a>.</p>
+
+
+
+<p>That&#8217;s it. Have fun trying it out. 🙂</p>

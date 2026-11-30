@@ -1,0 +1,34 @@
+[
+  {
+    "id": 1617,
+    "parent": 0,
+    "author": "Matthias König / trickynamics",
+    "url": "https://twitter.com/trickynamics",
+    "date": "2021-09-08 12:11",
+    "content": "<p>why should I add the branch name?</p>"
+  },
+  {
+    "id": 1618,
+    "parent": 0,
+    "author": "Waldemar Brakowski",
+    "url": "https://twitter.com/wbrakowski365",
+    "date": "2021-09-08 13:55",
+    "content": "<p>It&#8217;s easier for me to see what the other people in the team were working on if the branch name and pull request titles contain information about the ticket number for example. Including the branch name in the commit message will prefill that info in my pull request title.</p>"
+  },
+  {
+    "id": 1615,
+    "parent": 0,
+    "author": "Matthias König / trickynamics",
+    "url": "https://twitter.com/trickynamics",
+    "date": "2021-09-08 17:04",
+    "content": "<p>Had this topic yesterday 😀<br />\nIn my PRs are often small commits that are related to a WorkItem/Topic/Development. These are all in the one branch (MyNameHandle/Topic). </p>\n<p>But in every commit the Branchname? Sounds like not the Information that are needed there.</p>"
+  },
+  {
+    "id": 1616,
+    "parent": 0,
+    "author": "Matthias König / trickynamics",
+    "url": "https://twitter.com/trickynamics",
+    "date": "2021-09-08 17:10",
+    "content": "<p>BTW my Type of commit prefix extension:<br />\n<a href=\"https://marketplace.visualstudio.com/items?itemName=rioukkevin.vscode-git-commit\" rel=\"nofollow ugc\">marketplace.visualstudio.com/items?itemName…</a></p>\n<p></p>"
+  }
+]

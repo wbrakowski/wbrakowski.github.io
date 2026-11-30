@@ -1,0 +1,46 @@
+---
+title: "Docker Name Resolution Problem/ UpdateHosts"
+date: 2019-10-04T11:12:06
+lastmod: 2020-04-19T20:41:34
+slug: "docker-name-resolution-problem-updatehosts"
+url: "/2019/10/04/docker-name-resolution-problem-updatehosts/"
+wpid: 258
+description: "I love when there are new Business Central releases. It is especially interesting with new cool features being released. With Business Central 2019 Release Wave 2, users now have the possibility to open multiple windows in the web client. To see some other features, check out this post by Roberto Stefanetti. Yes, I have been…"
+category: ["Docker"]
+tag: ["Business Central","Container","DNS","Docker","IP","Name resolution","Troubleshooting","UpdateHosts"]
+---
+<p>I love when there are new Business Central releases. It is especially interesting with new cool features being released. With Business Central 2019 Release Wave 2, users now have the possibility to open multiple windows in the web client. To see some other features, check out <a href="https://robertostefanettinavblog.com/2019/10/01/business-central-2019-release-wave-2-saas-is-available/">this post </a>by Roberto Stefanetti. Yes, I have been waiting for a long time to see this! When I created a new container with the new business central version, I saw myself confronted with a mean message in my browser caused by a docker name resolution problem:</p>
+
+
+
+<p>  <strong>&#8220;This site can&#8217;t be reached. bcsandbox15&#8217;s server IP address could not be found. DNS_PROBE_FINISHED_NXDOMAIN&#8221; </strong></p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2019/10/SiteCannotBeReached-2.png" alt="" width="413" height="340" class="wp-image-264" loading="lazy" /></figure>
+
+
+<p><!--EndFragment-->No!!!! Why? My creation script has always worked. I tried to ping the IP. Everything fine. Hmmm.</p>
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2019/10/PingContainer-1024x594.png" alt="" width="1024" height="594" class="wp-image-265" loading="lazy" /></figure>
+
+
+
+<h2 class="wp-block-heading">The Solution to the Docker Name Resolution Problem</h2>
+
+
+
+<p>What was going on here? After checking out freddy&#8217;s guide <a href="https://blogs.msdn.microsoft.com/freddyk/2017/10/29/troubleshooting-nav-on-docker/">Troubleshooting NAV on Docker</a> and one very useful comment of my collegue I tried to replace my container hostname &#8220;bcsandbox15&#8221; with the ip &#8220;192.168.239.75&#8221;. Woops, that was it! Docker Name Resolution Problem fixed, I could finally connect to my web client.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2019/10/SiteCanBeReached.png" alt="" width="643" height="363" class="wp-image-267" loading="lazy" /></figure>
+
+
+
+<p>As it turns out, there is a magical command that you can use when creating your container. It is called <strong>UpdateHosts</strong>. When I added this parameter to my container creation script, everything worked like a charme. The parameter forces the computer to add an entry to the hosts file in &#8221; c:\windows\system32\drivers\&#8230;&#8221; to specify that the ip &#8220;192.168.239.75&#8221; is &#8220;bcsandbox15&#8221;. Yes, I stole the words from Freddy Kristiansen in his troubleshooting post mentioned above.</p>
+
+
+
+<p>Hope this helps some of you. Have a nice day! </p>

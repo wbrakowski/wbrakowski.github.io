@@ -1,0 +1,82 @@
+---
+title: "AL Navigator – Visual Studio Code Extension"
+date: 2020-05-11T18:02:41
+lastmod: 2022-04-13T09:36:14
+slug: "al-navigator-visual-studio-code-extension"
+url: "/2020/05/11/al-navigator-visual-studio-code-extension/"
+wpid: 804
+description: "Features My AL Navigator extension for Visual Studio Code enables you to automatically create variables in AL and navigate through .al files with awesome shortcuts. AL Navigator – Create Variables AL Navigator provides a CodeAction for the AL compiler error 118 “The name does not exist in the current context”. This CodeAction enables you to…"
+category: ["AL","AL Navigator","VS Code Extensions","VS Code Tips & Tricks"]
+tag: ["AL","AL Navigator","Business Central","CodeAction","Extension","Shortcuts","Typescript","Visual Studio Code","Visual Studio Marketplace"]
+---
+<h2 class="wp-block-heading">Features</h2>
+
+
+
+<p>My <a href="https://marketplace.visualstudio.com/items?itemName=wbrakowski.al-navigator&amp;ssr=false#overview">AL Navigator extension for Visual Studio Code</a> enables you to automatically create variables in AL and navigate through .al files with awesome shortcuts. </p>
+
+
+
+<h3 class="wp-block-heading" id="user-content-create-variables">AL Navigator &#8211; Create Variables</h3>
+
+
+
+<p>AL Navigator provides a CodeAction for the AL compiler error 118 &#8220;<strong>The name does not exist in the current context</strong>&#8220;. This CodeAction enables you to automatically create a local or global variable by using the names of standard objects as well as names of your local workspace files. The extension will automatically detect the object type and name and create a variable for it. If no object type and name can be found however, the variable will be created without a type. In other words, it is smart!</p>
+
+
+
+<p>Use the Quick Fix lamp (Ctrl + .) to automatically add variables.</p>
+
+
+
+<p>Finally, here you can see an example:</p>
+
+
+
+<ul class="wp-block-gallery columns-1 is-cropped wp-block-gallery-2 is-layout-flex wp-block-gallery-is-layout-flex"><li class="blocks-gallery-item"><figure><img src="/wp-content/uploads/2020/05/VarCreatorNew.gif" alt="" width="744" height="980" class="wp-image-807" loading="lazy" /></figure></li></ul>
+
+
+
+<h3 class="wp-block-heading"> AL Navigator &#8211; Shortcuts</h3>
+
+
+
+<p>I love to use shortcuts. Whenever possible, I would prefer them over the mouse. Thus, this extension comes with a few very useful shortcuts, from which the most useful ones in my opinion are these:</p>
+
+
+
+<ul class="wp-block-list"><li>AL Navigator: Next DataItem: Jumps to the next data item in your report .al file</li><li>AL Navigator: Last local var line: Jumps to the last line of your local var section (a nice addition to the <a href="https://marketplace.visualstudio.com/items?itemName=rasmus.al-var-helper">AL Variable Helper</a> by Rasmus Aaen)</li><li>AL Navigator: Last global var line: Jumps to the last line of your global var section (a nice addition to the AL Variable Helper as well)</li></ul>
+
+
+
+<p>Here is an overview of the complete shortcut list:</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/05/ALNavigator_Shortcuts.png" alt="" width="521" height="239" class="wp-image-808" loading="lazy" /></figure>
+
+
+
+<ul class="wp-block-list"><li>Ctrl + o + m: jump to the OnModifyTrigger </li><li>Ctrl + o + i: jump to the OnInsertTrigger </li><li>Ctrl + o + d: jump to the OnDeleteTrigger </li><li><strong>Ctrl + Alt + l: jump to last line of local var section (fast way to declare new variables)</strong></li><li><strong>Ctrl + Alt + g: jump to the last line of global var section (fast way to declare new variables)</strong></li><li>Ctrl + Alt + k: jump to the keys section in your .al file</li><li>Ctrl + Alt + a: jump to next action in a page .al file</li><li>Ctrl + Alt + t: jump through all triggers in your .al file</li><li><strong>Ctrl + Alt + d: jump through data items in your .al report file</strong></li><li>Ctrl + Alt + j: jump through OnAfterGetRecord triggers in your .al file</li></ul>
+
+
+<p><!--StartFragment--></p>
+
+
+<h3 class="wp-block-heading">AL Navigator &#8211; Create Procedure Stub</h3>
+
+
+
+<p>A few months ago, I added a feature to automatically create procedure stubs. You can read more information about it <a href="/2019/11/04/create-procedure-stub-for-al-file-with-vs-code-al-navigator/">here</a>. Last week I removed this feature, after it was better implemented in the extension <a href="https://marketplace.visualstudio.com/items?itemName=davidfeldhoff.al-codeactions">AL CodeActions</a>.</p>
+
+
+
+<h2 class="wp-block-heading">AL Navigator &#8211; Download</h2>
+
+
+
+<p>You can download the extension  from  <a href="https://marketplace.visualstudio.com/items?itemName=wbrakowski.al-navigator&amp;ssr=false#overview">Visual Studio Marketplace</a> or via Visual Studio Code. If you are interested in the source code, you can find the github project <a href="https://github.com/wbrakowski/AL-Navigator">here</a>.</p>
+
+
+
+<p>Have a nice week!</p>

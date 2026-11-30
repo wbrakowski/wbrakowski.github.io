@@ -1,0 +1,46 @@
+baseURL: https://wbrakowski.github.io/
+locale: en
+title: Business Central Deep Dive
+timeZone: Europe/Berlin
+enableRobotsTXT: true
+disableKinds: [section]
+
+pagination:
+  pagerSize: 10
+
+taxonomies:
+  category: category
+  tag: tag
+
+security:
+  allowContent: ['^text/html$']
+
+markup:
+  goldmark:
+    renderer:
+      unsafe: true
+
+params:
+  author: Waldemar Brakowski
+  description: Tips, tricks and deep dives on Microsoft Dynamics 365 Business Central and AL development.
+  github: https://github.com/wbrakowski
+  giscus:
+    repo: ""
+    repoId: ""
+    category: ""
+    categoryId: ""
+
+menus:
+  main:
+    - name: Home
+      url: /
+      weight: 1
+    - name: About
+      url: /about/
+      weight: 2
+    - name: Downloads
+      url: /downloads/
+      weight: 3
+    - name: Legal Notice
+      url: /legal-notice/
+      weight: 4

@@ -1,0 +1,26 @@
+{{ $all := index hugo.Data.comments (string .Params.wpid) }}
+<section class="comments" id="comments">
+  {{ if $all }}
+  <h2>{{ len $all }} {{ if eq (len $all) 1 }}Comment{{ else }}Comments{{ end }}</h2>
+  {{ partial "comment-list.html" (dict "all" $all "parent" 0) }}
+  {{ end }}
+
+  {{ with site.Params.giscus.repoId }}
+  <h2>Add a comment</h2>
+  <p class="note">Comments are stored as GitHub Discussions. A GitHub account is required to comment.</p>
+  <script src="https://giscus.app/client.js"
+    data-repo="{{ site.Params.giscus.repo }}"
+    data-repo-id="{{ site.Params.giscus.repoId }}"
+    data-category="{{ site.Params.giscus.category }}"
+    data-category-id="{{ site.Params.giscus.categoryId }}"
+    data-mapping="pathname"
+    data-strict="0"
+    data-reactions-enabled="1"
+    data-emit-metadata="0"
+    data-input-position="top"
+    data-theme="preferred_color_scheme"
+    data-lang="en"
+    crossorigin="anonymous"
+    async></script>
+  {{ end }}
+</section>

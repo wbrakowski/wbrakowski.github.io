@@ -1,0 +1,52 @@
+---
+title: "How to Copy Reports in AL  the Smart Way"
+date: 2023-06-09T13:07:25
+lastmod: 2023-06-09T13:19:05
+slug: "how-to-copy-reports-in-al-the-smart-way"
+url: "/2023/06/09/how-to-copy-reports-in-al-the-smart-way/"
+wpid: 1610
+description: "Copying Reports for Business Central in VS Code / AL can be a time consuming task. For example, if you want to extend the sales invoice “Standard Sales – Invoice” – 1306, you normally need to create a copy of this report first. For this it is necessary to copy the .al code of the…"
+category: ["AL"]
+tag: ["AL","AL Navigator","Business Central","REPORT","Visual Studio Code","Visual Studio Marketplace"]
+---
+<p>Copying Reports for Business Central in VS Code / AL can be a time consuming task. For example, if you want to extend the sales invoice &#8220;Standard Sales &#8211; Invoice&#8221; &#8211; 1306, you normally need to create a copy of this report first.</p>
+
+
+
+<p>For this it is necessary to copy the .al code of the file. In addition to that, the layouts either have to be downloaded from the web client or they have to be tediously searched in the .app file and copied from there. To save you these unnecessary repetitive clicks, I built a new functionality into my VS Code Extension <a href="https://marketplace.visualstudio.com/items?itemName=wbrakowski.al-navigator">AL Navigator</a>:</p>
+
+
+
+<p>&#8220;AL Navigator: Create a new report&#8221;</p>
+
+
+
+<p>The function extracts the report from the .app file and copies it to your workspace. If the extension finds a folder &#8220;report&#8221;, the files will be copied there, otherwise into the root folder of your workspace. </p>
+
+
+
+<p>Pictures and videos are worth a thousand words, so check it out for yourself.</p>
+
+
+
+<p>How to copy a report easily:</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2023/06/createNewReport.gif" alt="" width="1023" height="675" class="wp-image-1611" loading="lazy" /></figure>
+
+
+
+<p>How to create a report extension with the layout of the source report: </p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2023/06/createNewReportExtension.gif" alt="" width="1023" height="675" class="wp-image-1612" loading="lazy" /><figcaption><br></figcaption></figure>
+
+
+
+<p>Hope this saves you some time. Enjoy. I am always grateful for feedback.</p>
+
+
+
+<p>You may also want to check out my blog post <a href="/2020/11/30/9-tips-for-developing-reports-in-al/">9 Tips for Developing Reports in AL</a>.</p>

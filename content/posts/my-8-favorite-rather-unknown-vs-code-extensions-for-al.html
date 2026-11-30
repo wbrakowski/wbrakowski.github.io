@@ -1,0 +1,632 @@
+---
+title: "My 8 Favorite Rather Unknown VS Code Extensions for AL"
+date: 2022-02-09T08:51:52
+lastmod: 2022-04-13T09:31:19
+slug: "my-8-favorite-rather-unknown-vs-code-extensions-for-al"
+url: "/2022/02/09/my-8-favorite-rather-unknown-vs-code-extensions-for-al/"
+wpid: 1430
+description: "More and more developers are venturing their first bold steps into AL terrain. Gone are the days when dinosaurs could move on safe C/AL ground and look forward to new developments in a cheerful and leisurely manner. With the move to the VS Code development environment and the AL programming language, we as a developer…"
+category: ["AL","VS Code Extensions","VS Code Tips & Tricks"]
+tag: ["AL","Extension","VS Code"]
+---
+<p>More and more developers are venturing their first bold steps into AL terrain. Gone are the days when dinosaurs could move on safe C/AL ground and look forward to new developments in a cheerful and leisurely manner.</p>
+
+
+
+<p>With the move to the VS Code development environment and the AL programming language, we as a developer community have the opportunity to adapt VS Code to our needs. Innovations in the AL area are happening faster and faster, new extensions are sprouting from the ground and it&#8217;s hard to keep an overview of them. </p>
+
+
+
+<p>Many developers know by now the popular VS Code Extensions for AL like Andrzej Zwierzchowski&#8217;s <a href="https://marketplace.visualstudio.com/items?itemName=andrzejzwierzchowski.al-code-outline">AZ AL Dev Tools/AL Code Outline</a> (God, the name of the extension is almost harder to pronounce than Andrzej&#8217;s name) and waldo&#8217;s <a href="https://marketplace.visualstudio.com/items?itemName=waldo.crs-al-language-extension">CRS AL Language Extension</a>. But what about other VS Code Extensions that don&#8217;t have so many installs/downloads yet? </p>
+
+
+
+<p>I took the time and tested 22 VS Code Extensions for AL. I only tested extensions that have less than 5,000 installs and are not extension packs.  Extensions that are only for internal use in companies are also excluded. And if you&#8217;re wondering now if I have nothing better to do than test so many extensions…well, I&#8217;d like to know that too, haha.</p>
+
+
+
+<p>For the stressed developers with little time I have created a small overview right at the beginning with the coolest features of the extensions from my point of view. If you don&#8217;t have much time, take a look at the short overview and forget about the detailed overview. </p>
+
+
+
+<p>Oh yeah. I wrote two blogposts a while back that should make your life in AL easier as well. You might want to check them out: </p>
+
+
+
+<ul class="wp-block-list"><li><a href="/2020/11/30/9-tips-for-developing-reports-in-al/">9 Tips for Developing Reports in AL</a></li><li><a href="/2020/12/07/13-vs-code-settings-to-save-you-time-in-al/">13 VS Code Settings to Save You Time In AL</a></li></ul>
+
+
+
+<p>Feel free to let me know if I forgot an extension that you think belongs here. I have tried to dig out all extensions, but it can always be that one has fallen under the table.</p>
+
+
+
+<h2 class="wp-block-heading">TLDR: The 8 Coolest Extensions and Features </h2>
+
+
+
+<p>These are the 8 extensions and features that are definitely worth testing:</p>
+
+
+
+<ol class="wp-block-list"><li><a href="http://%20https//marketplace.visualstudio.com/items?itemName=dynasist.al-studio">AL Studio</a>  </li><li><a href="https://marketplace.visualstudio.com/items?itemName=fluxxusnl.atdd-testscriptor">ATDD.TestScriptor</a>  </li><li><a href="http:// https://marketplace.visualstudio.com/items?itemName=DSaladin.al-object-helper">AL Object Helper: </a>Open AL Object</li><li><a href="https://marketplace.visualstudio.com/items?itemName=HimanshuSharma.vscode-al-variable-quickfixes">AL Variable Quickfixes: </a>Remove Unused Variables</li><li><a href="https://marketplace.visualstudio.com/items?itemName=joneug.mdal">mdAL</a> </li><li><a href="https://marketplace.visualstudio.com/items?itemName=EdySpider.alstructurecreator">AL Structure Creator</a>: Create All Folder Structure</li><li><a href="http:// https://marketplace.visualstudio.com/items?itemName=MSNRaju.al-productivity-tools">AL Productivity Tools</a>: Fix AL CodeCop Issues</li><li><a href="https://marketplace.visualstudio.com/items?itemName=bcentral.alcentral">AL Central</a>: Generate E/R diagrams for BCentral.dev (<strong>paid service</strong>) </li></ol>
+
+
+
+<h2 class="wp-block-heading">The Complete Unsorted List: 22 Extensions</h2>
+
+
+
+<p>This is an unsorted list of the tested extensions. I used smileys to indicate my opinion of the extensions:</p>
+
+
+
+<ul class="wp-block-list"><li>🙂 = You should definitely try the extension!</li><li>😐 = It is worth to try the extension if you want to.</li><li>🙁 = The extension is not useful for me.</li></ul>
+
+
+
+<h3 class="wp-block-heading">1. DSaladin &#8211;<a href="https://marketplace.visualstudio.com/items?itemName=DSaladin.al-object-helper"> AL Object Helper</a> 🙂 </h3>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2022/02/image-26.png" alt="" width="780" height="657" class="wp-image-1499" loading="lazy" /></figure>
+
+
+
+<p>AL Object Helper was a pleasant surprise among the tested extensions. It contains a really cool feature called &#8220;Open AL Object&#8221; that allows you to open any object from the apps. This is an elegant way to open object definitions if you are too lazy to go the AL Object Designer or AZ AL Dev Tools route. We are developers, after all. Being lazy is in our blood.</p>
+
+
+
+<p>I created a new AL Project with a few files for testing the command. In this project I have opened the table &#8220;Customer&#8221; and my custom page &#8220;My Setup&#8221;:</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2022/01/ALObjectHelper-1.gif" alt="This image has an empty alt attribute; its file name is ALObjectHelper-1.gif" loading="lazy" /></figure>
+
+
+
+<p>This feature is definitely one you should try. However, I noticed that the extension sometimes takes a long time to load the objects when opening an AL project. For more complex projects, it sometimes gets stuck when loading and can&#8217;t open any objects.</p>
+
+
+
+<h3 class="wp-block-heading">2. Dmitry Katson &#8211; <a href="https://marketplace.visualstudio.com/items?itemName=dkatson.vscode-airapps-ial">iAL</a> 🙁</h3>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2022/02/image-27.png" alt="" width="787" height="529" class="wp-image-1501" loading="lazy" /></figure>
+
+
+
+<p>The general idea: &#8220;Just type the name of your action and iAL will propose the best image for it using machine learning algorithms.&#8221; I liked the idea of this extension but unfortunately it does not seem to work anymore and the repository is no longer being maintained.</p>
+
+
+
+<p>This example is taken from the readme of the extension:</p>
+
+
+
+<figure class="wp-block-image"><img src="https://raw.githubusercontent.com/dkatson/vscode-airapps-ial/master/images/iAL.getimage.gif" alt="" loading="lazy" /></figure>
+
+
+
+<p>When I try to use the same example, I get this error:</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2022/01/image.png" alt="" width="320" height="81" class="wp-image-1432" loading="lazy" /></figure>
+
+
+
+<h3 class="wp-block-heading">3. Kepty.cz &#8211; <a href="https://marketplace.visualstudio.com/items?itemName=ARTAAAEfromCzechiaKeptycz.al-id-range-manager">AL ID Range Manager</a> 😐</h3>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2022/02/image-28.png" alt="" width="844" height="446" class="wp-image-1502" loading="lazy" /></figure>
+
+
+
+<p>This extension is for centralized object ID assignment. If I remember correctly, the prototype was built during a hackathon and then improved after that.</p>
+
+
+
+<p>I remember that I wanted to try this extension a few months ago but then stopped as I read through the readme. It just seemed way too complicated. You also had to install an app in Business Central to make this work. From my point of view, this extension is not needed anymore because <a href="https://marketplace.visualstudio.com/items?itemName=vjeko.vjeko-al-objid">AL Object ID Ninja</a> solves the same issues in a much easier way.</p>
+
+
+
+<h3 class="wp-block-heading">4. Abakion &#8211; <a href="https://marketplace.visualstudio.com/items?itemName=Abakion.abakion-al-helper">Abakion AL Helper</a> 😐</h3>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2022/02/image-29.png" alt="" width="728" height="493" class="wp-image-1503" loading="lazy" /></figure>
+
+
+
+<p>There is one command that I find interesting in the Abakion AL Helper: &#8220;ABH: GO!&#8221; </p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2022/01/image-3.png" alt="This image has an empty alt attribute; its file name is image-3.png" loading="lazy" /></figure>
+
+
+
+<p>On the screenshot below you can see the result. Left side: &#8220;ABH: GO!&#8221;, right side: &#8220;AL: GO!&#8221; As you can see, the Abakion AL Helper creates a folder for the logo and includes the logo in the app.json. It also creates the files &#8220;extensions.json&#8221; and &#8220;settings.json&#8221; with recommended settings and extensions for the project. If you find this useful, you might want to try this extension.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2022/01/image-2.png" alt="" width="632" height="222" class="wp-image-1435" loading="lazy" /></figure>
+
+
+
+<p>All the other commands of the extension listed here:</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2022/01/image-4.png" alt="" width="666" height="244" class="wp-image-1437" loading="lazy" /></figure>
+
+
+
+<p>&#8230;are pretty much already part of the <a href="https://marketplace.visualstudio.com/items?itemName=andrzejzwierzchowski.al-code-outline">AZ AL Dev Tools Extension</a>. </p>
+
+
+
+<h3 class="wp-block-heading">5. Daniel &#8211; <a href="https://marketplace.visualstudio.com/items?itemName=daniel-nt.al-translation-center">AL Translation Center</a> 😐</h3>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2022/02/image-32.png" alt="" width="736" height="438" class="wp-image-1506" loading="lazy" /></figure>
+
+
+
+<p>The extension has the following commands:</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2022/01/image-9.png" alt="" width="418" height="78" class="wp-image-1443" loading="lazy" /></figure>
+
+
+
+<p>I tested all of the three commands and could not see any reason why I should use this extension. Similiar functionalities already exist in the extensions <a href="https://marketplace.visualstudio.com/items?itemName=rvanbekkum.xliff-sync">XLIFF Sync</a>, <a href="https://marketplace.visualstudio.com/items?itemName=ClipDynamics.al-language-tools">AL Language Tools</a> or <a href="https://marketplace.visualstudio.com/items?itemName=nabsolutions.nab-al-tools">NAB AL Tools</a>. It makes more sense to use these extensions because they are well tested. Besides, the public repository for the AL Translation Center is empty what makes it difficult to check what exactly it is doing.</p>
+
+
+
+<h2 class="wp-block-heading">6. Himanshu Sharma &#8211; <a href="https://marketplace.visualstudio.com/items?itemName=HimanshuSharma.vscode-al-variable-quickfixes">AL Variable Quickfix</a> 🙂</h2>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2022/02/image-33.png" alt="" width="789" height="429" class="wp-image-1508" loading="lazy" /></figure>
+
+
+
+<p>A pleasant surprise. This extension has some really cool features:</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2022/01/image-13.png" alt="" width="637" height="228" class="wp-image-1451" loading="lazy" /></figure>
+
+
+
+<p>My personal favorite: Remove unused global/local variables. This removes the unused variables (who would have thought that). The function is similar to the CodeAction from the extension <a href="https://marketplace.visualstudio.com/items?itemName=davidfeldhoff.al-codeactions">AL CodeActions</a>. If you don&#8217;t know what function I&#8217;m talking about…I&#8217;m talking about this one (excerpt from the readme of AL CodeActions):</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2022/02/image-36.png" alt="" width="755" height="218" class="wp-image-1511" loading="lazy" /></figure>
+
+
+
+<p>The feature &#8220;Rearrange the global/local variables as per the recommended datatype sequence in AL&#8221; already exists in the extensions <a href="https://marketplace.visualstudio.com/items?itemName=andrzejzwierzchowski.al-code-outline">AZ AL Dev Tools</a> und im <a href="https://marketplace.visualstudio.com/items?itemName=rasmus.al-var-helper">AL Variable Helper</a>. Also included in AL Variable Helper is the feature &#8220;Update keywords casing in all files&#8221;, whereas in AL Variable Helper the casing of keywords is corrected only in the current file.</p>
+
+
+
+<p>In the following gif from the readme of the AL Variable Quickfix you can see AL Variable Quickfix in action. Personally, I don&#8217;t like the addition of an &#8220;L&#8221; suffix for local variables and a &#8220;G&#8221; suffix for global variables, but that&#8217;s up to you.</p>
+
+
+
+<figure class="wp-block-image"><img src="https://media.giphy.com/media/KvmTh1ACIWKl9rCAZf/giphy.gif" alt="Demo" loading="lazy" /></figure>
+
+
+
+<p>I also find the feature &#8220;Update Variable Name (Alt +I)&#8221; really cool. </p>
+
+
+
+<figure class="wp-block-image"><img src="https://media.giphy.com/media/5tkb1bdYTXlXocjGAw/giphy.gif" alt="Demo" loading="lazy" /></figure>
+
+
+
+<h3 class="wp-block-heading">7. Statical &#8211; <a href="https://marketplace.visualstudio.com/items?itemName=statical.prism-al">Prism for AL Connector</a> 😐</h3>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2022/02/image-37.png" alt="" width="789" height="622" class="wp-image-1516" loading="lazy" /></figure>
+
+
+
+<p>If you have not heard about Prism so far, you should definitely <a href="https://www.stati-cal.com/">have a look at it</a>. It allows you to analyse and browse code. It is extremely useful if you for example want to find usages of insert/delete/modify on a given table  . The Prism for AL Connector provides a navigation between VS Code and Prism, which is a separate app outside of VS code. You are already using Prism? Alright, then this extension might be useful for you!</p>
+
+
+
+<p>Example copied from stati-cal.com:</p>
+
+
+
+<figure class="wp-block-image"><img src="https://www.stati-cal.com/img/prism-for-al/vs-prism.jpg" alt="" loading="lazy" /></figure>
+
+
+
+<h3 class="wp-block-heading">8. Mysolution BV &#8211; <a href="https://marketplace.visualstudio.com/items?itemName=MysolutionBV.mysalhelper">Mysolution AL Helper</a> 😐</h3>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2022/02/image-38.png" alt="" width="798" height="523" class="wp-image-1517" loading="lazy" /></figure>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2022/01/image-15.png" alt="" width="570" height="308" class="wp-image-1453" loading="lazy" /></figure>
+
+
+
+<p>There is one feature that I found interesting: &#8220;Build App and create Translation file&#8221;. By using this command, a csv-file with your captions or missing captions is created.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2022/01/image-17.png" alt="" width="753" height="440" class="wp-image-1455" loading="lazy" /></figure>
+
+
+
+<p>Before using the features, you might want to set your languages in the extension settings:</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2022/01/image-16.png" alt="" width="883" height="410" class="wp-image-1454" loading="lazy" /></figure>
+
+
+
+<p>If i remember correctly, the command &#8220;MYS: Process Translation file and keep xlf file (no publishing) will create the translation file specified in the extension settings:</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2022/01/image-18.png" alt="" width="393" height="64" class="wp-image-1456" loading="lazy" /></figure>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2022/01/image-19.png" alt="" width="446" height="359" class="wp-image-1457" loading="lazy" /></figure>
+
+
+
+<p>I did not test the Microsoft Translator cognitive services as I did not want to invest to time to set it up.<br></p>
+
+
+
+<h3 class="wp-block-heading"> 9. bcentral &#8211; <a href="http://%20https//marketplace.visualstudio.com/items?itemName=bcentral.alcentral">AL Central</a> 🙂</h3>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2022/02/image-39.png" alt="" width="740" height="797" class="wp-image-1520" loading="lazy" /></figure>
+
+
+
+<p>Wow. Awesome extension. If you need E/R diagrams, this extension is definitely worth a try. One caveat: To really use it, you need to pay for it.</p>
+
+
+
+<p>By using the command &#8220;AL Central: Generate E/R diagrams for BCentral.dev&#8221; a file called &#8220;bcentral.zip&#8221; will be generated in your project folder.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2022/01/image-21.png" alt="" width="333" height="86" class="wp-image-1459" loading="lazy" /></figure>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2022/01/image-22.png" alt="" width="373" height="433" class="wp-image-1460" loading="lazy" /></figure>
+
+
+
+<p>Upload the file to bcentral.dev to see the E/R diagrams. In order to upload the file, you will have to create an account.</p>
+
+
+
+<h3 class="wp-block-heading">10. joneug &#8211; <a href="https://marketplace.visualstudio.com/items?itemName=joneug.mdal">mdAL</a> 🙂</h3>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2022/02/image-40.png" alt="" width="772" height="483" class="wp-image-1521" loading="lazy" /></figure>
+
+
+
+<p>You might remember that waldo wrote a whole blog post about this language extension. It would require a lot of explanation and time for me to describe it here, so I will just link to <a href="https://www.waldo.be/2020/12/18/model-driven-software-development-for-business-central-with-mdal/">waldo&#8217;s blog post</a>. From my point of view, this is an awesome extension that everyone should try!</p>
+
+
+
+<h3 class="wp-block-heading">11. mmatthiesen &#8211; <a href="http:// https://marketplace.visualstudio.com/items?itemName=mmatthiesen.updateappversion">Update App Version</a> 😐</h3>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2022/02/image-41.png" alt="" width="823" height="382" class="wp-image-1522" loading="lazy" /></figure>
+
+
+
+<p>A very basic and simple extension. Use one of the following two commands to update the version in your app.json. Decide for yourself if this is useful for you.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2022/02/image-42.png" alt="" width="304" height="82" class="wp-image-1523" loading="lazy" /></figure>
+
+
+
+<p><br>Before updating:</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2022/01/image-25.png" alt="" width="480" height="595" class="wp-image-1464" loading="lazy" /></figure>
+
+
+
+<p>After updating:</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2022/01/image-26.png" alt="" width="423" height="543" class="wp-image-1465" loading="lazy" /></figure>
+
+
+
+<h3 class="wp-block-heading">12. mmatthiesen &#8211; <a href="https://marketplace.visualstudio.com/items?itemName=mmatthiesen.localize-lens">Localize Lens</a> 🙁</h3>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2022/02/image-43.png" alt="" width="759" height="401" class="wp-image-1524" loading="lazy" /></figure>
+
+
+
+<p>In the beginning I thought this was a pretty cool idea, although I do not really understand how this is supposed to work if you have apps that are dependent from your app. I tried to use the extension but could not make it work. I even used the example below from the readme file, but there never was an option to localize my procedures.</p>
+
+
+
+<figure class="wp-block-image"><img src="https://github.com/mjmatthiesen/localize-lens/raw/master/assets/usage.gif" alt="" loading="lazy" /></figure>
+
+
+
+<h2 class="wp-block-heading">13. Ajay Jain &#8211; <a href="https://marketplace.visualstudio.com/items?itemName=AjayJain.dynamictiles">Dynamics Role Centre</a> 🙁</h2>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2022/02/image.png" alt="" width="748" height="490" class="wp-image-1470" loading="lazy" /></figure>
+
+
+
+<p>I have no idea what this extension is doing. There are no feature contributions inside of vs code so there seem to be no commands that you can use. No github repository was specified. </p>
+
+
+
+<h3 class="wp-block-heading">14. NAVBaaS &#8211; <a href="https://marketplace.visualstudio.com/items?itemName=NAVBaaS.git">NAVBaaS Git</a> 😐</h3>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2022/02/image-44.png" alt="" width="777" height="450" class="wp-image-1528" loading="lazy" /></figure>
+
+
+
+<p>I&#8217;ll be honest with you here. The last time I touched C/SIDE was 2 years ago. I was not willing to create a C/SIDE environment in order to test this extension. I am sure that this used to be a very useful extension, but I doubt that a lot of people are still using C/SIDE and want to sync it with git. If you are one of the people who thinks this is still a great extension, feel free to insult me in the comments. 🙂</p>
+
+
+
+<h3 class="wp-block-heading">15. EdySpider &#8211; <a href="https://marketplace.visualstudio.com/items?itemName=EdySpider.alstructurecreator">AL Structure Creator</a> 🙂</h3>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2022/02/image-45.png" alt="" width="764" height="695" class="wp-image-1529" loading="lazy" /></figure>
+
+
+
+<p>When I read the feature description, it strongly reminded me of <a href="https://marketplace.visualstudio.com/items?itemName=waldo.crs-al-language-extension">waldo&#8217;s CRS AL Language Extension</a>. The extension helps you organize and name your files.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2022/02/image-2.png" alt="" width="746" height="121" class="wp-image-1472" loading="lazy" /></figure>
+
+
+
+<p>Have a look at this gif from the extension readme to see what it can do for you:</p>
+
+
+
+<figure class="wp-block-image"><img src="https://github.com/edyspider/ALStructureCreator/raw/HEAD/images/ES-AL-SC_CreateAllStructure.gif" alt="ALStructureCreator-CreateAllStructure" loading="lazy" /></figure>
+
+
+
+<p>What differentiates this extension from the CRS extension is the fact that you can define your own folder structure. I tried that myself for the following repository:</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2022/02/image-4.png" alt="" width="305" height="315" class="wp-image-1474" loading="lazy" /></figure>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2022/02/image-5.png" alt="" width="204" height="71" class="wp-image-1475" loading="lazy" /></figure>
+
+
+
+<p> After I use the command &#8220;ES: Create All Folder Structure&#8221;, my project looks like this. It created new folders for my project.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2022/02/image-6.png" alt="" width="334" height="534" class="wp-image-1476" loading="lazy" /><figcaption><br><br></figcaption></figure>
+
+
+
+<p>After that, I used the command &#8220;ES: Reorganize files&#8221; to move the files into the correct folders. For some reason, it did not work. I tried it again with a very simple project (I only used &#8220;AL: Go!&#8221;) but it still did not work. The problem may be the extension or the person sitting in front of the screen.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2022/02/image-7.png" alt="" width="132" height="78" class="wp-image-1477" loading="lazy" /></figure>
+
+
+
+<p>I think this is a really useful extension if you want to create your own folder structures in AL projects. Give it a try!</p>
+
+
+
+<h3 class="wp-block-heading">16. Márton Sági &#8211; <a href="https://marketplace.visualstudio.com/items?itemName=martonsagi.nav-cside-color-theme">Dynamics NAV C/Side Theme</a> 😐</h3>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2022/02/image-46.png" alt="" width="746" height="540" class="wp-image-1531" loading="lazy" /></figure>
+
+
+
+<p>Márton seems to have a lot of time or he is very efficient as he is already the author of the <a href="http://l">AL Object Designer</a> and <a href="https://marketplace.visualstudio.com/items?itemName=dynasist.al-studio">AL Studio</a>. He created a theme to change the appearance of VS Code. When you use the theme, VS Code will look like in the picture below, taken from the extension description.</p>
+
+
+
+<figure class="wp-block-image"><img src="https://raw.githubusercontent.com/martonsagi/nav-cside-color-theme/master/images/preview.png" alt="" loading="lazy" /></figure>
+
+
+
+<h3 class="wp-block-heading">17. Lukas Struckl &#8211; <a href="https://marketplace.visualstudio.com/items?itemName=LukasStruckl.ndp-al-theme">NDP AL Theme</a> 😐</h3>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2022/02/image-48.png" alt="" width="678" height="425" class="wp-image-1534" loading="lazy" /></figure>
+
+
+
+<p>Not much to say about this extension. If you use it, VS Code will look like you can see on the picture below:</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2022/02/image-9-1024x705.png" alt="" width="1024" height="705" class="wp-image-1479" loading="lazy" /></figure>
+
+
+
+<h3 class="wp-block-heading">18. MSN Raju &#8211; <a href="https://marketplace.visualstudio.com/items?itemName=MSNRaju.al-productivity-tools">AL Productivity Tools</a> 🙂</h3>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2022/02/image-11.png" alt="" width="720" height="465" class="wp-image-1481" loading="lazy" /></figure>
+
+
+
+<p>Unfortunately, this extension does not have a lot of pictures or gifs to describe its features, but it does have some quite cool things to offer. Use the command &#8220;Fix AL CodeCop Issues&#8221; to apply the fixes listed below. I am not sure what &#8220;Type definition (colon)&#8221; does, but yea. I guess I understand what it should do, but I could not make it do it, haha.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2022/02/image-16.png" alt="" width="636" height="474" class="wp-image-1486" loading="lazy" /></figure>
+
+
+
+<p>I created a small example to use the feature &#8220;Fix AL CodeCop Issues&#8221;. This is my pageextension before using the command:</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2022/02/image-23.png" alt="" width="518" height="643" class="wp-image-1493" loading="lazy" /></figure>
+
+
+
+<p>After using the command&#8230;</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2022/02/image-19.png" alt="" width="227" height="73" class="wp-image-1489" loading="lazy" /></figure>
+
+
+
+<p>My file looks like this. Procedures, triggers and variables are reordered. The casing of key words was fixed.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2022/02/image-24.png" alt="" width="530" height="616" class="wp-image-1494" loading="lazy" /></figure>
+
+
+
+<p>If you need to create a Guid, there is also a command that can insert a Guid for you. In below screenshot the Guid in the red rectangle was inserted.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2022/02/image-49.png" alt="" width="729" height="319" class="wp-image-1535" loading="lazy" /></figure>
+
+
+
+<p>By using the command &#8220;MSN: Export Diagnostics&#8221; a diagnostics file in xlsx format will be created in your project:</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2022/02/image-50-1024x485.png" alt="" width="1024" height="485" class="wp-image-1536" loading="lazy" /></figure>
+
+
+
+<p>There are also some commands for file naming and tooltips, but I am not too excited about them because similiar commands already exist in the <a href="https://marketplace.visualstudio.com/items?itemName=waldo.crs-al-language-extension">CRS extension</a> and <a href="https://marketplace.visualstudio.com/items?itemName=andrzejzwierzchowski.al-code-outline">AZ AL Dev Tools</a>.</p>
+
+
+
+<p>My conclusion: Try this extension. It is definitely worth it!</p>
+
+
+
+<h3 class="wp-block-heading">19. Alna Business &#8211; <a href="https://marketplace.visualstudio.com/items?itemName=alnabusiness.abs-cal-extension">ABS C/AL Tools Extension</a> 😐</h3>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2022/02/image-12.png" alt="" width="726" height="595" class="wp-image-1482" loading="lazy" /></figure>
+
+
+
+<p>Once again: I am not interested in C/SIDE anymore, so I did not want to try this app. I do not think it is of much use these days anymore.</p>
+
+
+
+<h3 class="wp-block-heading">20. MSN Raju &#8211; <a href="https://marketplace.visualstudio.com/items?itemName=MSNRaju.fix-al-file-names">Fix AL File Names</a> 🙁</h3>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2022/02/image-13.png" alt="" width="570" height="483" class="wp-image-1483" loading="lazy" /></figure>
+
+
+
+<p><a href="https://marketplace.visualstudio.com/items?itemName=waldo.crs-al-language-extension">Waldo&#8217;s CRS Extension</a> already covers the same functionalities, so I recommend to use the CRS extension instead.</p>
+
+
+
+<h3 class="wp-block-heading">21. fluxxus.nl &#8211; <a href="https://marketplace.visualstudio.com/items?itemName=fluxxusnl.atdd-testscriptor">ATDD.TestScriptor</a> 🙂</h3>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2022/02/image-14.png" alt="" width="701" height="425" class="wp-image-1484" loading="lazy" /></figure>
+
+
+
+<p>Wow, this name is definitely a tongue breaker. Everyone who is into testing should definitely check out the extension. Have a look at the screenshot below from the extension readme to see how the extension can help you. I think this should be enough to make you curious and check out the readme of the extension yourself.</p>
+
+
+
+<figure class="wp-block-image"><img src="https://github.com/fluxxus-nl/ATDD.TestScriptor.VSCodeExtension/raw/HEAD/media/Opening%20ATDD.TestScriptor.gif" alt="Opening ATDD.TestScriptor" loading="lazy" /></figure>
+
+
+
+<figure class="wp-block-image"><img src="https://github.com/fluxxus-nl/ATDD.TestScriptor.VSCodeExtension/raw/HEAD/media/Converting%20ATDD%20information.gif" alt="Converting ATDD information" loading="lazy" /></figure>
+
+
+
+<h3 class="wp-block-heading">22. Dynasist Solutions Kft. &#8211; <a href="https://marketplace.visualstudio.com/items?itemName=dynasist.al-studio">AL Studio</a> 🙂</h3>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2022/02/image-15.png" alt="" width="674" height="580" class="wp-image-1485" loading="lazy" /></figure>
+
+
+
+<p>This extension is like the AL Object Designer on steroids. Really hard to describe as it has a lot of features, including a translation manager, a workspace overview and object browser + editor. Please note that there is a free version and a premium version of this app. Check out their <a href="https://www.youtube.com/channel/UCyLKtnecuIOiD13dfmlI64Q">Youtube Channel</a> to see the AL Studio in action.</p>
+
+
+
+<p>My opinion: A very interesting extension with a lot of awesome features. I personally do not use it as it loads too slow for the way I work. Try it yourself, you won&#8217;t regret it.</p>
+
+
+
+<figure class="wp-block-image"><img src="https://raw.githubusercontent.com/dynasist/ALStudio/master/media/alhome.png" alt="" loading="lazy" /></figure>
+
+
+
+<h2 class="wp-block-heading">The End</h2>
+
+
+
+<p><br>That&#8217;s it. I hope you learned something new in this blogpost. I always appreciate if you have some feedback regarding these extensions or if you think that some extensions are missing.</p>

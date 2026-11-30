@@ -1,0 +1,168 @@
+---
+title: "Admin Toolbox for Business Central: Updates and New Features"
+date: 2021-04-08T11:53:11
+lastmod: 2022-04-13T09:33:51
+slug: "admin-toolbox-for-business-central-updates-and-new-features"
+url: "/2021/04/08/admin-toolbox-for-business-central-updates-and-new-features/"
+wpid: 1350
+description: "In January, I introduced my Admin Toolbox for Business Central in this blog post. It has been built for OnPrem installations and offers the following functionalities: Record Deletion ToolViewing of license informationImport of licensesNot out of the box information for consultantsNEW: Publish App In the meantime I have tested the Admin Toolbox for several customers.…"
+category: ["AL","BC Apps","Business Central"]
+tag: ["AL","AL Toolbox","Business Central","Information","License","Record Deletion Tool"]
+---
+<p>In January, I introduced my Admin Toolbox for Business Central in <a href="/2021/01/13/the-ultimate-admin-toolbox-for-business-central/">this blog post</a>. It has been built for OnPrem installations and offers the following functionalities:</p>
+
+
+
+<ul class="wp-block-list"><li>Record Deletion Tool</li><li>Viewing of license information</li><li>Import of licenses</li><li>Not out of the box information for consultants</li><li><strong>NEW: Publish App</strong></li></ul>
+
+
+
+<p>In the meantime I have tested the Admin Toolbox for several customers. In the process, I noticed many more little things that I have improved. I also added new features to make it even more powerful. In the following I summarize the new changes. You can find the Admin Toolbox at <a href="https://github.com/wbrakowski/Admin-Toolbox-OnPrem">this link</a> on Github. The readme file in the project has been updated and contains the new changes.</p>
+
+
+
+<h2 class="wp-block-heading">New Feature: Publish App</h2>
+
+
+
+<p>In OnPrem installations, it is not possible to publish apps via the Extension Management Page by default. Therefore, the &#8220;normal&#8221; way is that you manually publish your app on the server via Powershell or have release agents installed on the server which do that.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2021/04/image-1.png" alt="" width="972" height="202" class="wp-image-1361" loading="lazy" /></figure>
+
+
+
+<p>That&#8217;s why I added a new PageAction to the toolbox that lets you publish apps. The functionality builds on Waldo&#8217;s hack from <a href="https://www.waldo.be/2020/06/15/deploying-from-devops-the-right-way-enabling-external-deployment-in-onprem-business-central-environments/">this blogpost</a> (Waldo&#8217;s blog seems to be a real treasury for stuff like this ;-)). </p>
+
+
+
+<figure class="wp-block-image"><img src="https://github.com/wbrakowski/Admin-Toolbox-OnPrem/raw/main/images/PublishApp.png" alt="PublishApp" loading="lazy" /></figure>
+
+
+
+<p>Waldo&#8217;s hack enables the external deployer for the server instance so that apps can be published. Therefore, it is necessary to install the external deployer on the server once with four steps before you can publish apps with the toolbox. </p>
+
+
+
+<p>The steps are very easy and can be found <a href="https://github.com/wbrakowski/Admin-Toolbox-OnPrem#how-to-install-the-external-deployer">here</a>.</p>
+
+
+
+<p>When you click on &#8220;Publish App&#8221;, you will also be informed that the External Deployer must be installed in order to publish apps. If you select the option &#8220;Learn how to install the external deployer&#8221;, the instructions from the repository readme will open in a new tab. If you click &#8220;Continue publishing app (a new tab will be opened)&#8221;, the normal &#8220;Upload and Deploy Extension&#8221; dialog opens.</p>
+
+
+
+<figure class="wp-block-image"><img src="https://github.com/wbrakowski/Admin-Toolbox-OnPrem/raw/main/images/PublishAppDialog.png" alt="PublishAppDialog" loading="lazy" /></figure>
+
+
+
+<figure class="wp-block-image"><img src="https://github.com/wbrakowski/Admin-Toolbox-OnPrem/raw/main/images/UploadAndDeploy.png" alt="UploadAndDeploy" loading="lazy" /></figure>
+
+
+
+<p>Note: If you have not installed the External Deployer before and try to publish an app, you will get the following information:</p>
+
+
+
+<figure class="wp-block-image"><img src="https://i0.wp.com/www.waldo.be/wp-content/uploads/2020/06/image-7.png?w=847&amp;ssl=1" alt="" loading="lazy" /></figure>
+
+
+
+<h2 class="wp-block-heading">New Feature: Select Table to Run (Fast Tab: Information) </h2>
+
+
+
+<p>A new function &#8220;Table Selector&#8221; has been added to the Fast Tab Information. This allows a table to be selected via an Assist Edit. </p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2021/04/image-4-1024x327.png" alt="" width="1024" height="327" class="wp-image-1364" loading="lazy" /></figure>
+
+
+
+<p>The table can then be called up via a link. </p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2021/04/image-5.png" alt="" width="197" height="117" class="wp-image-1365" loading="lazy" /></figure>
+
+
+
+<p>In addition, the &#8220;License Permission&#8221; table has been added:</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2021/04/image-6.png" alt="" width="616" height="451" class="wp-image-1367" loading="lazy" /></figure>
+
+
+
+<p>The links were fixed. There were some problems that the links did not work in Docker containers.</p>
+
+
+
+<h2 class="wp-block-heading">Improvements</h2>
+
+
+
+<p>All improvements and innovations are summarized here.</p>
+
+
+
+<h3 class="wp-block-heading">Update Tables When Page Is Opened First Time</h3>
+
+
+
+<p>Until now, the tables overview in the Admin Toolbox was empty when the user opened it for the first time. Only after executing the &#8220;Insert/Update Tables&#8221; function, the tables of the database were loaded into the overview. To make it easier for users to get started, the &#8220;Insert/Update Tables&#8221; function is executed automatically when the page is opened for the first time. It checks if there are records in the &#8220;Record Deletion&#8221; table and if not, it triggers the update. In addition, a progress dialog is now displayed when updating the tables to inform the user about the current progress.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2021/04/image-2.png" alt="" width="446" height="181" class="wp-image-1362" loading="lazy" /></figure>
+
+
+
+<h3 class="wp-block-heading">Tables Are Now a Subpage</h3>
+
+
+
+<p>In the previous version, the table &#8220;Record Deletion&#8221; was the Source Table of the main page. For this reason there was no possibility to focus or zoom the view of the tables. The tables are now displayed in a subpage. This allows to activate the focus mode. The Source Table of the main page is from now on Integer.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2021/04/image-3.png" alt="" width="973" height="463" class="wp-image-1363" loading="lazy" /></figure>
+
+
+
+<h3 class="wp-block-heading">Removed Visibility Option Field and SaveValues True</h3>
+
+
+
+<p>Previously, an option field was used to control which areas should be displayed in the toolbox. This has proven to be impractical. Therefore, the option field has been removed. Instead, the Fasttabs for the individual areas can be opened and closed normally. The settings are saved because the SaveValues property in the page is set to true from now on.</p>
+
+
+
+<h3 class="wp-block-heading">Improved Record Suggestion Functions</h3>
+
+
+
+<p>When proposing unlicensed partner or custom records, the code contained references to tables of the German localization (Database:: &#8220;Delivery Reminder Header&#8221;, Database:: &#8220;Phys. Invt. Diff. List Buffer&#8221;). This caused the repository not to compile correctly. The places were fixed and replaced with the concrete table IDs. Thanks go to Ruben who pointed this out to me and created a pull request.</p>
+
+
+
+<figure class="wp-block-image"><img src="https://user-images.githubusercontent.com/56690443/112267935-7f9da700-8c76-11eb-90cb-86eb07ca389b.png" alt="image" loading="lazy" /></figure>
+
+
+
+<p>The use of the function only makes sense if a customer license has been imported. Therefore, from now on, the function checks whether a developer or customer license is imported. The user is offered the option of importing a different license if he has not currently imported the correct one.</p>
+
+
+
+<h3 class="wp-block-heading">Removed Repository for Consultant Apps</h3>
+
+
+
+<p>In the previous version there was a repository with precompiled apps for consultants to use the apps independently in projects. This proved to be too difficult for me to maintain and therefore the repository was deleted. </p>
+
+
+
+<p>That&#8217;s it. I am always open for suggestions and ideas on how I can improve these tools.<a href=""></a></p>

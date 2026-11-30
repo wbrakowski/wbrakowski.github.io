@@ -1,0 +1,428 @@
+---
+title: "How To Add Long Text On Last Page Of Custom Word Report in Business Central"
+date: 2020-05-01T12:11:02
+lastmod: 2020-05-01T12:11:43
+slug: "how-to-add-long-text-on-last-page-of-custom-word-report-in-business-central"
+url: "/2020/05/01/how-to-add-long-text-on-last-page-of-custom-word-report-in-business-central/"
+wpid: 590
+description: "Today we look at how to print a long text on the last page of a custom Word Report. Some customers have the requirement to print terms and conditions on the last page of their sales quotes. This is exactly what we will do in this tutorial. Prerequisites I assume that you have a working…"
+category: ["AL","Microsoft Word"]
+tag: ["AL Object Designer","ALRunner","AZ AL Dev Tools","Business Central","CRS AL Language Extension","Custom Report Layout","Mirosoft Word","Report Design","Visual Studio Code"]
+---
+<p>Today we look at how to print a long text on the last page of a custom Word Report. Some customers have the requirement to print terms and conditions on the last page of their sales quotes. This is exactly what we will do in this tutorial.</p>
+
+
+
+<h2 class="wp-block-heading">Prerequisites</h2>
+
+
+
+<p>I assume that you have a working environment for Business Central in a Visual Studio Code Project. My examples are done using a Docker Container with Business Central 16. Have a look at <a href="http://It is assumed that you have a working environment for Business Central in a Visual Studio Code Project. I use a Docker Container with Business Central 16, and for this tutorial I assume that you know how to copy a standard report including Word layout into Business Central. I refer to this tutorial if you do not know how to copy a standard report or if you do not have a working environment yet.">this tutorial</a> if you do not know how to copy a standard report including Word Layout or if you do not have a working environment yet.</p>
+
+
+
+<h3 class="wp-block-heading">List of Extensions We Will Use:</h3>
+
+
+
+<ul class="wp-block-list"><li><a href="https://marketplace.visualstudio.com/items?itemName=martonsagi.al-object-designer">AL Object Designer </a>by Márton Sági </li><li><a href="https://marketplace.visualstudio.com/items?itemName=andrzejzwierzchowski.al-code-outline">AZ AL Dev Tools/AL Code Outline</a> by Andrzej Zwierzchowski</li><li><a href="https://marketplace.visualstudio.com/items?itemName=tfenster.alrunner">ALRunner</a>&nbsp;by Tobias Fenster </li></ul>
+
+
+
+<h3 class="wp-block-heading">Optional extensions:</h3>
+
+
+
+<ul class="wp-block-list"><li><a href="https://marketplace.visualstudio.com/items?itemName=waldo.crs-al-language-extension">CRS AL Language Extension</a> by Waldo </li><li><a href="https://marketplace.visualstudio.com/items?itemName=wbrakowski.al-navigator">AL Navigator</a> by me</li></ul>
+
+
+
+<h2 class="wp-block-heading">What We Will Do</h2>
+
+
+
+<p>In order to print a long text on our Word Report, we first of all need a way to store this text in a table. Fields of type &#8220;Text&#8221; are out of the question for us, because according to <a href="http://In order to print a long text in our report, we first of all need a way to store this text in a table. Fields of the type text are out of the question for us, because according to Microsoft's Object Specifications and Limitations they can contain a maximum of 2048 characters. But our terms and conditions could contain more than 2048 characters.">Microsoft&#8217;s Object Specifications and Limitations</a> they can contain a maximum of 2048 characters. But our terms and conditions could contain more than 2048 characters.</p>
+
+
+
+<p>For this reason we will use the functionality of the field &#8220;Work Description&#8221; in the table &#8220;Sales Header&#8221; and build a similar functionality. The content of the terms and conditions will be stored in the table &#8220;Sales &amp; Receivables Setup&#8221;.</p>
+
+
+
+<p>In the end, all we have to do is add the long text on our Word Report and print it.</p>
+
+
+
+<p>Below you will find the high-level steps for the experienced programmers who do not need too detailed instructions. For the ordinary mortals of us I will go into each of the high-level steps in more detail.</p>
+
+
+
+<h3 class="wp-block-heading"><strong>High Level Steps To Add Long Text on Word Report For Badasses</strong></h3>
+
+
+
+<div class="schema-how-to wp-block-yoast-how-to-block"><p class="schema-how-to-description"><strong> Add Long Text on Word Report: </strong></p> <ol class="schema-how-to-steps"><li class="schema-how-to-step" id="how-to-step-1588325875771"><strong class="schema-how-to-step-name">Copy Standard Report</strong> <p class="schema-how-to-step-text">Copy the standard report 1304 &#8220;Standard Sales &#8211; Quote&#8221; (.al and .docx) and change name and ID. This is the file that we work with.</p> </li><li class="schema-how-to-step" id="how-to-step-1588325947867"><strong class="schema-how-to-step-name">Create a table extension </strong> <p class="schema-how-to-step-text">Create a table extension for the table &#8220;Sales &amp; Receivables Setup&#8221;. Insert a new field &#8220;Terms and Conditions&#8221; in the table extension according to the field &#8220;Work Description&#8221; including the functions GetTermsAndConditions and SetTermsAndConditions. </p> </li><li class="schema-how-to-step" id="how-to-step-1588326020906"><strong class="schema-how-to-step-name"> Create a page extension </strong> <p class="schema-how-to-step-text">Create a page extension &#8220;Sales &amp; Rec. Setup Extension&#8221;. Create a new group &#8220;Documents&#8221; for the page extension and place our new field in the group. Make sure that GetTermsAndConditions is called when opening the page and SetTermsAndConditions is called when validating the field. </p> </li><li class="schema-how-to-step" id="how-to-step-1588326055880"><strong class="schema-how-to-step-name">Enter Text</strong> <p class="schema-how-to-step-text">Enter a text in the new field. </p> </li><li class="schema-how-to-step" id="how-to-step-1588326076891"><strong class="schema-how-to-step-name">Include Field in Report (.al)</strong> <p class="schema-how-to-step-text">Include the field in the report by passing it as a column in the header DataItem. When initializing the report make sure that the content is retrieved from the Sales &amp; Receivables Setup. </p> </li><li class="schema-how-to-step" id="how-to-step-1588326103764"><strong class="schema-how-to-step-name">Include Field in Layout (.docx)</strong> <p class="schema-how-to-step-text">Include the new field below the WorkDescription in the layout of the report. Ensure that a PageBreak is executed before the field is printed </p> </li><li class="schema-how-to-step" id="how-to-step-1588326116833"><strong class="schema-how-to-step-name"> Publish and Run</strong> <p class="schema-how-to-step-text"> Publish the report. Run it with &#8220;ALRunner: RunSelection&#8221; and print a sales offer. You are done, congratulations!  </p> </li></ol></div>
+
+
+
+<h2 class="wp-block-heading">Detailed Steps To Add Long Text on Word Report For the Ordinary People</h2>
+
+
+
+<p>So much for the high level steps. Now comes the detailed instructions. Let&#8217;s go into battle! </p>
+
+
+
+<h3 class="wp-block-heading">1. Copy Standard Report</h3>
+
+
+
+<p>For this step I assume that you know how to copy a standard report. If not, please read <a href="/2019/11/18/adding-a-field-to-a-standard-word-report-in-business-central/ this step I assume that you know how to copy a standard report. If not, please read my tutorial about it. To explain this step in detail would go beyond the scope of this article.">my tutorial</a> about it. To explain this step in detail would go beyond the scope of this article.</p>
+
+
+
+<p>We use the AZ AL DevTools to copy the contents of the .al file for the report 1304 &#8220;Standard Sales &#8211; Quote&#8221; and paste it into a new file. </p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/04/image-2.png" alt="" width="574" height="126" class="wp-image-702" loading="lazy" /></figure>
+
+
+
+<p>Finally, we export the layout &#8220;Sales Quote &#8211; Blue &#8211; Simple&#8221; from the Custom Report Layouts of our Business Central Web Client. </p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/04/image-3.png" alt="" width="930" height="360" class="wp-image-703" loading="lazy" /></figure>
+
+
+
+<p>At this point we have two files (1). For a correct naming of the files I recommend to use the CRS Language Extension feature &#8220;CRS: Rename &#8211; Current File&#8221; after you have given your report a name in the .al file. <a href="http://At this point we have two files (1). For a correct naming of the files I recommend to use the CRS Language Extension feature &quot;CRS: Rename - Current File&quot; after you have given your report a name in the AL file. I have dedicated a separate article to the CRS Language Extension if you want to know more about it.">I have dedicated a separate article to the CRS Language Extension</a> if you want to know more about it.</p>
+
+
+
+<p>We provide our new AL file with the ID 50100 and the name &#8220;Standard Sales &#8211; Quote Copy&#8221; (2). Afterwards we link the layout with our new .al file (3). </p>
+
+
+
+<p>You can remove the RDLC layout property at this point. If you do not remove it, an empty layout is automatically created in your project when you run the Build Task.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/04/image-4.png" alt="" width="914" height="514" class="wp-image-704" loading="lazy" /></figure>
+
+
+
+<h3 class="wp-block-heading">2. Table Extension For Table &#8220;Sales &amp; Receivables Setup&#8221;</h3>
+
+
+
+<p>We want to recreate the functionality of the field &#8220;Work Description&#8221; from the Sales Order. In the following screenshot you can see the &#8220;Work Description&#8221; in the Sales Order.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/04/image-5-1024x586.png" alt="" width="1024" height="586" class="wp-image-705" loading="lazy" /></figure>
+
+
+
+<p>To view the code for the work description, we use the AL Object Designer. Open the AL Object Designer via the command window (Ctrl + Shift + P).</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/05/image.png" alt="" width="504" height="172" class="wp-image-762" loading="lazy" /></figure>
+
+
+
+<p>Advice from me: Assign a shortcut to AL Object Designer, because you will use it very often in your projects. I myself have assigned the NumPad2 shortcut to AL Object Designer:</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/04/image-6.png" alt="" width="797" height="426" class="wp-image-706" loading="lazy" /></figure>
+
+
+
+<p>We look for table 36 and open the definition of the table by clicking on the name &#8220;Sales Header&#8221;.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/04/image-7.png" alt="" width="909" height="410" class="wp-image-707" loading="lazy" /></figure>
+
+
+
+<p>Then we search for the &#8220;Work Description&#8221; (1). We find the blob field with the ID 200 (2). But that is not all. </p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/04/image-8.png" alt="" width="649" height="489" class="wp-image-708" loading="lazy" /></figure>
+
+
+
+<p>If we now continue our search, we will come across the functions &#8220;SetWorkDescription&#8221; and &#8220;GetWorkDescription&#8221;. These functions are necessary to set or get the contents of the &#8220;Work Description&#8221; field. Otherwise the field would always be displayed without contents in Pages. Leave this file open, we will need the contents in a moment.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/04/image-20.png" alt="" width="667" height="426" class="wp-image-722" loading="lazy" /></figure>
+
+
+
+<p>We want exactly the same functionality for our field, which we will create in the &#8220;Sales &amp; Receivables Setup&#8221; below the group &#8220;Dynamics 365 Sales&#8221;.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/04/image-10.png" alt="" width="953" height="713" class="wp-image-712" loading="lazy" /></figure>
+
+
+
+<p>Let&#8217;s create a new table extension for the table &#8220;Sales &amp; Receivables Setup&#8221; using the ttableext snippet.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/05/image-1.png" alt="" width="602" height="214" class="wp-image-764" loading="lazy" /></figure>
+
+
+
+<p>Showtime. Copy the field definition of the field &#8220;Work Description&#8221; from the Sales Header into our table extension. Then also copy the functions GetWorkDescription and SetWorkDescription.</p>
+
+
+
+<p>In our table extension we change Work Description to Terms and Conditions everywhere. The result looks like this:</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/04/image-21.png" alt="" width="732" height="646" class="wp-image-723" loading="lazy" /></figure>
+
+
+
+<h3 class="wp-block-heading">3. Page Extension &#8220;Sales &amp; Rec. Setup Extension&#8221;</h3>
+
+
+
+<p>Let&#8217;s go. For the next step we will have a look at the definition of the page &#8220;Sales Order&#8221;. Again we use the AL Object Designer.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/04/image-14.png" alt="" width="907" height="311" class="wp-image-716" loading="lazy" /></figure>
+
+
+
+<p>If we search for &#8220;Work Description&#8221; here (1), we find a group &#8220;Work Description&#8221;, in which also an OnValidate trigger is defined (2). </p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/04/image-15.png" alt="" width="658" height="672" class="wp-image-717" loading="lazy" /></figure>
+
+
+
+<p>Take a closer look at the code of the field within the group. Here, not the &#8220;Work Description&#8221; itself is used, but a global text variable WorkDescription. </p>
+
+
+
+<p>This global variable is set in the OnValidate trigger with the table function &#8220;SetWorkDescription&#8221; when you change the value in the page.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/04/image-17.png" alt="" width="485" height="284" class="wp-image-719" loading="lazy" /></figure>
+
+
+
+<p>To be able to display the content of the field on the page initially, the content of the field must be retrieved from the table with the function &#8220;GetWorkDescription&#8221;.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/04/image-19.png" alt="" width="391" height="171" class="wp-image-721" loading="lazy" /></figure>
+
+
+
+<p>Enough with the jibber-jabber. Let&#8217;s get chopping. We create a Page Extension &#8220;Sales &amp; Rec. Setup Extension&#8221; based on the functionality of the Sales Order. For this we add the code of the group &#8220;Work Description&#8221; after the group &#8220;Dynamics 365 Sales&#8221;. We change the caption of the group &#8220;Work Description&#8221; to &#8220;Documents&#8221;.</p>
+
+
+
+<p>Then we change &#8220;Work Description&#8221; to &#8220;Terms and Conditions&#8221; everywhere. The result looks like this:</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/04/image-24.png" alt="" width="725" height="709" class="wp-image-728" loading="lazy" /></figure>
+
+
+
+<h3 class="wp-block-heading">4. Set Terms and Conditions Text</h3>
+
+
+
+<p>Next we run &#8220;Run Without Debugging&#8221; (Ctrl + F5). As a result, your Web Client opens. Make sure to open it manually if it does not open automatically.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/05/image-2.png" alt="" width="254" height="130" class="wp-image-770" loading="lazy" /></figure>
+
+
+
+<p>Open the Page Sales &amp; Receivables Setup in your Web Client. It is time to get creative. Let&#8217;s add a text for our Terms and Conditions!</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/04/image-25.png" alt="" width="933" height="789" class="wp-image-730" loading="lazy" /></figure>
+
+
+
+<h3 class="wp-block-heading">5. Integrate New Field in Report Dataset</h3>
+
+
+
+<p>Slowly we are approaching the end, we are already very far. We open the .al file of our report and create a new global variable &#8220;SalesReceivablesSetup&#8221;.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/04/image-26.png" alt="" width="643" height="415" class="wp-image-732" loading="lazy" /></figure>
+
+
+
+<p>In the OnInitReport function, we make sure that we get the record from the Sales Receivables Setup table.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/04/image-27.png" alt="" width="756" height="226" class="wp-image-733" loading="lazy" /></figure>
+
+
+
+<p>This is where it gets exciting. Optimally, the TermsAndConditions should be passed in the header Data Item. Navigating through the Data Items of a report can be an annoying task. </p>
+
+
+
+<p>That&#8217;s why I built a shortcut into my Visual Studio Code Extension <a href="https://marketplace.visualstudio.com/items?itemName=wbrakowski.al-navigator#overview">AL Navigator</a> that allows you to jump through the Data Items of a report. If you have installed it, you can do the following to get to the right place quickly:</p>
+
+
+
+<ul class="wp-block-list"><li>Jump to the beginning of the file with Ctrl + Home</li><li>Press Ctrl + Alt + D to get to the first Data Item</li><li>Press Ctrl + Alt + D again to get to the beginning of the second Data Item</li></ul>
+
+
+
+<p>We insert this code above the Line Data Items:</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/04/image-28.png" alt="" width="893" height="348" class="wp-image-734" loading="lazy" /></figure>
+
+
+
+<p>Afterwards we execute the Build Task (Ctrl + Shift + B). This step is necessary so that we can access the new field in the Word layout.</p>
+
+
+
+<h3 class="wp-block-heading">6. Insert New Field in Layout</h3>
+
+
+
+<p>We are finished with the programming. Now it&#8217;s just a matter of clicking. A chimpanzee could do it just as well, so we can do it too. We right-click on our Word layout and click &#8220;Open Externally&#8221;.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/04/image-29-1024x605.png" alt="" width="1024" height="605" class="wp-image-735" loading="lazy" /></figure>
+
+
+
+<p>The layout opens.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/04/image-30-1024x755.png" alt="" width="1024" height="755" class="wp-image-736" loading="lazy" /></figure>
+
+
+
+<p>Check if you can see the Developer Tab. If not, activate the tab by following the steps in <a href="http://Check if you can see the Developer Tab. If not, activate the tab by following the steps in this tutorial.">this tutorial</a>.</p>
+
+
+
+<p>Then open the XML Mapping Pane in the Developer tab.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/04/image-31-1024x586.png" alt="" width="1024" height="586" class="wp-image-737" loading="lazy" /></figure>
+
+
+
+<p>Open the Custom XML part of our report in the opening XML Mapping Pane on the right.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/04/image-32.png" alt="" width="460" height="258" class="wp-image-738" loading="lazy" /></figure>
+
+
+
+<p>So far so good. Next, we click in the free space below the &#8220;WorkDescription&#8221; field in our layout (1). Then we look for the field TermsAndConditions in the Data Item Header in our XML Mapping Pane. Right click on the field (2), select &#8220;Insert Content Control&#8221; (3) -&gt; &#8220;Plain Text&#8221; (4).</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/04/image-33-1024x516.png" alt="" width="1024" height="516" class="wp-image-739" loading="lazy" /></figure>
+
+
+
+<p>Our new field is inserted. The result looks like this:</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/04/image-34.png" alt="" width="829" height="814" class="wp-image-740" loading="lazy" /></figure>
+
+
+
+<p>We mark the field, right click and open the paragraph settings.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/04/image-36.png" alt="" width="317" height="465" class="wp-image-742" loading="lazy" /></figure>
+
+
+
+<p>In the tab &#8220;Line and Page Breaks&#8221; we select the option &#8220;Page break before&#8221;. This will cause our Terms and Conditions to be printed on a new page.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/04/image-37.png" alt="" width="420" height="550" class="wp-image-743" loading="lazy" /></figure>
+
+
+
+<h3 class="wp-block-heading">7. Publish and Run Report</h3>
+
+
+
+<p>We publish the report with Ctrl + F5. Ignore the opening browser. Then we jump to the first line of the report and execute the function &#8220;ALRunner: Run Selection&#8221;. This automatically opens the report in our Business Central Web Client.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/04/image-38.png" alt="" width="835" height="464" class="wp-image-745" loading="lazy" /></figure>
+
+
+
+<p>I have previously created a sales quote with the number 1001. If you do not have any sales quote to test, then that is apparently not my problem, haha. This sales quote I now open with Preview.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/04/image-40.png" alt="" width="659" height="858" class="wp-image-748" loading="lazy" /></figure>
+
+
+
+<p>Our first report of the quote looks just as unattractive as usual:</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/04/image-39.png" alt="" width="605" height="856" class="wp-image-747" loading="lazy" /></figure>
+
+
+
+<p>&#8230; and on the second/third page our Terms and Conditions are printed. </p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/05/image-3.png" alt="" width="566" height="825" class="wp-image-778" loading="lazy" /></figure>
+
+
+
+<p>That&#8217;s it. In this tutorial we learned how to add a long text on our Custom Word Report. Congratulations, we did it. </p>
+
+
+
+<p>If you are interested in how to print a long text in RDLC layout, <a href="https://andreilungu.com/add-long-text-on-last-page-of-rdlc-layout-nav/">this tutorial </a>by Andrei Lungo might be interesting for you.</p>
+
+
+
+<p>Have a nice week!</p>

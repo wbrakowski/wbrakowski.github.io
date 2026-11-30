@@ -1,0 +1,26 @@
+[
+  {
+    "id": 3345,
+    "parent": 0,
+    "author": "Carles",
+    "url": "",
+    "date": "2022-03-16 00:08",
+    "content": "<p>thank you, it was PRETTY useful</p>"
+  },
+  {
+    "id": 11610,
+    "parent": 0,
+    "author": "Richard",
+    "url": "",
+    "date": "2024-06-27 15:54",
+    "content": "<p>Wow i was looking for a solution like this. And its pretty easy to execute. Big thanks!</p>"
+  },
+  {
+    "id": 12206,
+    "parent": 11610,
+    "author": "Waldemar Brakowski",
+    "url": "",
+    "date": "2024-08-21 09:51",
+    "content": "<p>Glad it helps. Thanks for your comment!</p>"
+  }
+]

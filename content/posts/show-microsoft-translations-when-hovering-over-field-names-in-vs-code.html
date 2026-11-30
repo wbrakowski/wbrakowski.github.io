@@ -1,0 +1,67 @@
+---
+title: "Show Microsoft Translations When Hovering Over Field Names in VS Code"
+date: 2023-05-31T12:10:21
+lastmod: 2023-05-31T12:10:21
+slug: "show-microsoft-translations-when-hovering-over-field-names-in-vs-code"
+url: "/2023/05/31/show-microsoft-translations-when-hovering-over-field-names-in-vs-code/"
+wpid: 1598
+description: "This post is especially interesting for the people whose native language is not English. Do you know the feeling? You are looking at the source code of some .al object and you come across a field name that means absolutely nothing to you. It would be helpful for you if you could see the translation…"
+category: ["AL","AL Navigator","VS Code Extensions","VS Code Tips & Tricks"]
+---
+<p>This post is especially interesting for the people whose native language is not English. Do you know the feeling? You are looking at the source code of some .al object and you come across a field name that means absolutely nothing to you. It would be helpful for you if you could see the translation of this field name into your native language. Often this is already sufficient. In the old C/SIDE client we had the field “Caption” in the table designer to see the translation.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2021/05/image.png" alt="" width="644" height="408" class="wp-image-1378" loading="lazy" /></figure>
+
+
+
+<p> To bring the functionality back to you a bit, I added 2 new commands to my Visual Studio Code Extension <a href="https://marketplace.visualstudio.com/items?itemName=wbrakowski.al-navigator">AL Navigator</a> 2 years ago:</p>
+
+
+
+<ul class="wp-block-list"><li>AL Navigator: Show Microsoft Translation (English -> Target Language)</li><li> AL Navigator: Show Microsoft Translation (Target Language-> English) </li></ul>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2023/05/image-3.png" alt="" width="365" height="72" class="wp-image-1602" loading="lazy" /></figure>
+
+
+
+<p>With the version 0.5.1 of the AL Navigator, I take this a step further and enable users to see the translations when hovering over table fields like shown below.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2023/05/translationsOnHover.gif" alt="" width="912" height="713" class="wp-image-1604" loading="lazy" /></figure>
+
+
+
+<p>It is not only possible to translate field names with these commands. In principle, you can translate any term that is contained in the Microsoft Dynamics Base app and for which a translation exists in the translation files.</p>
+
+
+
+<p>Of course, the target language can be changed by the user. To do this, open your settings in Visual Studio Code (Ctrl + ,).</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2021/05/image-3.png" alt="" loading="lazy" /></figure>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2023/05/image-4.png" alt="" width="196" height="352" class="wp-image-1603" loading="lazy" /></figure>
+
+
+
+<p>By default, the translation on hover is disabled. You can enable it in the settings by checking off &#8220;Enable Hover Providers&#8221;. <br>Select the &#8220;Translation Target Language&#8221; and you&#8217;re good to go. The setting &#8220;Max. No. Of Shown Translations&#8221; specifies how many translations should be shown when there is more than 1 possible translation.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2023/05/image-2.png" alt="" width="730" height="463" class="wp-image-1601" loading="lazy" /></figure>
+
+
+
+<p>
+
+I hope this helps you. Have fun with it.
+
+</p>

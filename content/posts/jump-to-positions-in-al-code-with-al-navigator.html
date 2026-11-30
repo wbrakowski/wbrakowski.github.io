@@ -1,0 +1,64 @@
+---
+title: "AL Navigator – My First VS Code Extension"
+date: 2019-10-28T07:30:32
+lastmod: 2022-04-13T09:39:11
+slug: "jump-to-positions-in-al-code-with-al-navigator"
+url: "/2019/10/28/jump-to-positions-in-al-code-with-al-navigator/"
+wpid: 278
+description: "Sometimes work can be frustrating. I sometimes get frustrated when I find out that there seems to be no quick way of doing things. When you develop reports with Visual Studio Code and AL, you often want to add columns in the dataset for a data item. Sometimes you also want to add code in…"
+category: ["AL","AL Navigator","VS Code Extensions","VS Code Tips & Tricks"]
+tag: ["AL","AL Navigator","Dataitem","Dataset","Extension","Keys","Microsoft Word","OnAfterGetRecord","REPORT","Trigger","Visual Studio Code"]
+---
+<p>Sometimes work can be frustrating. I sometimes get frustrated when I find out that there seems to be no quick way of doing things. When you develop reports with Visual Studio Code and AL, you often want to add columns in the dataset for a data item. Sometimes you also want to add code in the triggers. I noticed that there is no shortcut to jump through the data items of an .al report file. My new extension AL Navigator changes that!</p>
+
+
+
+<p>I am talking about these dataitems:</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2019/10/image-1.png" alt="" width="406" height="301" class="wp-image-281" loading="lazy" /></figure>
+
+
+
+<p>Sure &#8211; there is the extension &#8220;AZ AL Dev Tools/AL Code Outline&#8221;. I could use the AL Outline to do that, but for complex reports that takes too much time.</p>
+
+
+
+<p>I am one of those guys who mostly prefers keyboard over mouse. So I decided to write a small VS Code extension with really simple, but for me quite helpful features:</p>
+
+
+
+<ul class="wp-block-list"><li><strong>DataItem Jumping</strong>: Use the shortcut <strong>Ctrl + Alt + d</strong> to jump through data items in your .al report file</li><li><strong>OnAfterGetRecord Jumping</strong>: Use the shortcut <strong>Ctrl + Alt + g</strong> to jump through OnAfterGetRecord triggers in your .al file</li><li><strong>Trigger Jumping</strong>: Use the shortcut <strong>Ctrl + Alt + t</strong> to jump through all triggers in your .al file</li><li><strong>Keys Jumping</strong>: Use the shortcut <strong>Ctrl + Alt + k</strong> to jump to the keys section in your .al table file</li></ul>
+
+
+
+<p><strong>Update</strong>: AL Navigator now also has a feature do automatically create procedure stubs for you. Read <a href="/2019/11/04/create-procedure-stub-for-al-file-with-vs-code-al-navigator/">this post</a> for more information on this.</p>
+
+
+
+<p>This is the first VS Code extension I developed, so I cannot guarantee that it is completely flawless. I hope, that this will help some of you.</p>
+
+
+
+<p>Currently I am already working on new features for this extension. As soon as they are completed, I will write a new blog post.</p>
+
+
+
+<p>I am always open for suggestions!</p>
+
+
+
+<p><a href="https://marketplace.visualstudio.com/items?itemName=wbrakowski.al-navigator">AL Navigator on VS Code Marketplace</a></p>
+
+
+
+<p><a href="https://github.com/wbrakowski/AL-Navigator">AL Navigator GitHub</a></p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2019/10/image.png" alt="" class="wp-image-279" loading="lazy" /></figure>
+
+
+
+<p>Have a nice week!</p>

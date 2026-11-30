@@ -1,0 +1,474 @@
+---
+title: "How to Stop Fighting AL and RDL(C): Rename Report Columns Like a Pro"
+date: 2024-12-16T11:03:35
+lastmod: 2024-12-16T11:04:11
+slug: "how-to-stop-fighting-al-and-rdlc-rename-report-columns-like-a-pro"
+url: "/2024/12/16/how-to-stop-fighting-al-and-rdlc-rename-report-columns-like-a-pro/"
+wpid: 1711
+description: "If you’ve ever worked with AL report files, you know the pain: You rename a column (variable) in your AL file, and then you have to hunt through the RDLC file to update all the references, Field Name and DataField. It’s an ennerving activity, even a monkey could do it and you really should not have to waiste…"
+category: ["AL"]
+---
+<p>If you’ve ever worked with AL report files, you know the pain: You rename a column (variable) in your AL file, and then you have to hunt through the RDLC file to update&nbsp;all the references, <code>Field Name</code>&nbsp;and&nbsp;<code>DataField</code>. It&#8217;s an ennerving activity, even a monkey could do it and you really should not have to waiste your time with it.</p>
+
+
+
+<p>But fear not! The latest update to&nbsp;<strong><a href="https://marketplace.visualstudio.com/items?itemName=wbrakowski.al-navigator">AL Navigator</a></strong>&nbsp;brings a feature that makes variable renaming so smooth, you’ll wonder how you ever lived without it.</p>
+
+
+
+<h2 class="wp-block-heading">The Problem</h2>
+
+
+
+<p>Let’s face it: maintaining consistency between AL and RDL(C) files has been a manual, error-prone process. You rename a column (variable) in your AL report, and suddenly:</p>
+
+
+
+<ul class="wp-block-list"><li>You’re combing through the RDLC file for&nbsp;<code>Field Name</code>&nbsp;and&nbsp;<code>DataField</code>&nbsp;entries.</li><li>You’re breaking report layouts because you missed a reference.</li><li>You’re wasting time that could be better spent sipping coffee and pretending the boss didn’t just assign another sprint.</li></ul>
+
+
+
+<p>No more. AL Navigator is here to save you.</p>
+
+
+
+<h2 class="wp-block-heading">The Solution: Automated Renaming Across AL and RDLC Files</h2>
+
+
+
+<p>With this new feature, renaming variables in&nbsp;<code>dataitem</code>&nbsp;columns in the dataset is as simple as it should have been all along. AL Navigator:</p>
+
+
+
+<ul class="wp-block-list"><li>Updates the corresponding&nbsp;<code>Field Name</code>&nbsp;and&nbsp;<code>DataField</code>&nbsp;entries in your RDLC file.</li><li>Handles&nbsp;<code>Format</code>&nbsp;fields and&nbsp;<code>Fields!&lt;name&gt;.Value</code>&nbsp;references with the precision of a German engineer.</li></ul>
+
+
+
+<h3 class="wp-block-heading">How It Works</h3>
+
+
+
+<p>Imagine you’re working on a sales report. You want to rename&nbsp;<code>SalesLCY_Customer</code>&nbsp;to&nbsp;<code>SalesLCY</code>&nbsp;(because shorter is better, right?). Here’s what you do:</p>
+
+
+
+<ol class="wp-block-list"><li>Open your AL file.</li><li>Place your cursor on the column (variable) you want to rename.</li><li>Trigger the rename:<ul><li>Open the Command Palette (<code>Ctrl+Shift+P</code>) or <code>F1</code>.</li><li>Select&nbsp; <code>AL Navigator: Rename report dataitem column</code>.</li></ul></li><li>Enter the new name when prompted.</li><li>Sit back and marvel as AL Navigator updates both the AL file and the RDL(C) file.</li></ol>
+
+
+
+<h3 class="wp-block-heading">The Magic Behind the Curtain</h3>
+
+
+
+<p>The feature scans your AL report to identify:</p>
+
+
+
+<ul class="wp-block-list"><li>Variables defined in&nbsp;<code>column</code>&nbsp;blocks within&nbsp;<code>dataitem</code>&nbsp;sections.</li><li>Whether the variable exists in the RDL(C) dataset.</li></ul>
+
+
+
+<p>It then applies the changes, ensuring:</p>
+
+
+
+<ul class="wp-block-list"><li><code>Field Name</code>&nbsp;and&nbsp;<code>DataField</code>&nbsp;entries in the RDL(C) are updated.</li><li>No references in the RDLC file are left hanging (because broken reports are a developer’s worst nightmare).</li></ul>
+
+
+
+<hr class="wp-block-separator"/>
+
+
+
+<h2 class="wp-block-heading">Before and After</h2>
+
+
+
+<p>Let’s put this into context with an example.</p>
+
+
+
+<h3 class="wp-block-heading">Before Renaming</h3>
+
+
+
+<p><strong>AL File</strong></p>
+
+
+
+<pre class="wp-block-preformatted"> report 50100 "Sales Report"
+{
+&nbsp; &nbsp; Caption = 'Sales Report';
+&nbsp; &nbsp; UsageCategory = Administration;
+&nbsp; &nbsp; ApplicationArea = All;
+&nbsp; &nbsp; RDLCLayout = 'SalesReport.rdl';
+
+&nbsp; &nbsp; dataset
+&nbsp; &nbsp; {
+&nbsp; &nbsp; &nbsp; &nbsp; dataitem(Customer; Customer)
+&nbsp; &nbsp; &nbsp; &nbsp; {
+
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; column(SalesLCY_Customer; "Sales (LCY)")
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; }
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; column(ProfitLCY_Customer; "Profit (LCY)")
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; }
+&nbsp; &nbsp; &nbsp; &nbsp; }
+&nbsp; &nbsp; }
+} </pre>
+
+
+
+<p><strong>RDL(C) File</strong></p>
+
+
+
+<pre class="wp-block-preformatted"> &lt;?xml version="1.0" encoding="utf-8"?&gt;
+&lt;Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner"&gt;
+&nbsp; &lt;AutoRefresh&gt;0&lt;/AutoRefresh&gt;
+&nbsp; &lt;DataSources&gt;
+&nbsp; &nbsp; &lt;DataSource Name="DataSource"&gt;
+&nbsp; &nbsp; &nbsp; &lt;ConnectionProperties&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &lt;DataProvider&gt;SQL&lt;/DataProvider&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &lt;ConnectString /&gt;
+&nbsp; &nbsp; &nbsp; &lt;/ConnectionProperties&gt;
+&nbsp; &nbsp; &nbsp; &lt;rd:SecurityType&gt;None&lt;/rd:SecurityType&gt;
+&nbsp; &nbsp; &nbsp; &lt;rd:DataSourceID&gt;742dec4e-3404-45ed-a027-14e010971f2a&lt;/rd:DataSourceID&gt;
+&nbsp; &nbsp; &lt;/DataSource&gt;
+&nbsp; &lt;/DataSources&gt;
+&nbsp; &lt;DataSets&gt;
+&nbsp; &nbsp; &lt;DataSet Name="DataSet_Result"&gt;
+&nbsp; &nbsp; &nbsp; &lt;Query&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &lt;DataSourceName&gt;DataSource&lt;/DataSourceName&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &lt;CommandText /&gt;
+&nbsp; &nbsp; &nbsp; &lt;/Query&gt;
+&nbsp; &nbsp; &nbsp; &lt;Fields&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &lt;Field Name="SalesLCY_Customer"&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;DataField&gt;SalesLCY_Customer&lt;/DataField&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &lt;/Field&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &lt;Field Name="SalesLCY_CustomerFormat"&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;DataField&gt;SalesLCY_CustomerFormat&lt;/DataField&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &lt;/Field&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &lt;Field Name="ProfitLCY_Customer"&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;DataField&gt;ProfitLCY_Customer&lt;/DataField&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &lt;/Field&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &lt;Field Name="ProfitLCY_CustomerFormat"&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;DataField&gt;ProfitLCY_CustomerFormat&lt;/DataField&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &lt;/Field&gt;
+&nbsp; &nbsp; &nbsp; &lt;/Fields&gt;
+&nbsp; &nbsp; &lt;/DataSet&gt;
+&nbsp; &lt;/DataSets&gt;
+&nbsp; &lt;ReportSections&gt;
+&nbsp; &nbsp; &lt;ReportSection&gt;
+&nbsp; &nbsp; &nbsp; &lt;Body&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &lt;ReportItems&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;Textbox Name="Textbox1"&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;CanGrow&gt;true&lt;/CanGrow&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;KeepTogether&gt;true&lt;/KeepTogether&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;Paragraphs&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;Paragraph&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;TextRuns&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;TextRun&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;Value&gt;=First(Fields!SalesLCY_Customer.Value, "DataSet_Result")&lt;/Value&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;Style /&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;/TextRun&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;/TextRuns&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;Style /&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;/Paragraph&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;/Paragraphs&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;rd:DefaultName&gt;Textbox1&lt;/rd:DefaultName&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;Top&gt;0.89458in&lt;/Top&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;Left&gt;1.79042in&lt;/Left&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;Height&gt;0.25in&lt;/Height&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;Width&gt;1in&lt;/Width&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;Style&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;Border&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;Style&gt;None&lt;/Style&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;/Border&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;PaddingLeft&gt;2pt&lt;/PaddingLeft&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;PaddingRight&gt;2pt&lt;/PaddingRight&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;PaddingTop&gt;2pt&lt;/PaddingTop&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;PaddingBottom&gt;2pt&lt;/PaddingBottom&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;/Style&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;/Textbox&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &lt;/ReportItems&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &lt;Height&gt;2in&lt;/Height&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &lt;Style /&gt;
+&nbsp; &nbsp; &nbsp; &lt;/Body&gt;
+&nbsp; &nbsp; &nbsp; &lt;Width&gt;6.5in&lt;/Width&gt;
+&nbsp; &nbsp; &nbsp; &lt;Page&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &lt;Style /&gt;
+&nbsp; &nbsp; &nbsp; &lt;/Page&gt;
+&nbsp; &nbsp; &lt;/ReportSection&gt;
+&nbsp; &lt;/ReportSections&gt;
+&nbsp; &lt;ReportParametersLayout&gt;
+&nbsp; &nbsp; &lt;GridLayoutDefinition&gt;
+&nbsp; &nbsp; &nbsp; &lt;NumberOfColumns&gt;4&lt;/NumberOfColumns&gt;
+&nbsp; &nbsp; &nbsp; &lt;NumberOfRows&gt;2&lt;/NumberOfRows&gt;
+&nbsp; &nbsp; &lt;/GridLayoutDefinition&gt;
+&nbsp; &lt;/ReportParametersLayout&gt;
+&nbsp; &lt;Code&gt;Public Function BlankZero(ByVal Value As Decimal)
+&nbsp; &nbsp; if Value = 0 then
+&nbsp; &nbsp; &nbsp; &nbsp; Return ""
+&nbsp; &nbsp; end if
+&nbsp; &nbsp; Return Value
+End Function
+
+Public Function BlankPos(ByVal Value As Decimal)
+&nbsp; &nbsp; if Value &gt; 0 then
+&nbsp; &nbsp; &nbsp; &nbsp; Return ""
+&nbsp; &nbsp; end if
+&nbsp; &nbsp; Return Value
+End Function
+
+Public Function BlankZeroAndPos(ByVal Value As Decimal)
+&nbsp; &nbsp; if Value &gt;= 0 then
+&nbsp; &nbsp; &nbsp; &nbsp; Return ""
+&nbsp; &nbsp; end if
+&nbsp; &nbsp; Return Value
+End Function
+
+Public Function BlankNeg(ByVal Value As Decimal)
+&nbsp; &nbsp; if Value &lt; 0 then
+&nbsp; &nbsp; &nbsp; &nbsp; Return ""
+&nbsp; &nbsp; end if
+&nbsp; &nbsp; Return Value
+End Function
+
+Public Function BlankNegAndZero(ByVal Value As Decimal)
+&nbsp; &nbsp; if Value &lt;= 0 then
+&nbsp; &nbsp; &nbsp; &nbsp; Return ""
+&nbsp; &nbsp; end if
+&nbsp; &nbsp; Return Value
+End Function
+&lt;/Code&gt;
+&nbsp; &lt;Language&gt;=User!Language&lt;/Language&gt;
+&nbsp; &lt;ConsumeContainerWhitespace&gt;true&lt;/ConsumeContainerWhitespace&gt;
+&nbsp; &lt;rd:ReportUnitType&gt;Inch&lt;/rd:ReportUnitType&gt;
+&nbsp; &lt;rd:ReportID&gt;0eeb6585-38ae-40f1-885b-8d50088d51b4&lt;/rd:ReportID&gt;
+&lt;/Report&gt; </pre>
+
+
+
+<h3 class="wp-block-heading">After Renaming&nbsp;<code>SalesLCY_Customer</code>&nbsp;to&nbsp;<code>SalesLCY</code></h3>
+
+
+
+<p><strong>AL File</strong></p>
+
+
+
+<pre class="wp-block-preformatted"> report 50100 "Sales Report"
+{
+&nbsp; &nbsp; Caption = 'Sales Report';
+&nbsp; &nbsp; UsageCategory = Administration;
+&nbsp; &nbsp; ApplicationArea = All;
+&nbsp; &nbsp; RDLCLayout = 'SalesReport.rdl';
+
+&nbsp; &nbsp; dataset
+&nbsp; &nbsp; {
+&nbsp; &nbsp; &nbsp; &nbsp; dataitem(Customer; Customer)
+&nbsp; &nbsp; &nbsp; &nbsp; {
+
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; column(SalesLCY; "Sales (LCY)")
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; }
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; column(ProfitLCY_Customer; "Profit (LCY)")
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; {
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; }
+&nbsp; &nbsp; &nbsp; &nbsp; }
+&nbsp; &nbsp; }
+} <code>
+</code></pre>
+
+
+
+<p><strong>RDLC File</strong></p>
+
+
+
+<pre class="wp-block-preformatted"> &lt;?xml version="1.0" encoding="UTF-8" standalone="yes"?&gt;
+&lt;Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner"&gt;
+&nbsp; &lt;AutoRefresh&gt;0&lt;/AutoRefresh&gt;
+&nbsp; &lt;DataSources&gt;
+&nbsp; &nbsp; &lt;DataSource Name="DataSource"&gt;
+&nbsp; &nbsp; &nbsp; &lt;ConnectionProperties&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &lt;DataProvider&gt;SQL&lt;/DataProvider&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &lt;ConnectString/&gt;
+&nbsp; &nbsp; &nbsp; &lt;/ConnectionProperties&gt;
+&nbsp; &nbsp; &nbsp; &lt;rd:SecurityType&gt;None&lt;/rd:SecurityType&gt;
+&nbsp; &nbsp; &nbsp; &lt;rd:DataSourceID&gt;742dec4e-3404-45ed-a027-14e010971f2a&lt;/rd:DataSourceID&gt;
+&nbsp; &nbsp; &lt;/DataSource&gt;
+&nbsp; &lt;/DataSources&gt;
+&nbsp; &lt;DataSets&gt;
+&nbsp; &nbsp; &lt;DataSet Name="DataSet_Result"&gt;
+&nbsp; &nbsp; &nbsp; &lt;Query&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &lt;DataSourceName&gt;DataSource&lt;/DataSourceName&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &lt;CommandText/&gt;
+&nbsp; &nbsp; &nbsp; &lt;/Query&gt;
+&nbsp; &nbsp; &nbsp; &lt;Fields&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &lt;Field Name="SalesLCY"&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;DataField&gt;SalesLCY&lt;/DataField&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &lt;/Field&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &lt;Field Name="SalesLCYFormat"&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;DataField&gt;SalesLCYFormat&lt;/DataField&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &lt;/Field&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &lt;Field Name="ProfitLCY_Customer"&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;DataField&gt;ProfitLCY_Customer&lt;/DataField&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &lt;/Field&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &lt;Field Name="ProfitLCY_CustomerFormat"&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;DataField&gt;ProfitLCY_CustomerFormat&lt;/DataField&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &lt;/Field&gt;
+&nbsp; &nbsp; &nbsp; &lt;/Fields&gt;
+&nbsp; &nbsp; &lt;/DataSet&gt;
+&nbsp; &lt;/DataSets&gt;
+&nbsp; &lt;ReportSections&gt;
+&nbsp; &nbsp; &lt;ReportSection&gt;
+&nbsp; &nbsp; &nbsp; &lt;Body&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &lt;ReportItems&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;Textbox Name="Textbox1"&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;CanGrow&gt;true&lt;/CanGrow&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;KeepTogether&gt;true&lt;/KeepTogether&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;Paragraphs&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;Paragraph&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;TextRuns&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;TextRun&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;Value&gt;=First(Fields!SalesLCY.Value, "DataSet_Result")&lt;/Value&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;Style/&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;/TextRun&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;/TextRuns&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;Style/&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;/Paragraph&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;/Paragraphs&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;rd:DefaultName&gt;Textbox1&lt;/rd:DefaultName&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;Top&gt;0.89458in&lt;/Top&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;Left&gt;1.79042in&lt;/Left&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;Height&gt;0.25in&lt;/Height&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;Width&gt;1in&lt;/Width&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;Style&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;Border&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;Style&gt;None&lt;/Style&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;/Border&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;PaddingLeft&gt;2pt&lt;/PaddingLeft&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;PaddingRight&gt;2pt&lt;/PaddingRight&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;PaddingTop&gt;2pt&lt;/PaddingTop&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;PaddingBottom&gt;2pt&lt;/PaddingBottom&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;/Style&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &lt;/Textbox&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &lt;/ReportItems&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &lt;Height&gt;2in&lt;/Height&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &lt;Style/&gt;
+&nbsp; &nbsp; &nbsp; &lt;/Body&gt;
+&nbsp; &nbsp; &nbsp; &lt;Width&gt;6.5in&lt;/Width&gt;
+&nbsp; &nbsp; &nbsp; &lt;Page&gt;
+&nbsp; &nbsp; &nbsp; &nbsp; &lt;Style/&gt;
+&nbsp; &nbsp; &nbsp; &lt;/Page&gt;
+&nbsp; &nbsp; &lt;/ReportSection&gt;
+&nbsp; &lt;/ReportSections&gt;
+&nbsp; &lt;ReportParametersLayout&gt;
+&nbsp; &nbsp; &lt;GridLayoutDefinition&gt;
+&nbsp; &nbsp; &nbsp; &lt;NumberOfColumns&gt;4&lt;/NumberOfColumns&gt;
+&nbsp; &nbsp; &nbsp; &lt;NumberOfRows&gt;2&lt;/NumberOfRows&gt;
+&nbsp; &nbsp; &lt;/GridLayoutDefinition&gt;
+&nbsp; &lt;/ReportParametersLayout&gt;
+&nbsp; &lt;Code&gt;Public Function BlankZero(ByVal Value As Decimal)
+&nbsp; &nbsp; if Value = 0 then
+&nbsp; &nbsp; &nbsp; &nbsp; Return ""
+&nbsp; &nbsp; end if
+&nbsp; &nbsp; Return Value
+End Function
+
+Public Function BlankPos(ByVal Value As Decimal)
+&nbsp; &nbsp; if Value &gt; 0 then
+&nbsp; &nbsp; &nbsp; &nbsp; Return ""
+&nbsp; &nbsp; end if
+&nbsp; &nbsp; Return Value
+End Function
+
+Public Function BlankZeroAndPos(ByVal Value As Decimal)
+&nbsp; &nbsp; if Value &gt;= 0 then
+&nbsp; &nbsp; &nbsp; &nbsp; Return ""
+&nbsp; &nbsp; end if
+&nbsp; &nbsp; Return Value
+End Function
+
+Public Function BlankNeg(ByVal Value As Decimal)
+&nbsp; &nbsp; if Value &lt; 0 then
+&nbsp; &nbsp; &nbsp; &nbsp; Return ""
+&nbsp; &nbsp; end if
+&nbsp; &nbsp; Return Value
+End Function
+
+Public Function BlankNegAndZero(ByVal Value As Decimal)
+&nbsp; &nbsp; if Value &lt;= 0 then
+&nbsp; &nbsp; &nbsp; &nbsp; Return ""
+&nbsp; &nbsp; end if
+&nbsp; &nbsp; Return Value
+End Function
+&lt;/Code&gt;
+&nbsp; &lt;Language&gt;=User!Language&lt;/Language&gt;
+&nbsp; &lt;ConsumeContainerWhitespace&gt;true&lt;/ConsumeContainerWhitespace&gt;
+&nbsp; &lt;rd:ReportUnitType&gt;Inch&lt;/rd:ReportUnitType&gt;
+&nbsp; &lt;rd:ReportID&gt;0eeb6585-38ae-40f1-885b-8d50088d51b4&lt;/rd:ReportID&gt;
+&lt;/Report&gt; </pre>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2024/12/grafik-3.png" alt="" width="475" height="124" class="wp-image-1714" loading="lazy" /></figure>
+
+
+
+<p>Now your variable is renamed everywhere it matters, and you didn’t even have to break a sweat.</p>
+
+
+
+<hr class="wp-block-separator"/>
+
+
+
+<h2 class="wp-block-heading">Why This Matters</h2>
+
+
+
+<p>Aside from saving your sanity, this feature:</p>
+
+
+
+<ul class="wp-block-list"><li>Reduces errors caused by manual updates.</li><li>Speeds up your workflow, so you can focus on what really matters: delivering reports your users won’t complain about.</li><li>Makes you look like a wizard in front of your team. Seriously, who doesn’t want to be the office wizard?</li></ul>
+
+
+
+<hr class="wp-block-separator"/>
+
+
+
+<h2 class="wp-block-heading">How to Get Started</h2>
+
+
+
+<ol class="wp-block-list"><li>Make sure you’ve installed the latest version of&nbsp;<strong>AL Navigator</strong>.</li><li>Open your AL file and place your cursor on a&nbsp;<code>column</code>&nbsp;variable inside a&nbsp;<code>dataitem</code>.</li><li>Use the Command Palette (<code>Ctrl+Shift+P</code>) or <code>F1</code> to trigger&nbsp; <code>AL Navigator: Rename report dataitem column</code>. .</li><li>Let AL Navigator handle the rest.</li></ol>
+
+
+
+<hr class="wp-block-separator"/>
+
+
+
+<h2 class="wp-block-heading">Closing Thoughts</h2>
+
+
+
+<p>Refactoring AL reports no longer has to feel like pulling teeth. With the new rename functionality, you can keep your AL and RDL(C) files in sync effortlessly. Try it out today, and let me know how many hours (and headaches) you’ve saved.</p>
+
+
+
+<p>Stay efficient, stay professional, and maybe enjoy that coffee while AL Navigator does the heavy lifting.</p>
+
+
+
+<p><a href="https://marketplace.visualstudio.com/items?itemName=wbrakowski.al-navigator">Explore&nbsp;AL&nbsp;Navigator</a></p>
+
+
+
+<p>Ever wondered how to remove unused report variables from the dataset in AL? <a href="/2024/12/05/blog-post-automatically-remove-unused-variables-from-business-central-report-datasets-with-al-navigator/">This blog post</a> might be a good read for you.</p>

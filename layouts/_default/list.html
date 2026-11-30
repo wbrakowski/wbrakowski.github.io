@@ -1,0 +1,8 @@
+{{ define "main" }}
+<h1 class="archive-title">{{ .Title }}</h1>
+{{ $pager := .Paginate .Pages }}
+{{ range $pager.Pages }}
+  {{ partial "post-summary.html" . }}
+{{ end }}
+{{ partial "pagination.html" $pager }}
+{{ end }}

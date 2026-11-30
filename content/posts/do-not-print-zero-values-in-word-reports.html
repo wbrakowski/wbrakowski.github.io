@@ -1,0 +1,173 @@
+---
+title: "Zero Values in Word Reports"
+date: 2020-03-24T07:30:06
+lastmod: 2022-04-13T09:36:59
+slug: "do-not-print-zero-values-in-word-reports"
+url: "/2020/03/24/do-not-print-zero-values-in-word-reports/"
+wpid: 592
+description: "Today we look at how to hide zero values in Word Reports. Sometimes it makes sense not to print the value 0 in reports to protect the user from a flood of information. With the help of two small procedures we can achieve this behavior in Word Reports. If you are familiar with RDLC reports,…"
+category: ["AL","Microsoft Word"]
+tag: ["AL","Business Central","Microsoft Word","Report Design"]
+---
+<p>Today we look at how to hide zero values in Word Reports. Sometimes it makes sense not to print the value 0 in reports to protect the user from a flood of information.</p>
+
+
+
+<p>With the help of two small procedures we can achieve this behavior in Word Reports. If you are familiar with RDLC reports, you will know the function BlankZero. In this post, we are going to implement something similiar.</p>
+
+
+
+<h3 class="wp-block-heading">BlankZero in RDLC Reports</h3>
+
+
+
+<p><a href="https://docs.microsoft.com/en-us/previous-versions/dynamicsnav-2009/dd355272(v=nav.60)?redirectedfrom=MSDN">With RDLC Reports, we have the possibility to use this code to not print 0 values in our reports</a>.</p>
+
+
+
+<pre class="wp-block-code"><code>Public Function BlankZero(ByVal Value As Decimal)
+     if Value = 0 then
+         Return ""
+     end if
+     Return Value
+End Function</code></pre>
+
+
+
+<h3 class="wp-block-heading">BlankZero in Word Reports</h3>
+
+
+
+<p>So far I have not discovered any possibility to implement something similar in the Word layout itself. But with little manual work we can make sure that the desired value is already passed in the dataset of the .al file. Our big advantage is that we don&#8217;t have to touch the layout at all and our changes are easily tracable.</p>
+
+
+
+<h3 class="wp-block-heading">Example: Regular Sales Invoice</h3>
+
+
+
+<p>Let us first look at a posted sales invoice. This invoice contains a 0 price (&#8220;Unit Price Excl. VAT&#8221;). </p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/03/image-1-1024x548.png" alt="" width="1024" height="548" class="wp-image-593" loading="lazy" /></figure>
+
+
+
+<p>If we print out this invoice, we see that a value of 0.00 is displayed as &#8220;Unit Price Excl. VAT&#8221;. Our customer does not want &#8220;0.00&#8221; to be printed, but simply left &#8220;empty&#8221;. At this point, let&#8217;s neglect the question of whether this makes sense. This example is for demonstration purposes only.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/03/image-2.png" alt="" width="565" height="414" class="wp-image-594" loading="lazy" /></figure>
+
+
+
+<p>The Word layout belonging to the sales invoice looks like shown in the following screenshot. The field &#8220;UnitPrice&#8221; is printed from the dataset.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/03/image-4.png" alt="" width="730" height="535" class="wp-image-596" loading="lazy" /></figure>
+
+
+
+<p>In the dataset, the field is transferred as follows:</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/03/image-5.png" alt="" width="358" height="227" class="wp-image-597" loading="lazy" /></figure>
+
+
+
+<p>In fact, it is not the UnitPrice itself that is transferred here, but the &#8220;FormattedUnitPrice&#8221;. Now we could look at the procedure in which the UnitPrice is formatted, put our dirty fingers inside and somehow try to change the formatting from there.</p>
+
+
+
+<p>But we don&#8217;t want to do that because it&#8217;s too complicated. Instead, we&#8217;d like a &#8220;general&#8221; approach. We decide to take the already formatted value &#8220;FormattedUnitPrice&#8221; and throw it into our own procedure.</p>
+
+
+
+<h3 class="wp-block-heading">Example: Sales Invoice with BlankZero</h3>
+
+
+
+<p>For this purpose we create a new codeunit &#8220;Report Document Mgt&#8221;. Why do we create our own codeunit and do not create our funny procedure in the report? Because it is very likely that we want to use the function in other reports as well.</p>
+
+
+
+<p>In our codeunit we add two procedures:</p>
+
+
+
+<ul class="wp-block-list"><li>BlankZero(Number. Decimal): Text</li><li>BlankZeroFormatted(NumberFormatted: Text): Text</li></ul>
+
+
+
+<p>We can use the BlankZero procedure if we have a numeric value. It checks whether the value is not equal to 0. If the value is not 0, it is formatted, otherwise we get an empty string back.</p>
+
+
+
+<p>Our second procedure BlankZeroFormatted on the other hand receives a formatted text, in our case &#8220;NumberFormatted&#8221;. It tries to convert the text to an integer. If this works and the value is 0, it returns an empty string.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/03/image-12.png" alt="" width="606" height="393" class="wp-image-609" loading="lazy" /></figure>
+
+
+
+<p>In our report we create a global variable &#8220;ReportDocumentMgt&#8221; for our codeunit.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/03/image-3.png" alt="" width="469" height="98" class="wp-image-595" loading="lazy" /></figure>
+
+
+
+<p>We comment out this original line in the dataset:</p>
+
+
+
+<pre class="wp-block-code"><code>column(UnitPrice; FormattedUnitPrice)</code></pre>
+
+
+
+<p>…and replace it with this line:</p>
+
+
+
+<pre class="wp-block-code"><code>column(UnitPrice; ReportDocumentMgt.BlankZeroFormatted(FormattedUnitPrice))</code></pre>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/03/image-11.png" alt="" width="520" height="122" class="wp-image-603" loading="lazy" /></figure>
+
+
+
+<p>The result of this witchcraft is that nothing is printed in our invoice at &#8220;Unit Price Excl. VAT&#8221; if the value is 0.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/03/image-7.png" alt="" width="600" height="456" class="wp-image-599" loading="lazy" /></figure>
+
+
+
+<p>If, on the other hand, the value is not null, it will be printed in the usual way:</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/03/image-9.png" alt="" width="605" height="491" class="wp-image-601" loading="lazy" /></figure>
+
+
+
+<p>I hope this helps some of you. To be honest, I don&#8217;t know if there is perhaps a simpler and more sensible method to not print zero values in Word Reports. Therefore I am happy to receive suggestions.</p>
+
+
+
+<p>If you are wondering where I get the Word layouts and the .al files for the reports, take a look at this post:<br><a href="/2019/11/18/adding-a-field-to-a-standard-word-report-in-business-central/">Adding a Field To a Standard Word Report in Business Central</a></p>
+
+
+
+<p>Have a nice week.</p>
+
+
+
+<p>Keep well!</p>

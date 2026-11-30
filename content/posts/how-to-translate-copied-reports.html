@@ -1,0 +1,244 @@
+---
+title: "How To Translate Copied Reports"
+date: 2020-11-17T07:25:26
+lastmod: 2022-04-13T09:34:54
+slug: "how-to-translate-copied-reports"
+url: "/2020/11/17/how-to-translate-copied-reports/"
+wpid: 909
+description: "There are already some tutorials that are dedicated to the topic of translations. But I haven’t found one yet that is specifically for reports. That’s why I will take on this task today. For reports, we currently have the special case that we do not create “empty” objects, but often copy standard reports and customize…"
+category: ["AL","Microsoft RDLC","Microsoft Word","VS Code Extensions"]
+tag: ["Business Central","Poedit","Report Design","Translation","XLIFF","XLIFF Sync"]
+---
+<p>There are already some tutorials that are dedicated to the topic of translations. But I haven&#8217;t found one yet that is specifically for reports. That&#8217;s why I will take on this task today.</p>
+
+
+
+<p>For reports, we currently have the special case that we do not create &#8220;empty&#8221; objects, but often copy standard reports and customize them for customers. At least this is the case now, maybe this will change in 2021 with the <a href="https://pbs.twimg.com/media/El45gcSWMAEXILd?format=jpg&amp;name=4096x4096">announced report extensions</a>.</p>
+
+
+
+<p>Unfortunately, the copied reports are not automatically translated, because you change the IDs &#8211; that is, you create a &#8220;new&#8221; report based on the existing standard report. The translation files of the base application are ID-bound and translate only the standard objects .</p>
+
+
+
+<p>In this tutorial we will therefore look at how to create translations for our copied reports using the translation files of the Base App. </p>
+
+
+
+<div class="schema-how-to wp-block-yoast-how-to-block"><p class="schema-how-to-description">How To Translate a Copied Report</p> <ol class="schema-how-to-steps"><li class="schema-how-to-step" id="how-to-step-1605253209628"><strong class="schema-how-to-step-name">Get Translation Files</strong> <p class="schema-how-to-step-text"><a href="/2020/11/13/how-to-get-translation-files-from-base-app/">Get Base App Translation Files</a>.</p> </li><li class="schema-how-to-step" id="how-to-step-1605253410933"><strong class="schema-how-to-step-name">Download Poedit and Load Translation Files Into Memory</strong> <p class="schema-how-to-step-text">Download <a href="http://poedit.net/download">Poedit</a>. Install and run it. Go to &#8220;preferences&#8221;. Import translation files in tab &#8220;Translation Memory&#8221;.</p> </li><li class="schema-how-to-step" id="how-to-step-1605272827151"><strong class="schema-how-to-step-name">Install XLIFF Sync</strong> <p class="schema-how-to-step-text">Install <a href="https://marketplace.visualstudio.com/items?itemName=rvanbekkum.xliff-sync">XLIFF Sync</a> by Rob van Bekkum.</p> </li><li class="schema-how-to-step" id="how-to-step-1605273074081"><strong class="schema-how-to-step-name">Prepare AL Project</strong> <p class="schema-how-to-step-text">Create a new AL Project (AL: Go!). <a href="/2019/11/18/adding-a-field-to-a-standard-word-report-in-business-central/">Copy a standard report. </a>Activate feature: TranslationFile in app.json.</p> </li><li class="schema-how-to-step" id="how-to-step-1605273135624"><strong class="schema-how-to-step-name">Compile the Project</strong> <p class="schema-how-to-step-text">Compile the project so that a translation file is being generated.</p> </li><li class="schema-how-to-step" id="how-to-step-1605273173225"><strong class="schema-how-to-step-name">Create Target Translation File</strong> <p class="schema-how-to-step-text">Use &#8220;XLIFF: Create Target Translation File&#8221; to create a new translation file.</p> </li><li class="schema-how-to-step" id="how-to-step-1605273203400"><strong class="schema-how-to-step-name"> Translate Target Translation File in Poedit </strong> <p class="schema-how-to-step-text">Open your Target Translation File in Poedit (Open Externally). Pretranslate the file. Save the file.</p> </li><li class="schema-how-to-step" id="how-to-step-1605273268895"><strong class="schema-how-to-step-name">Continue Developing Your Report</strong> <p class="schema-how-to-step-text">Make the changes you need for your report. Use &#8220;XLIFF: Synchronize Translation Units&#8221; to update target translation files for new captions.</p> </li></ol></div>
+
+
+
+<h2 class="wp-block-heading">Get Translation Files</h2>
+
+
+
+<p>To translate our copied reports, you need the translation files of the Base App for our target language. In our example I would like to have the German translations. If you do not know how to get the translation files, you can read about it in <a href="/2020/11/13/how-to-get-translation-files-from-base-app/">this post</a>. </p>
+
+
+
+<h2 class="wp-block-heading">Download Poedit and Load Translation Files Into Memory</h2>
+
+
+
+<p>Download <a href="https://poedit.net/download">Poedit</a>. Install it and run it. Go to &#8220;File&#8221; -&gt; &#8220;Preferences&#8221;.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/11/image-25.png" alt="" width="478" height="348" class="wp-image-1043" loading="lazy" /></figure>
+
+
+
+<p>Click &#8220;Manage&#8221; in the tab &#8220;Translation Memory&#8221;.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/11/image-26.png" alt="" width="466" height="172" class="wp-image-1044" loading="lazy" /></figure>
+
+
+
+<p>Select &#8220;Import translation files&#8230;&#8221;</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/11/image-27.png" alt="" width="221" height="143" class="wp-image-1045" loading="lazy" /></figure>
+
+
+
+<p>Select your target translation file, in my case that&#8217;s the german translation file.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/11/image-28.png" alt="" width="573" height="181" class="wp-image-1046" loading="lazy" /></figure>
+
+
+
+<p>You should now see the progress and the values for &#8220;Stored translations&#8221; and &#8220;Database size on disk&#8221; are increased.</p>
+
+
+
+<h2 class="wp-block-heading">Install XLIFF Sync</h2>
+
+
+
+<p>Search for the extension XLIFF Sync by Rob van Bekkum and install it.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/11/image-31.png" alt="" width="607" height="299" class="wp-image-1050" loading="lazy" /></figure>
+
+
+
+<p>Alternatively, download it from the <a href="https://marketplace.visualstudio.com/items?itemName=rvanbekkum.xliff-sync">Visual Studio Code Marketplace</a>.</p>
+
+
+
+<h3 class="wp-block-heading">Prepare AL Project</h3>
+
+
+
+<p>I assume that you are able to create an AL project. If not &#8211; learn how to get started <a href="https://docs.microsoft.com/en-us/dynamics365/business-central/dev-itpro/developer/devenv-get-started">here</a>. Also you should already have copied a standard report that we can work with. If not, follow the instructions in <a href="/2019/11/18/adding-a-field-to-a-standard-word-report-in-business-central/">this tutorial </a>to copy a report.</p>
+
+
+
+<p>I created a simple AL Project called TranslateStandardReport and downloaded the symbols. Then i copied the report 1305 &#8220;Standard Sales &#8211; Order Conf.&#8221;. </p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/11/image-32.png" alt="" width="616" height="308" class="wp-image-1051" loading="lazy" /></figure>
+
+
+
+<p>Next, activate the feature &#8220;TranslationFile&#8221; in your app.json.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/11/image-30.png" alt="" width="559" height="471" class="wp-image-1049" loading="lazy" /></figure>
+
+
+
+<h2 class="wp-block-heading">Compile the Project</h2>
+
+
+
+<p>Compile the project so that a first translation file is generated.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/11/image-33.png" alt="" width="604" height="384" class="wp-image-1052" loading="lazy" /></figure>
+
+
+
+<h2 class="wp-block-heading">Create Target Translation File</h2>
+
+
+
+<p>Use the XLIFF Sync function &#8220;XLIFF: Create New Target File(s)&#8221; to create a new target translation file.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/11/image-34.png" alt="" width="183" height="79" class="wp-image-1053" loading="lazy" /></figure>
+
+
+
+<p>If you receive this error&#8230;</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/11/image-41.png" alt="" width="388" height="41" class="wp-image-1060" loading="lazy" /></figure>
+
+
+
+<p>&#8230;use the function Developer: Reload Window and try again.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/11/image-43.png" alt="" width="223" height="94" class="wp-image-1062" loading="lazy" /></figure>
+
+
+
+<p>Select the default workspace folder.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/11/image-37.png" alt="" width="369" height="91" class="wp-image-1056" loading="lazy" /></figure>
+
+
+
+<p>Next, choose your target language file.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/11/image-38.png" alt="" width="189" height="172" class="wp-image-1057" loading="lazy" /></figure>
+
+
+
+<p>A new translation file will be created for your target language.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/11/image-39.png" alt="" width="234" height="63" class="wp-image-1058" loading="lazy" /></figure>
+
+
+
+<h2 class="wp-block-heading">Translate File in Poedit</h2>
+
+
+
+<p>Right Click on your created target translation file and select &#8220;Open Externally&#8221;. The xliff file should open in Poedit. </p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/11/image-44.png" alt="" width="577" height="409" class="wp-image-1063" loading="lazy" /></figure>
+
+
+
+<p> If it does not, open your project folder and change the settings of your translation file so that it opens with Poedit. </p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/11/image-45.png" alt="" width="362" height="183" class="wp-image-1064" loading="lazy" /></figure>
+
+
+
+<p>Use the function Pretranslate in Poedit.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/11/image-46.png" alt="" width="648" height="360" class="wp-image-1065" loading="lazy" /></figure>
+
+
+
+<p>A new dialog opens. Check &#8220;Only fill in exact matches&#8221; if it is not already checked! If you do not check it, then inaccurate translations may also be filled in.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/11/image-47.png" alt="" width="478" height="390" class="wp-image-1066" loading="lazy" /></figure>
+
+
+
+<p>You will be notified that the operation was succesful.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/11/image-48.png" alt="" width="555" height="169" class="wp-image-1067" loading="lazy" /></figure>
+
+
+
+<p>Save the file in Poedit. The standard translations are now in your translation files.</p>
+
+
+
+<h2 class="wp-block-heading">Continue Developing Your Report</h2>
+
+
+
+<p>If you continue to change something in your report and there are new captions to be translated, you will need to synchronize your translation units so that your target translation file gets updated.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/11/image-49.png" alt="" width="499" height="76" class="wp-image-1068" loading="lazy" /></figure>
+
+
+
+<p>That&#8217;s it. Have fun.</p>

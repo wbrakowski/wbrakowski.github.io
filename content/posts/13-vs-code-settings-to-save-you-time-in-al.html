@@ -1,0 +1,260 @@
+---
+title: "13 VS Code Settings to Save You Time in AL"
+date: 2020-12-07T09:15:55
+lastmod: 2022-04-13T09:34:29
+slug: "13-vs-code-settings-to-save-you-time-in-al"
+url: "/2020/12/07/13-vs-code-settings-to-save-you-time-in-al/"
+wpid: 1079
+description: "Slowly but surely, even the last dinosaur will venture out of the cosy safety of C/SIDE and C/AL to plunge death-defyingly onto the battlefield of the new programming language AL. Not everyone has the time to deal with all the VS Code Settings. It’s enough if a dumb guy like me has nothing better to…"
+category: ["AL","VS Code Extensions","VS Code Tips & Tricks"]
+tag: ["AL","Business Central","Extension","Settings","Tips","Visual Studio Code"]
+---
+<p>Slowly but surely, even the last dinosaur will venture out of the cosy safety of C/SIDE and C/AL to plunge death-defyingly onto the battlefield of the new programming language AL. Not everyone has the time to deal with all the VS Code Settings. </p>
+
+
+
+<p>It&#8217;s enough if a dumb guy like me has nothing better to do and writes it down for the others. That&#8217;s why I&#8217;ve summarized some important settings here that can save you a lot of time. Easy to digest and with great screenshots (semi srs). Please note that these are my <strong>personal </strong>suggestions. I find them useful, you do not have to agree with me.</p>
+
+
+
+<h3 class="wp-block-heading">#1 <strong>Setting: Default Clone Directory</strong></h3>
+
+
+
+<p>The default location to clone a git repository.  </p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/12/image-5.png" alt="" width="284" height="101" class="wp-image-1110" loading="lazy" /></figure>
+
+
+
+<h3 class="wp-block-heading"><strong>#2 Setting: Snippet Suggestions </strong></h3>
+
+
+
+<p>Controls whether snippets are shown with other suggestions and how they are sorted.  <br><strong>Suggested value: Bottom</strong></p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/12/image-1.png" alt="" width="446" height="138" class="wp-image-1106" loading="lazy" /></figure>
+
+
+
+<p>The default value &#8220;inline&#8221; sorts the suggestions like shown in the screenshot (first snippets, then the last suggestion &#8220;var&#8221;).</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/10/image-24.png" alt="" loading="lazy" /></figure>
+
+
+
+<p>Changing the setting to &#8220;bottom&#8221; moves the last suggestion &#8220;var&#8221; to the top of the list.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/10/image-25.png" alt="" loading="lazy" /></figure>
+
+
+
+<p>I dedicated a whole post on the snippet suggestions. For more information, check it out <a href="/2020/10/29/snippet-suggestions-in-visual-studio-code/">here</a>.</p>
+
+
+
+<h3 class="wp-block-heading"><strong>#3 Setting: Exclude</strong></h3>
+
+
+
+<p>Configure glob patterns for excluding files and folders. For example, the file Explorer decides which files and folders to show or hide based on this setting. Refer to the&nbsp;Search: Exclude&nbsp;setting to define search specific excludes. Read more about glob patterns&nbsp;<a href="https://code.visualstudio.com/docs/editor/codebasics#_advanced-search-options">here</a>.  <br><strong>Suggested value: Add folder &#8220;**/.alcache&#8221; to the excluded folders like on the screenshot.</strong><br><br>Thanks to Waldo for finding this gem. This will make it a lot easier to search stuff in your files.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/12/image-4.png" alt="This image has an empty alt attribute; its file name is image-4.png" loading="lazy" /></figure>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/12/image-3.png" alt="" width="352" height="81" class="wp-image-1108" loading="lazy" /></figure>
+
+
+
+<h3 class="wp-block-heading"><strong>#4 Setting: Auto Save</strong></h3>
+
+
+
+<p>Controls auto save of dirty editors. Read more about autosave&nbsp;<a href="https://code.visualstudio.com/docs/editor/codebasics#_save-auto-save">here</a>.  <br><strong>Suggested value: AfterDelay</strong></p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/12/image-45.png" alt="" width="356" height="91" class="wp-image-1169" loading="lazy" /></figure>
+
+
+
+<p>The value is automatically set to &#8220;afterDelay&#8221; if you activate &#8220;Auto Save&#8221; in the menu &#8220;File&#8221;.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/12/image-7-e1607089205311.png" alt="" width="320" height="422" class="wp-image-1112" loading="lazy" /></figure>
+
+
+
+<h3 class="wp-block-heading"><strong>#5 Setting: Format On Save</strong></h3>
+
+
+
+<p>Format a file on save. A formatter must be available, the file must not be saved after delay, and the editor must not be shutting down. <br><strong>Suggested value: true </strong></p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/12/image-6-1024x157.png" alt="" width="1024" height="157" class="wp-image-1111" loading="lazy" /></figure>
+
+
+
+<p>This will automatically indent your code and format it when you save your files. Pretty useful!</p>
+
+
+
+<h3 class="wp-block-heading"><strong>#6 Setting: Disable Default AL Snippets (<a href="https://marketplace.visualstudio.com/items?itemName=waldo.crs-al-language-extension">CRS</a>)</strong></h3>
+
+
+
+<p>Disable the default AL Snippets. When you change the setting, you need to restart VSCode twice. Once for disabling the snippets on activation (at that time, the snippets are still loaded). And the second time to actually not load the snippets anymore. <br><strong>Suggested value: true</strong><br><strong>Note: Make sure to set &#8220;Disable CRSSnippets&#8221; to false if you deactivate the default al snippets. Otherwise you may not have all important snippets anymore.</strong></p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/12/image-28.png" alt="" width="641" height="102" class="wp-image-1140" loading="lazy" /></figure>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/12/image-27.png" alt="" width="661" height="79" class="wp-image-1139" loading="lazy" /></figure>
+
+
+
+<p>This will declutter your snippets a lot. This way it is easier to decide which snippets to take. </p>
+
+
+
+<h3 class="wp-block-heading"><strong>#7 Setting: Use Internal Navigation (AL Object Designer)</strong></h3>
+
+
+
+<p>Use custom Go To Definition feature. (Auto-enabled on Linux) <br><strong>Suggested value: false</strong></p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/12/image-26.png" alt="" width="383" height="71" class="wp-image-1137" loading="lazy" /></figure>
+
+
+
+<p>If your editor keeps opening new files when you hover over variables in your AL Code, then you might want to disable this option. The screenshot should speak for itself.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/12/image-44-1024x490.png" alt="" width="1024" height="490" class="wp-image-1162" loading="lazy" /></figure>
+
+
+
+<h3 class="wp-block-heading"><strong>#8 Setting: Fix Code Cop Missing Parantheses On Save</strong> <strong>(<a href="https://marketplace.visualstudio.com/items?itemName=andrzejzwierzchowski.al-code-outline">AZ AL Dev Tools</a>)</strong></h3>
+
+
+
+<p>Fix Code Cop &#8220;Missing Parantheses&#8221; warning on save when &#8220;editor.codeActionsOnSave&#8221; setting contains &#8220;source.fixAll&#8221; value. <br><strong>Suggested value: true</strong></p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/12/image-22.png" alt="" width="646" height="72" class="wp-image-1132" loading="lazy" /></figure>
+
+
+
+<h3 class="wp-block-heading"><strong>#9 Setting: Ignore ALPrefix &amp; Ignore ALSuffix</strong> <strong>(<a href="https://marketplace.visualstudio.com/items?itemName=rasmus.al-var-helper">AL Variable Helper</a>)</strong></h3>
+
+
+
+<p>Remove prefix&#8217;s/suffix&#8217;s from variable names.  </p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/12/image-19.png" alt="" width="452" height="87" class="wp-image-1129" loading="lazy" /></figure>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/12/image-20.png" alt="" width="453" height="82" class="wp-image-1130" loading="lazy" /></figure>
+
+
+
+<p>This is the result when you create a variable with the AL Variable Helper. The prefix &#8220;CCO&#8221; is removed.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/12/image-46.png" alt="" width="377" height="68" class="wp-image-1170" loading="lazy" /></figure>
+
+
+
+<h3 class="wp-block-heading"><strong>#10 Setting: Enable Smart Commit</strong></h3>
+
+
+
+<p>Commit all changes when there are no staged changes. <br><strong>Suggested value: true</strong><br><strong>Note, danger, attention!!!: Read </strong><a href="https://stefanmaron.wordpress.com/2020/11/09/in-vs-code-you-want-to-stage-manually/"><strong>this blog post</strong></a><strong> by Stefan Maron before enabling this. Stefan Maron suggests to disable Smart Commit, while I prefer to enable it. Either way, you should know what it does before you enable it. It will get you in trouble if you enable it without understanding it.</strong></p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/12/image-39.png" alt="" width="336" height="59" class="wp-image-1151" loading="lazy" /></figure>
+
+
+
+<h3 class="wp-block-heading"><strong>#11 Setting: Autofetch</strong></h3>
+
+
+
+<p>When enabled, commits will automatically be fetched from the default remote of the current Git repository.<br><strong>Suggested value: true</strong></p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/12/image-38.png" alt="" width="577" height="67" class="wp-image-1150" loading="lazy" /></figure>
+
+
+
+<p>VS Code is able to periodically fetch changes from your remotes. This enables VS Code to show how many changes your local repository is ahead or behind the remote. Starting with VS Code 1.19, this feature is disabled by default and you can use the&nbsp;<code>git.autofetch</code><a href="https://code.visualstudio.com/docs/getstarted/settings">setting</a>&nbsp;to enable it. </p>
+
+
+
+<p> Read more about it <a href="https://code.visualstudio.com/docs/editor/versioncontrol#_remotes">here</a>. </p>
+
+
+
+<h3 class="wp-block-heading">#12 Setting: Background Code Analysis</h3>
+
+
+
+<p>Specifies whether the code analysis should be performed in the background.<br><strong>Suggested value: small projects -&gt; true, huge projects -&gt; false</strong></p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/12/image-11.png" alt="" width="1022" height="143" class="wp-image-1117" loading="lazy" /></figure>
+
+
+
+<p>
+
+Read more about it <a href="https://docs.microsoft.com/en-us/dynamics365/business-central/dev-itpro/developer/devenv-using-code-analysis-tool#largeprojects">here</a>.
+
+</p>
+
+
+
+<h3 class="wp-block-heading">#13 Setting: Disable File Watcher On Change (<a href="https://marketplace.visualstudio.com/items?itemName=martonsagi.al-object-designer">AL Object Designer</a>)</h3>
+
+
+
+<p> This option prevents filewatcher to update object cache on every file change. Useful for BaseApp customization. <br><strong>Suggested value: small projects -&gt; true, huge projects -&gt; false</strong> </p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/12/image-25.png" alt="" width="595" height="61" class="wp-image-1136" loading="lazy" /></figure>
+
+
+
+<p>I hope it helps you.</p>
+
+
+
+<p>If you can think of any other settings that definitely belong here, please let me know in the comments.</p>

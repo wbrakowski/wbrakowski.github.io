@@ -1,0 +1,123 @@
+---
+title: "Blog Post: Save Time by Selecting Startup Object IDs in launch.json with AL Navigator"
+date: 2024-12-05T14:17:03
+lastmod: 2024-12-05T14:27:03
+slug: "blog-post-save-time-by-selecting-startup-object-ids-in-launch-json-with-al-navigator"
+url: "/2024/12/05/blog-post-save-time-by-selecting-startup-object-ids-in-launch-json-with-al-navigator/"
+wpid: 1700
+description: "Updating the startupObjectId in launch.json is a common task when developing for Business Central. Without a quick way to find object IDs, you often have to look up object names, search for IDs manually, and interrupt your workflow. With the latest AL Navigator update, you can now select startup object IDs effortlessly using a Quick Pick menu in Visual Studio Code.…"
+category: ["AL"]
+---
+<p>Updating the&nbsp;<code>startupObjectId</code>&nbsp;in&nbsp;<code>launch.json</code>&nbsp;is a common task when developing for Business Central. Without a quick way to find object IDs, you often have to look up object names, search for IDs manually, and interrupt your workflow.</p>
+
+
+
+<p>With the latest&nbsp;<strong>AL Navigator</strong>&nbsp;update, you can now select startup object IDs effortlessly using a Quick Pick menu in Visual Studio Code. You don&#8217;t even have to open the launch.json to do this. This new feature saves you time and ensures accuracy when working on Business Central projects.</p>
+
+
+
+<p>In this blog post, we’ll explore how this feature works and why it’s a must-have for Business Central developers.</p>
+
+
+
+<hr class="wp-block-separator"/>
+
+
+
+<h2 class="wp-block-heading">The Challenge: Manually Managing&nbsp;<code>launch.json</code></h2>
+
+
+
+<p>The&nbsp;<code>launch.json</code>&nbsp;file in Business Central AL projects is essential for defining how your project runs. It includes fields like&nbsp;<code>startupObjectId</code>&nbsp;and&nbsp;<code>startupObjectType</code>&nbsp;that determine which object (page or report) is opened when you run or test your project.</p>
+
+
+
+<p>Typically, updating these fields requires knowing the exact object ID, which is not always straightforward. You’re left searching through your codebase or documentation to match object names with IDs, wasting valuable time during development.</p>
+
+
+
+<hr class="wp-block-separator"/>
+
+
+
+<h2 class="wp-block-heading">The Solution: Effortless Selection with AL Navigator</h2>
+
+
+
+<p>The&nbsp;<strong>Select Startup Object ID</strong>&nbsp;feature in AL Navigator transforms this process. Instead of manually looking up IDs, you can now:</p>
+
+
+
+<p><strong>See a table-like menu with the following columns:</strong></p>
+
+
+
+<ul class="wp-block-list"><li><strong>Name</strong>: The name of the object (e.g., &#8220;Customer List&#8221;).</li><li><strong>ID</strong>: The object ID (e.g., 22).</li><li><strong>Type</strong>: Whether the object is a&nbsp;<code>Page</code>&nbsp;or&nbsp;<code>Report</code>.</li></ul>
+
+
+
+<p>Once you select an object, AL Navigator automatically updates the <code>startupObjectId</code> and <code>startupObjectType</code> fields in <code>launch.json</code>.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2024/12/Update_Launch_Objectid-1.gif" alt="" width="1251" height="733" class="wp-image-1705" loading="lazy" /></figure>
+
+
+
+<hr class="wp-block-separator"/>
+
+
+
+<h2 class="wp-block-heading">Why This Feature Saves Time</h2>
+
+
+
+<p>This feature eliminates the guesswork and tedious manual searches for object IDs. Whether your project includes dozens or hundreds of pages and reports, the Quick Pick menu ensures you always have the right information at your fingertips.</p>
+
+
+
+<h3 class="wp-block-heading">Key Benefits:</h3>
+
+
+
+<ul class="wp-block-list"><li><strong>No need to memorize IDs</strong>: Work with object names directly.</li><li><strong>Accurate and efficient</strong>: Automatically updates both&nbsp;<code>startupObjectId</code>&nbsp;and&nbsp;<code>startupObjectType</code>.</li><li><strong>Supports&nbsp;<code>.app</code>&nbsp;files</strong>: Scans your project for objects in&nbsp;<code>.al</code>&nbsp;files and compiled&nbsp;<code>.app</code>&nbsp;packages.</li></ul>
+
+
+
+<hr class="wp-block-separator"/>
+
+
+
+<h2 class="wp-block-heading">How to Use It</h2>
+
+
+
+<ol class="wp-block-list"><li>Open your project in Visual Studio Code.</li><li>Run the&nbsp;<strong>AL Navigator: Select Startup Object ID</strong>&nbsp;command from the command palette (<code>Ctrl+Shift+P</code>&nbsp;or&nbsp;<code>F1</code>).</li><li>Choose your desired object from the list.</li></ol>
+
+
+
+<p>That’s it! Your&nbsp;<code>launch.json</code>&nbsp;file is updated automatically.</p>
+
+
+
+<hr class="wp-block-separator"/>
+
+
+
+<h2 class="wp-block-heading">Ready to Save Time?</h2>
+
+
+
+<p>The&nbsp;<strong>Select Startup Object ID</strong>&nbsp;feature is just one of the many ways AL Navigator streamlines Business Central development. By integrating this functionality directly into your workflow, you can focus on coding instead of wasting time searching for object IDs.</p>
+
+
+
+<p>Update to the latest version of AL Navigator today and try it out!</p>
+
+
+
+<p><a href="https://marketplace.visualstudio.com/items?itemName=wbrakowski.al-navigator">Visit&nbsp;the&nbsp;VS&nbsp;Code&nbsp;Marketplace</a></p>
+
+
+
+<p>Let me know if further tweaks are needed! 😊 </p>

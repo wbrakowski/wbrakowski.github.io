@@ -1,0 +1,123 @@
+---
+title: "How to Get Translation Files From Base App"
+date: 2020-11-13T11:45:06
+lastmod: 2022-04-13T09:35:07
+slug: "how-to-get-translation-files-from-base-app"
+url: "/2020/11/13/how-to-get-translation-files-from-base-app/"
+wpid: 1024
+description: "Actually I just wanted to write a post about how to translate copied standard reports. To do this you need to use the Base App translation files. Unfortunately, I didn’t find a good up2date post that describes all possible ways to get the translation files. That’s why I’m writing this one myself. Many roads lead…"
+category: ["AL","Business Central"]
+tag: ["Base App","Business Central","Translation"]
+---
+<p>Actually I just wanted to write a post about how to translate copied standard reports. To do this you need to use the Base App translation files. Unfortunately, I didn&#8217;t find a good up2date post that describes all possible ways to get the translation files. That&#8217;s why I&#8217;m writing this one myself.<br /><!--StartFragment--></p>
+
+
+<p>Many roads lead to Rome, the same is true for the translation files. There are three ways to get the  Base App Translation Files as of today.</p>
+
+
+
+<div class="schema-how-to wp-block-yoast-how-to-block"><p class="schema-how-to-description">How to Get Base App Translation Files</p> <ol class="schema-how-to-steps"><li class="schema-how-to-step" id="how-to-step-1605261227004"><strong class="schema-how-to-step-name">Get Translations From Your Docker Container</strong> <p class="schema-how-to-step-text">If you have created your container with the parameter -includeAL, you will find the translation files in &#8220;C:\ProgramData\BcContainerHelper\Extensions\&lt;OriginalFolderName>\Translations\&#8221; </p> </li><li class="schema-how-to-step" id="how-to-step-1605261302594"><strong class="schema-how-to-step-name">Get Translations From Your Downloaded AL Packages </strong> <p class="schema-how-to-step-text">Open the folder of your alpackages.  Unpack the file &#8220;Microsoft_Base_Application_xyz.app&#8221; like a ZIP file. The translation files are stored in the folder &#8220;Translations&#8221;.</p> </li><li class="schema-how-to-step" id="how-to-step-1605261331570"><strong class="schema-how-to-step-name">Get Translations From Installation DVD </strong> <p class="schema-how-to-step-text"> Download installation files <a href="https://mbs.microsoft.com/customersource/Global/365Business/downloads/product-releases/msdbcentralonprem20wave2">here</a> if you do not already have them. Extract the zip file. The translation files are stored in &#8220;Applications\BaseApp\Source\Base Application.Source.zip\Translations&#8221;.</p> </li></ol></div>
+
+
+
+<h2 class="wp-block-heading">Option 1: Get Translations From Your Docker Container</h2>
+
+
+
+<p>If you have created a Business Central Docker Container using the &#8220;includeAL&#8221; parameter, you can use this option. The parameter ensures that all objects are exported as AL files. Here is a sample powershell script for Business Central 17 that uses this parameter. You need the <a href="https://freddysblog.com/2020/08/11/bccontainerhelper/">BcContainerHelper </a>to use it.</p>
+
+
+
+<p><code>$containerName = 'bc17includeAL'<br> $password = 'P@ssw0rd'<br> $securePassword = ConvertTo-SecureString -String $password -AsPlainText -Force<br> $credential = New-Object pscredential 'admin', $securePassword<br> $auth = 'UserPassword'<br> $artifactUrl = Get-BcArtifactUrl -type 'Sandbox' -country 'de' -select 'Latest'<br> $licenseFile = 'c:\users\wbrakowski8911\desktop\aktuelles\entwicklerlizenz.flf'<br> New-BcContainer      -accept_eula<br>     -containerName $containerName      -credential $credential<br>     -auth $auth      -artifactUrl $artifactUrl<br>     -assignPremiumPlan      -licenseFile $licenseFile<br>     -updateHosts `<br>     -includeAL</code></p>
+
+
+
+<p>The translation files are stored in the folder &#8220;C:\ProgramData\BcContainerHelper\Extensions\&lt;OriginalFolderName>\Translations\&#8221;</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/11/image-23.png" alt="" width="369" height="214" class="wp-image-1036" loading="lazy" /></figure>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/11/image-22.png" alt="" width="537" height="114" class="wp-image-1035" loading="lazy" /></figure>
+
+
+
+<p>You can also use the script below to copy the AL source files to your container folder. Make sure to replace the credentials, the container name and the folder name.</p>
+
+
+
+<p><code>$credential = New-Object pscredential 'admin', (ConvertTo-SecureString -String 'P@ssw0rd' -AsPlainText -Force)<br> Create-AlProjectFolderFromNavContainer -containerName "BC17includeAL" -alProjectFolder "C:\ProgramData\BcContainerHelper\Extensions\BC17includeAL\my\AL"  -credential $credential</code></p>
+
+
+
+<p>If you us the script, the source files can be found in the folder &#8220;AL&#8221;.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/11/image-24.png" alt="" width="466" height="234" class="wp-image-1040" loading="lazy" /></figure>
+
+
+
+<h2 class="wp-block-heading">Option 2: Get Translations From Your Downloaded AL Packages</h2>
+
+
+
+<p>You can always choose this option. You only need to download the AL packages from your Business Central instance. Open the folder containing your AL packages with a right click and &#8220;Reveal in File Explorer&#8221;.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/11/image-18.png" alt="" width="617" height="460" class="wp-image-1026" loading="lazy" /></figure>
+
+
+
+<p>The folder contains the app file of the Base Application. Unpack the file &#8220;Microsoft_Base_Application_xyz.app&#8221; like a ZIP file. Ideally you should choose another folder as place to unzip.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/11/image-19.png" alt="" width="564" height="119" class="wp-image-1027" loading="lazy" /></figure>
+
+
+
+<p>The unzipped file contains a folder Translations, which contains the translations of the Base app.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/11/image-20.png" alt="" width="563" height="120" class="wp-image-1028" loading="lazy" /></figure>
+
+
+
+<h2 class="wp-block-heading">Option 3 (If You Have Too Much Time): Get Translations from Installation DVD</h2>
+
+
+
+<p>Download Microsoft Dynamics Business Central on premise from <a href="https://mbs.microsoft.com/customersource/Global/365Business/downloads/product-releases/msdbcentralonprem20wave2">here</a> if you do not already have the installation files.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/11/image-13-1024x784.png" alt="" width="1024" height="784" class="wp-image-1019" loading="lazy" /></figure>
+
+
+
+<p>Unpack the downloaded zip file. Open the unpacked folder and navigate to &#8220;Dynamics 365 Business Central\Applications\BaseApp\Source&#8221;</p>
+
+
+
+<p>Unpack the zipfile &#8220;Base Application.Source.zip&#8221;.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/11/image-15-1024x169.png" alt="" width="1024" height="169" class="wp-image-1021" loading="lazy" /></figure>
+
+
+
+<p>You will find the Base Application xlf files in &#8220;Base Application.Source\Translations&#8221;. Choose the translation file for your target language and copy it somewhere where you can easily find it.</p>
+
+
+
+<figure class="wp-block-image"><img src="/wp-content/uploads/2020/11/image-16-1024x174.png" alt="" width="1024" height="174" class="wp-image-1022" loading="lazy" /></figure>
+
+
+
+<p>That&#8217;s it. Have fun with your translation files. 🙂</p>

@@ -1,0 +1,34 @@
+[
+  {
+    "id": 3026,
+    "parent": 0,
+    "author": "Dmitry Katson",
+    "url": "https://twitter.com/DmitryKatson",
+    "date": "2022-02-09 11:58",
+    "content": "<p>Thanks! I created my <a href=\"https://twitter.com/code\" rel=\"nofollow ugc\">@code</a> extension when al was a kid ☺️. At those days there was no embedded action images preview , so it made sense to at least suggest image with some ai. But after some builds image preview appeared and I found that quicker to use it, rather then iAL.</p>"
+  },
+  {
+    "id": 3045,
+    "parent": 0,
+    "author": "Waldemar Brakowski",
+    "url": "https://twitter.com/wbrakowski365",
+    "date": "2022-02-09 12:52",
+    "content": "<p>I alrighty thought something like this and I guess something like this happened to other extensions as well. AL and BC evolve and once really cool extensions are no longer needed.<br />\nIf the images preview is not enough, there is also the Action images browser in AZ AL Dev Tools.</p>"
+  },
+  {
+    "id": 3060,
+    "parent": 0,
+    "author": "Daniel",
+    "url": "",
+    "date": "2022-02-11 11:43",
+    "content": "<p>The &#8220;Remove unused variables&#8221; feature also exists  in Andrzej Zwierzchowski’s AZ AL Dev Tools/AL Code Outline.</p>"
+  },
+  {
+    "id": 3061,
+    "parent": 3060,
+    "author": "Waldemar Brakowski",
+    "url": "",
+    "date": "2022-02-11 15:18",
+    "content": "<p>Oh, indeed. Good addition, thank you.</p>"
+  }
+]

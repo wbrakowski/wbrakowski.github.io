@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1825,
+    "parent": 0,
+    "author": "Tobias Fenster",
+    "url": "https://twitter.com/tobiasfenster",
+    "date": "2021-10-06 17:20",
+    "content": "<p>Just in time for the BC 19 release 😉 But a great tool!</p>"
+  },
+  {
+    "id": 1824,
+    "parent": 0,
+    "author": "Alberto",
+    "url": "https://twitter.com/Allbertts",
+    "date": "2021-10-06 18:28",
+    "content": "<p>Trying the tool first time. Tried in BC19 but keep getting the same error when using the &#8216;Check Table Relations&#8217; option. Might be doing something wrong?:</p>"
+  },
+  {
+    "id": 1826,
+    "parent": 0,
+    "author": "Waldemar Brakowski",
+    "url": "https://twitter.com/wbrakowski365",
+    "date": "2021-10-06 21:10",
+    "content": "<p>I&#8217;m a bit slow. 🙂</p>"
+  },
+  {
+    "id": 1838,
+    "parent": 0,
+    "author": "Waldemar Brakowski",
+    "url": "https://twitter.com/wbrakowski365",
+    "date": "2021-10-06 21:42",
+    "content": "<p>Interesting. Seems that I never had obsolete fields in the databases where I tested this. I will look into this tomorrow and provide a fix. 🙂</p>"
+  },
+  {
+    "id": 1837,
+    "parent": 0,
+    "author": "Waldemar Brakowski",
+    "url": "https://twitter.com/wbrakowski365",
+    "date": "2021-10-06 22:21",
+    "content": "<p>I fixed it in the github repo. Please try again 🙂</p>"
+  },
+  {
+    "id": 1852,
+    "parent": 0,
+    "author": "Alberto",
+    "url": "https://twitter.com/Allbertts",
+    "date": "2021-10-07 08:54",
+    "content": "<p>Works fine now. Thank you.</p>"
+  }
+]
