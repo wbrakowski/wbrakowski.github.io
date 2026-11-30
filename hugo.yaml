@@ -25,10 +25,10 @@ params:
   description: Tips, tricks and deep dives on Microsoft Dynamics 365 Business Central and AL development.
   github: https://github.com/wbrakowski
   giscus:
-    repo: ""
-    repoId: ""
-    category: ""
-    categoryId: ""
+    repo: wbrakowski/wbrakowski.github.io
+    repoId: R_kgDOWBSGFw
+    category: Announcements
+    categoryId: DIC_kwDOWBSGF84DMTg7
 
 menus:
   main:
