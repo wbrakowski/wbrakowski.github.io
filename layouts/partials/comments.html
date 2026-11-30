@@ -2,10 +2,10 @@
 <section class="comments" id="comments">
   {{ with index hugo.Data.reactions (string .Params.wpid) }}
   <div class="reactions">
-    {{ with .likes }}<details><summary>♥ {{ len . }} {{ if eq (len .) 1 }}like{{ else }}likes{{ end }}</summary>{{ partial "reaction-names.html" . }}</details>{{ end }}
-    {{ with .reposts }}<details><summary>↻ {{ len . }} {{ if eq (len .) 1 }}repost{{ else }}reposts{{ end }}</summary>{{ partial "reaction-names.html" . }}</details>{{ end }}
-    {{ with .mentions }}<details><summary>💬 {{ len . }} {{ if eq (len .) 1 }}mention{{ else }}mentions{{ end }}</summary>{{ partial "reaction-names.html" . }}</details>{{ end }}
-    {{ with .other }}<details><summary>🔗 {{ len . }} {{ if eq (len .) 1 }}link{{ else }}links{{ end }} from other sites</summary>{{ partial "reaction-names.html" . }}</details>{{ end }}
+    {{ with .likes }}<div class="reaction-group"><h3>♥ {{ len . }} {{ if eq (len .) 1 }}like{{ else }}likes{{ end }}</h3>{{ partial "reaction-names.html" . }}</div>{{ end }}
+    {{ with .reposts }}<div class="reaction-group"><h3>↻ {{ len . }} {{ if eq (len .) 1 }}repost{{ else }}reposts{{ end }}</h3>{{ partial "reaction-names.html" . }}</div>{{ end }}
+    {{ with .mentions }}<div class="reaction-group"><h3>💬 {{ len . }} {{ if eq (len .) 1 }}mention{{ else }}mentions{{ end }}</h3>{{ partial "reaction-names.html" . }}</div>{{ end }}
+    {{ with .other }}<div class="reaction-group"><h3>🔗 {{ len . }} {{ if eq (len .) 1 }}link{{ else }}links{{ end }} from other sites</h3>{{ partial "reaction-names.html" . }}</div>{{ end }}
     <p class="note">Reactions imported from X/Twitter and other sites via the old blog (names only).</p>
   </div>
   {{ end }}
