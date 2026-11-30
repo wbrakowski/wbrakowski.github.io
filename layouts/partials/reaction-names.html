@@ -1,0 +1,1 @@
+<p class="names">{{ range $i, $x := . }}{{ if $i }}, {{ end }}{{ if $x.url }}<a href="{{ $x.url }}" rel="nofollow noopener">{{ $x.name }}</a>{{ else }}{{ $x.name }}{{ end }}{{ end }}</p>

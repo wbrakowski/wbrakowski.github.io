@@ -1,0 +1,26 @@
+{
+  "likes": [
+    {
+      "name": "Tin Fišter",
+      "url": "https://twitter.com/tinfister"
+    },
+    {
+      "name": "Stefan Tomasevic",
+      "url": "https://twitter.com/StefanTomasevic"
+    },
+    {
+      "name": "Ganeshan Aasai",
+      "url": "https://twitter.com/AasaiBoy"
+    },
+    {
+      "name": "Natalie \"BC Docs Librarian\" Karolak 🔍",
+      "url": "https://twitter.com/KarolakNatalie"
+    }
+  ],
+  "other": [
+    {
+      "name": "gerardorenteria",
+      "url": "https://gerardorenteria.blog/author/gerardorenteria/"
+    }
+  ]
+}

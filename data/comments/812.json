@@ -5,6 +5,7 @@
     "author": "George",
     "url": "https://plus.google.com/114830098221630126280",
     "date": "2020-11-30 20:31",
+    "source": "",
     "content": "<p>What is your way to build rdlc layout ?</p>"
   },
   {
@@ -13,6 +14,7 @@
     "author": "Waldemar Brakowski",
     "url": "",
     "date": "2020-11-30 21:19",
+    "source": "",
     "content": "<p>Hi George,<br />\nif I want to copy a standard report, I do it how I described it in <a href=\"/2019/11/18/adding-a-field-to-a-standard-word-report-in-business-central/\">this post</a>:<br />\n&#8211; Use AZ AL Dev Tools to get the AL code of the report<br />\n&#8211; Export the layout from the page Custom Report layouts in the Web Client<br />\n&#8211; Insert the layout in the project and link RDLC with AL</p>\n<p>If I want to create a &#8220;fresh&#8221; report, I have a few .rdlc templates with tables and headers/footers that I use. So I do not have to change the fonts, sizes etc. every time.</p>"
   }
 ]

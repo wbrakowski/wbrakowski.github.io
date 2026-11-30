@@ -5,6 +5,7 @@
     "author": "Bryan",
     "url": "",
     "date": "2021-03-05 03:40",
+    "source": "",
     "content": "<p>Great Post, great tool options to use, I too miss Object Designer&#8230; If I may add one more thing&#8230;</p>\n<p>Just to be mindful that there may be other tables with records referencing the records you are trying to remove.  That would cause a problem then down the road.</p>\n<p>For example, records in Table 246 &#8211; Requisition Line table are removed&#8230;..(Requisition Lines, Planning Lines, Order Planning Lines are stored in this table) but there may be records in Table 99000829 &#8211; &#8216;Planning Component&#8217; table referencing a line you remove in table 246.  Then you have a problem down the road.   This one came to my desk a few times in the past few months.</p>\n<p>Again, Good tools, just need to be mindful of table relationships and how they work with one another.</p>"
   },
   {
@@ -13,6 +14,7 @@
     "author": "Waldemar Brakowski",
     "url": "",
     "date": "2021-03-10 09:27",
+    "source": "",
     "content": "<p>Hey Bryan,<br />\nthank you for your comment.<br />\nGood point with table 99000829.<br />\nI will check that one and update the tools.</p>\n<p>Kind regards</p>"
   },
   {
@@ -21,6 +23,7 @@
     "author": "Bryan Tschosik",
     "url": "",
     "date": "2022-10-17 18:17",
+    "source": "",
     "content": "<p>Hi Waldemar,<br />\nCan you change the Title of my response from 2021-03-05 to &#8220;My thoughts&#8221; instead of &#8220;9 Thoughts&#8221;:)  </p>\n<p>Also, can you add the following:<br />\nPlease BE CAREFUL when DELETING DATA or using CONFIG PACKAGE!!!  Again, Good tools, just need to be mindful of table relationships and how they work with one another.<br />\nRemember&#8230;. &#8220;BAD DATA = BAD PROBLEMS&#8221;<br />\nI see stuff like this come across my desk all the time:</p>\n<p>SCENARIO 1:<br />\nTransfer Order for Lot Tracked Item was shipped.  Then, for whatever reason, User uses Config Package to Export Data, removes records they &#8220;think&#8221; don&#8217;t belong, and then imports them back in while &#8216;Delete Table Records Before Processing&#8217; is marked.  (WARNING!)   Guess where the Lot Number is stored for the Transfer Receipt??  Yup, in this table 337, and now it is gone.  Not good.  &#8220;BAD DATA = BAD PROBLEMS&#8221; 🙂</p>\n<p>Scenario 2:<br />\nDP&amp;P Location (Full WMS) &#8211; User uses Config Package to load Warehouse Item Journal, but &#8216;From Zone Bin&#8217; and &#8216;From Bin Code&#8217; are blank.  Typically, we don&#8217;t show this field, it is in the background, but is the &#8216;Adjustment Bin&#8217;.  When they post, now only 1 Warehouse Entry is created for the Bin they add stock to.  There is not &#8220;offset&#8221; Adjustment Bin entry, so now &#8216;Calc. Warehouse Adjustment within Item Journal does not pull anything in.  Now you have un-synch between Warehouse and Inventory.  Not Good.   &#8220;BAD DATA = BAD PROBLEMS&#8221; 🙂</p>\n<p>Scenario 3:<br />\nUse Config Package to copy Job Planning Lines from one Job/Company to another Job/Company.  Be very careful with the &#8216;Contract Entry No.&#8217; field.  This comes over from other company or if it is blank&#8230;  Not Good.   &#8220;BAD DATA = BAD PROBLEMS&#8221; 🙂</p>"
   },
   {
@@ -29,6 +32,7 @@
     "author": "Waldemar Brakowski",
     "url": "",
     "date": "2022-11-11 11:57",
+    "source": "",
     "content": "<p>Hez Bryan,<br />\nthanks for you additions. Unfortunately, I cannot change your original answer.<br />\nGood points! 🙂</p>"
   },
   {
@@ -37,6 +41,7 @@
     "author": "item delete",
     "url": "",
     "date": "2025-01-17 06:04",
+    "source": "",
     "content": "<p>Good information. just curious on sandbox environment if i delete items (table 27) using configuration package (checking that box which says &#8216;delete table record before processing&#8217;) then is there any way i can get those deleted items back?</p>"
   },
   {
@@ -45,6 +50,7 @@
     "author": "Waldemar Brakowski",
     "url": "",
     "date": "2025-01-21 17:58",
+    "source": "",
     "content": "<p>It is always a good idea to save a backup excel file of the table that you want to delete or modify. If you have that backup file, you can get those deleted items back, yes (Go back to your “Configuration Package Card” and call the function “Package” -> “Import from Excel).</p>"
   }
 ]

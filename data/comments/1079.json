@@ -5,6 +5,7 @@
     "author": "Tobias Fenster",
     "url": "https://twitter.com/tobiasfenster",
     "date": "2020-12-07 11:02",
+    "source": "https://twitter.com/tobiasfenster/status/1335887381787004929",
     "content": "<p>Nice one 🙂 IMHO the suggestion for #10 will get you in trouble sooner or later</p>"
   },
   {
@@ -13,6 +14,7 @@
     "author": "Krzysztof Knapek",
     "url": "https://twitter.com/KrzysztofKnapek",
     "date": "2020-12-08 11:04",
+    "source": "https://twitter.com/KrzysztofKnapek/status/1336250314496876546",
     "content": "<p>After disable &#8220;Use Internal Navigation&#8221;, option &#8220;Go to definition&#8221; stopped working, should I set another options ?</p>"
   },
   {
@@ -21,6 +23,7 @@
     "author": "Waldemar Brakowski",
     "url": "https://twitter.com/wbrakowski365",
     "date": "2020-12-13 09:00",
+    "source": "https://twitter.com/wbrakowski365/status/1338030964300255234",
     "content": "<p>I do not know of any other option. Are you trying it in an &#8220;.al&#8221; file from your workspace or in a generated &#8220;.dal&#8221; file from a VS Code extension? I cannot really see it on the screenshot.</p>"
   }
 ]

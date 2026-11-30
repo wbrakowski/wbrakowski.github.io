@@ -1,0 +1,34 @@
+{
+  "likes": [
+    {
+      "name": "Arthur van de Vondervoort",
+      "url": "https://bsky.app/profile/arthurvdv.bsky.social"
+    },
+    {
+      "name": "Naulald Shorttown",
+      "url": "https://bsky.app/profile/frengible.bsky.social"
+    },
+    {
+      "name": "Natalie Karolak - 𝑩𝑪 𝑫𝒐𝒄𝒔 𝑳𝒊𝒃𝒓𝒂𝒓𝒊𝒂𝒏",
+      "url": "https://bsky.app/profile/nataliekarolak.bsky.social"
+    }
+  ],
+  "mentions": [
+    {
+      "name": "Waldemar Brakowski",
+      "url": "https://navinsights.net/author/wbrakowski/"
+    }
+  ],
+  "other": [
+    {
+      "name": "VS Code extensions for AL: Feature overview – The BC Docs Librarian",
+      "url": "https://nataliekarolak.wordpress.com/2023/06/15/vs-code-extensions-for-al-feature-overview/"
+    }
+  ],
+  "reposts": [
+    {
+      "name": "Natalie Karolak - 𝑩𝑪 𝑫𝒐𝒄𝒔 𝑳𝒊𝒃𝒓𝒂𝒓𝒊𝒂𝒏",
+      "url": "https://bsky.app/profile/nataliekarolak.bsky.social"
+    }
+  ]
+}

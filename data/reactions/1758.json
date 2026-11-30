@@ -1,0 +1,34 @@
+{
+  "likes": [
+    {
+      "name": "Natalie Karolak - 𝑩𝑪 𝑫𝒐𝒄𝒔 𝑳𝒊𝒃𝒓𝒂𝒓𝒊𝒂𝒏",
+      "url": "https://bsky.app/profile/nataliekarolak.bsky.social"
+    },
+    {
+      "name": "Steven Renders",
+      "url": "https://bsky.app/profile/stevenrenders.bsky.social"
+    },
+    {
+      "name": "bsky.app",
+      "url": "https://bsky.app/profile/ian-scho.bsky.social"
+    },
+    {
+      "name": "working cat",
+      "url": "https://bsky.app/profile/starnotsparkle.bsky.social"
+    },
+    {
+      "name": "Alex Shirokikh",
+      "url": "https://bsky.app/profile/ashirokikh.com"
+    },
+    {
+      "name": "Gert Hector",
+      "url": "https://bsky.app/profile/gerthector.bsky.social"
+    }
+  ],
+  "reposts": [
+    {
+      "name": "working cat",
+      "url": "https://bsky.app/profile/starnotsparkle.bsky.social"
+    }
+  ]
+}

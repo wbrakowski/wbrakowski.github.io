@@ -5,6 +5,7 @@
     "author": "Ville Kivini",
     "url": "",
     "date": "2023-06-07 10:36",
+    "source": "",
     "content": "<p>This would be really helpfull addition to Business Central user interface too.</p>\n<p>Is it possible, might there already be a solution?</p>\n<p>I am from Finland and our company use BC in finnish. This is a pain it the ass, because translations are somewhat not logical. I have to change the whole BC into english to get match with english tutorials/guides to find correct place for changes.</p>\n<p>If I as admin could have this feature it would make my life way easier.</p>\n<p>I am not fully in charge with BC, we have a MS supplier who is the gatekeeper for some things as you propably know 😀</p>"
   },
   {
@@ -13,6 +14,7 @@
     "author": "Waldemar Brakowski",
     "url": "",
     "date": "2023-06-09 12:51",
+    "source": "",
     "content": "<p>I am not aware of any solution for what you described. Maybe someone will provide us with a solution in the future, but it is unlikely.</p>"
   },
   {
@@ -21,6 +23,7 @@
     "author": "Simon Scheldeman",
     "url": "",
     "date": "2023-06-30 12:06",
+    "source": "",
     "content": "<p>Hello Waldemar,</p>\n<p>How does the translation functionality work ? Are you using an online translation service or are you looking into the base .xlf files ?</p>\n<p>I&#8217;m testing this with &#8220;Description&#8221; of the Campaign table.<br />\nIn NLB this is &#8220;Omschrijving&#8221;.<br />\nAL Navigator translates this to &#8220;Beschrijving&#8221;.</p>\n<p>Sure, the meaning is the same, but it is not exactly what is being used in BC.</p>"
   },
   {
@@ -29,6 +32,7 @@
     "author": "Waldemar Brakowski",
     "url": "",
     "date": "2023-09-27 09:21",
+    "source": "",
     "content": "<p>Hey Simon,</p>\n<p>sorry for the late response, I did not see your comment.<br />\nThe translation that is most frequently used in BC is displayed. There is no check if the translation matches the object (for performance reasons). So if more tables translate Description with &#8220;Beschrijving&#8221; than with &#8220;Omschrijving&#8221;, then &#8220;Beschrijving&#8221; is shown in the translation.<br />\nThis is not always 100% accurate, but most of the time it is correct. You can otherwise set the &#8220;Max No Of Shown Translations&#8221; setting to 2 or 3, then the other translations would also be shown.</p>\n<p>Hope this helps.</p>"
   }
 ]

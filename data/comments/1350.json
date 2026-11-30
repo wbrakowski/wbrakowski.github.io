@@ -5,6 +5,7 @@
     "author": "ktast",
     "url": "",
     "date": "2021-04-09 02:33",
+    "source": "",
     "content": "<p>Hey Waldemar,<br />\nThere are two customizations I did on that tool in C/AL was :<br />\na) Restart the No. Series (Setup tables and journals) for a golive.<br />\nA lot of fields on the setup tables has the same ID, so a RecRef was handy.<br />\nb) Field Finder, where you can search with the field name, and see in which tables was used and what is the length on each of those. (GDT and other tools fail to follow to identify usage when the values was passed with Transfefields) </p>\n<p>Those came very handy for consultants,<br />\nIt might worth considering adding them.</p>\n<p>Thanks!</p>"
   },
   {
@@ -13,6 +14,7 @@
     "author": "Waldemar Brakowski",
     "url": "",
     "date": "2021-04-17 16:04",
+    "source": "",
     "content": "<p>Hey Ktast,</p>\n<p>thank you for your feedback.<br />\nYour ideas sound very interesting.<br />\nDo you still have some of the source code for the functionality that you implemented?</p>\n<p>Kind regards,<br />\nWaldemar</p>"
   }
 ]

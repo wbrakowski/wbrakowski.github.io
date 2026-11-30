@@ -1,0 +1,84 @@
+{
+  "likes": [
+    {
+      "name": "Stefan Tomasevic",
+      "url": "https://twitter.com/StefanTomasevic"
+    },
+    {
+      "name": "Natalie \"BC Docs Librarian\" Karolak 🔍",
+      "url": "https://twitter.com/KarolakNatalie"
+    },
+    {
+      "name": "Miljan Milosavljević",
+      "url": "https://twitter.com/miljance"
+    },
+    {
+      "name": "Gerardo Rentería",
+      "url": "https://twitter.com/gdrenteria"
+    },
+    {
+      "name": "Adrien Prach",
+      "url": "https://twitter.com/A_Prach"
+    },
+    {
+      "name": "MECA",
+      "url": "https://twitter.com/MECANAV"
+    },
+    {
+      "name": "Javier Moreno",
+      "url": "https://twitter.com/javisoftus"
+    },
+    {
+      "name": "Manjul chauhan",
+      "url": "https://twitter.com/manjulcha007"
+    },
+    {
+      "name": "Panos Koutsogilas",
+      "url": "https://twitter.com/PKoutsogilas"
+    },
+    {
+      "name": "Steven Renders",
+      "url": "https://twitter.com/srenders"
+    },
+    {
+      "name": "Dan Kinsella",
+      "url": "https://twitter.com/ddkinsella"
+    },
+    {
+      "name": "David Machanick",
+      "url": "https://twitter.com/machanick"
+    },
+    {
+      "name": "Matthias König / trickynamics",
+      "url": "https://twitter.com/trickynamics"
+    }
+  ],
+  "mentions": [
+    {
+      "name": "Steven Renders",
+      "url": "https://twitter.com/srenders"
+    },
+    {
+      "name": "Waldemar Brakowski",
+      "url": "https://navinsights.net/author/wbrakowski/"
+    }
+  ],
+  "reposts": [
+    {
+      "name": "Natalie \"BC Docs Librarian\" Karolak 🔍",
+      "url": "https://twitter.com/KarolakNatalie"
+    },
+    {
+      "name": "Gerardo Rentería",
+      "url": "https://twitter.com/gdrenteria"
+    },
+    {
+      "name": "Gregory Alekseev",
+      "url": "https://twitter.com/Greg_Alekseev"
+    },
+    {
+      "name": "David Machanick",
+      "url": "https://twitter.com/machanick"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "likes": [
+    {
+      "name": "Rahul",
+      "url": "https://twitter.com/IAmRahulMathur"
+    },
+    {
+      "name": "Simon",
+      "url": "https://twitter.com/SimonOfHH"
+    }
+  ],
+  "mentions": [
+    {
+      "name": "Waldemar Brakowski",
+      "url": "https://navinsights.net/author/wbrakowski/"
+    },
+    {
+      "name": "Waldemar Brakowski",
+      "url": "https://navinsights.net/author/wbrakowski/"
+    }
+  ],
+  "other": [
+    {
+      "name": "gerardorenteria",
+      "url": "https://gerardorenteria.blog/author/gerardorenteria/"
+    }
+  ]
+}

@@ -5,6 +5,7 @@
     "author": "Jeremy Vyska 🎳🧠💡 | 🌈 #MSDYN365BC MVP",
     "url": "https://twitter.com/JeremyVyska",
     "date": "2022-08-17 12:55",
+    "source": "https://twitter.com/JeremyVyska/status/1559856353610440704",
     "content": "<p>From blog post to company policy in 3&#8230; 2&#8230; 1&#8230;</p>\n<p>🥰  Thanks, this is great!</p>"
   },
   {
@@ -13,6 +14,7 @@
     "author": "Luc Van Dyck 🇧🇪 🇺🇦",
     "url": "https://twitter.com/luc_vandyck",
     "date": "2022-08-17 13:00",
+    "source": "https://twitter.com/luc_vandyck/status/1559857650283732993",
     "content": "<p>SortVariables! Sweet 👍</p>"
   },
   {
@@ -21,6 +23,7 @@
     "author": "MECA",
     "url": "https://twitter.com/MECANAV",
     "date": "2022-08-17 13:05",
+    "source": "https://twitter.com/MECANAV/status/1559858958331944963",
     "content": "<p>We use it already, just the &#8220;run on it&#8221; &#8211; extension looks great.<br />\nThank you for the great post!</p>"
   },
   {
@@ -29,6 +32,7 @@
     "author": "MECA",
     "url": "https://twitter.com/MECANAV",
     "date": "2022-08-17 13:08",
+    "source": "https://twitter.com/MECANAV/status/1559859633145237504",
     "content": "<p>We created a vscode account and added necessary (company) settings and extensions to it. So, if a new developer joins he just needs to login sync the settings, logout and voila &#8230; everything prepared for the start.</p>"
   },
   {
@@ -37,6 +41,7 @@
     "author": "Waldemar Brakowski",
     "url": "https://twitter.com/wbrakowski365",
     "date": "2022-08-17 13:38",
+    "source": "https://twitter.com/wbrakowski365/status/1559867210969006080",
     "content": "<p>Sounds good 🙂</p>"
   },
   {
@@ -45,6 +50,7 @@
     "author": "Christian Lenz",
     "url": "https://twitter.com/Curate_Ideas",
     "date": "2022-08-25 09:40",
+    "source": "https://twitter.com/Curate_Ideas/status/1562706562103136267",
     "content": "<p>This is great! </p>\n<p>Do I miss something after installing &#8220;RunItOn&#8221;? There&#8217;s no execution. If I run it from command pallet I get an error:</p>"
   },
   {
@@ -53,6 +59,7 @@
     "author": "Christian Lenz",
     "url": "https://twitter.com/Curate_Ideas",
     "date": "2022-08-25 09:53",
+    "source": "https://twitter.com/Curate_Ideas/status/1562709641884475392",
     "content": "<p>Do you use it in the user settings of each developer or in the workspace settings of each project to enforce the policy?</p>"
   },
   {
@@ -61,6 +68,7 @@
     "author": "Waldemar Brakowski",
     "url": "https://twitter.com/wbrakowski365",
     "date": "2022-08-25 15:14",
+    "source": "https://twitter.com/wbrakowski365/status/1562790544803504129",
     "content": "<p>I get the same error when trying to run it from the command pallete. Is AZ AL DevTools installed? Did you add this code in your settings.json?</p>"
   },
   {
@@ -69,6 +77,7 @@
     "author": "Christian Lenz",
     "url": "https://twitter.com/Curate_Ideas",
     "date": "2022-08-25 16:30",
+    "source": "https://twitter.com/Curate_Ideas/status/1562809556886904833",
     "content": "<p>Yes and yes. I double checked the settings. There were some glitches with indentation and comma. Now it works as described.</p>"
   },
   {
@@ -77,6 +86,7 @@
     "author": "Christian Lenz",
     "url": "https://twitter.com/Curate_Ideas",
     "date": "2022-08-25 16:31",
+    "source": "https://twitter.com/Curate_Ideas/status/1562809889101004802",
     "content": "<p>Is it intended that once you hit &#8220;Save&#8221; and all fixes were applied, you have to hit &#8220;Save&#8221; again to save the fixes?</p>"
   },
   {
@@ -85,6 +95,7 @@
     "author": "Morten Seifert",
     "url": "https://twitter.com/mortenseifert",
     "date": "2022-08-26 18:04",
+    "source": "https://twitter.com/mortenseifert/status/1563195765165473792",
     "content": "<p>Good point. I would put it in the project. If you have just one person with different settings your git history will be a mess.<br />\nAlso you can add the setting and perform the task i  one PR.</p>"
   },
   {
@@ -93,6 +104,7 @@
     "author": "Manish Kutar",
     "url": "",
     "date": "2022-08-29 12:01",
+    "source": "",
     "content": "<p>Great post and good for adapting this method.</p>"
   },
   {
@@ -101,6 +113,7 @@
     "author": "Dominykas",
     "url": "",
     "date": "2023-06-13 11:04",
+    "source": "",
     "content": "<p>Hi! Is it possible to modify RunEditorCodeCleanup command of the AZ Al Dev Tools Extension? For my type of work I do not need some of these commands being execute.</p>"
   },
   {
@@ -109,6 +122,7 @@
     "author": "Waldemar Brakowski",
     "url": "",
     "date": "2023-06-13 12:18",
+    "source": "",
     "content": "<p>Yes. You can do that in your user settings in VS Code:<br />\n&#8211; Open VS Code<br />\n&#8211; Hit F1 (Command Palette)<br />\n&#8211; Type in &#8220;Preferences: Open User Settings (JSON)<br />\n&#8211; Change the values for the setting &#8220;alOutline.codeCleanupActions&#8221;</p>"
   }
 ]

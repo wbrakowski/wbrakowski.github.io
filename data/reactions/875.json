@@ -1,0 +1,36 @@
+{
+  "likes": [
+    {
+      "name": "Gerardo Rentería",
+      "url": "https://twitter.com/gdrenteria"
+    },
+    {
+      "name": "David Machanick",
+      "url": "https://twitter.com/machanick"
+    },
+    {
+      "name": "Jesus Mira",
+      "url": "https://twitter.com/jesmm2"
+    }
+  ],
+  "mentions": [
+    {
+      "name": "Waldemar Brakowski",
+      "url": "https://navinsights.net/author/wbrakowski/"
+    }
+  ],
+  "reposts": [
+    {
+      "name": "David Machanick",
+      "url": "https://twitter.com/machanick"
+    },
+    {
+      "name": "Gerardo Rentería",
+      "url": "https://twitter.com/gdrenteria"
+    },
+    {
+      "name": "TriangleGST_DevTeam",
+      "url": "https://twitter.com/TrianglegstD"
+    }
+  ]
+}

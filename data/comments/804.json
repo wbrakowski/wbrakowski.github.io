@@ -5,6 +5,7 @@
     "author": "Matthias Rabus",
     "url": "",
     "date": "2020-05-11 20:59",
+    "source": "",
     "content": "<p>Great extension 🙂 Really like its features!</p>"
   },
   {
@@ -13,6 +14,7 @@
     "author": "Waldemar Brakowski",
     "url": "",
     "date": "2020-05-12 07:22",
+    "source": "",
     "content": "<p>Thank you, I appreciate that 🙂</p>"
   },
   {
@@ -21,6 +23,7 @@
     "author": "Simon Scheldeman",
     "url": "",
     "date": "2020-05-15 08:31",
+    "source": "",
     "content": "<p>Thank you very much.<br />\nWas about time somebody created something like this :).<br />\nDo you care to share the source code or make it available as a public repository on Github ?</p>"
   },
   {
@@ -29,6 +32,7 @@
     "author": "Waldemar Brakowski",
     "url": "",
     "date": "2020-05-15 10:48",
+    "source": "",
     "content": "<p>Hey Simon,<br />\nthank you for your comment. This extension is still a work in progress, I&#8217;m almost daily adding new things, so by the end of next week I will probably write a new post with its new capabilities.<br />\nThere is a link to the github repo at the end of the post 🙂 <a href=\"https://github.com/wbrakowski/AL-Navigator\" rel=\"nofollow\">AL Navigator repo</a></p>"
   },
   {
@@ -37,6 +41,7 @@
     "author": "Simon Scheldeman",
     "url": "",
     "date": "2020-05-15 11:07",
+    "source": "",
     "content": "<p>A new thing I would like to see is when you write .SetCurrentKey, a similar &#8216;list&#8217; (=like option to create variable as local / global) pops up when you press CTRL + ; with all the available keys for the table.<br />\nDo you see this possible? Or are you technically limited?</p>"
   },
   {
@@ -45,6 +50,7 @@
     "author": "Waldemar Brakowski",
     "url": "",
     "date": "2020-05-15 11:21",
+    "source": "",
     "content": "<p>Wow, that sounds like a good idea 🙂<br />\nShould be possible by listening to the diagnostics code 135:<br />\n&#8220;There is no argument given that corresponds to the required formal parameter &#8216;Field1&#8217; of &#8216;SetCurrentKey(Joker, [Joker])'&#8221;</p>\n<p>I will add this to my enhancement todos. I guess I can do that within a month, the enhancement todo list is already big 🙂</p>"
   },
   {
@@ -53,6 +59,7 @@
     "author": "RUBIER Pierre",
     "url": "",
     "date": "2023-10-02 17:44",
+    "source": "",
     "content": "<p>Hi,</p>\n<p>Since the last update of AL Language extension, AL Navigator no longer works in VSCode.</p>\n<p>Do you have the same problem?</p>\n<p>Best regards</p>"
   },
   {
@@ -61,6 +68,7 @@
     "author": "Waldemar Brakowski",
     "url": "",
     "date": "2023-10-06 16:06",
+    "source": "",
     "content": "<p>Hello Pierre,</p>\n<p>I am currently not having any problems. Would you please report the issue in the <a href=\"https://github.com/wbrakowski/AL-Navigator\" rel=\"nofollow\">github repository</a>? This way I can better track and fix it. Thank you.</p>"
   },
   {
@@ -69,6 +77,7 @@
     "author": "Sheraz Khan",
     "url": "",
     "date": "2024-01-09 22:42",
+    "source": "",
     "content": "<p>AL Navigator has stopped working as of Yesterday. None of the components are working. I have tested it on 3 different devices. Completely Uninstalled and Reinstalled VSCode but no use. Please check. Always very much appreciated. Thank You!</p>"
   },
   {
@@ -77,6 +86,7 @@
     "author": "Sheraz Khan",
     "url": "",
     "date": "2024-01-10 18:25",
+    "source": "",
     "content": "<p>Hi Waldemar,</p>\n<p>AL Navigator has stopped working as of Monday (1/10/2024). Would you please be kind enough to check?</p>\n<p>I have tested it on 3 devices and even completely uninstalled and reinstalled VSCode and AL Navigator.</p>\n<p>Thank You.</p>\n<p>Regards,<br />\nSheraz</p>"
   },
   {
@@ -85,6 +95,7 @@
     "author": "Waldemar Brakowski",
     "url": "",
     "date": "2024-02-13 16:20",
+    "source": "",
     "content": "<p>Hi Sheraz,<br />\nsorry to hear that. Are you still facing this problem? Please report issues on <a href=\"https://github.com/wbrakowski/AL-Navigator/issues\" rel=\"nofollow\">github</a>, this way I can track them better.<br />\nThank you. 🙂</p>\n<p>Kind regards</p>"
   },
   {
@@ -93,6 +104,7 @@
     "author": "Waldemar Brakowski",
     "url": "",
     "date": "2024-02-13 16:20",
+    "source": "",
     "content": "<p>Hi Sheraz,<br />\nsorry to hear that. Are you still facing this problem? Please report issues on <a href=\"https://github.com/wbrakowski/AL-Navigator/issues\" rel=\"nofollow\">github</a>, this way I can track them better.<br />\nThank you. 🙂</p>\n<p>Kind regards</p>"
   }
 ]

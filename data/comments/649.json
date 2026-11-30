@@ -5,6 +5,7 @@
     "author": "Balázs Máté",
     "url": "https://d365businesscentral.hu",
     "date": "2021-02-23 21:42",
+    "source": "",
     "content": "<p>Thanks for the extension. With proper usage it can save a lot efforts during migrations.<br />\nI introduced it to the Hungarian users via my Business Central blog: <a href=\"https://d365businesscentral.hu/business-central-adattorlo-eszkoz\" rel=\"nofollow ugc\">https://d365businesscentral.hu/business-central-adattorlo-eszkoz</a></p>"
   },
   {
@@ -13,6 +14,7 @@
     "author": "Waldemar Brakowski",
     "url": "",
     "date": "2021-02-24 09:14",
+    "source": "",
     "content": "<p>Thanks for your comment. I am glad that the tool can help people. 🙂</p>"
   },
   {
@@ -21,6 +23,7 @@
     "author": "Vee",
     "url": "",
     "date": "2024-09-24 09:50",
+    "source": "",
     "content": "<p>Hi Waldemar, do you have an updated version of this for the latest version? or the next one 25.0.23364.24593.</p>\n<p>I&#8217;m also getting this error:</p>\n<p>If requesting support, please provide the following details to help troubleshooting:</p>\n<p>Error message:<br />\nSorry, the current permissions prevented the action. (TableData 46 Item Register Delete: Record-Deletion-Tool)</p>\n<p>To view details about your permissions, see the Effective Permissions page. To report a problem, refer to the following server session ID: &#8216;131480&#8217;.</p>\n<p>Internal session ID:<br />\n71335475-d8f4-49a0-ac17-2cc04a15accd</p>\n<p>Application Insights session ID:<br />\ne024bb8b-8544-48bc-806d-9d1dea60e24c</p>\n<p>Client activity id:<br />\n0918600c-f06c-4dea-87f1-ad787df1c233</p>\n<p>Time stamp on error:<br />\n2024-09-24T07:36:21.4519799Z</p>\n<p>User telemetry id:<br />\neef1ec99-d4c6-4fff-85b4-4b1ab155acc1</p>\n<p>AL call stack:<br />\n&#8220;Record Deletion Mgt.&#8221;(CodeUnit 50000).DeleteRecords line 27 &#8211; Record-Deletion-Tool by Waldemar Brakowski<br />\n&#8220;Record Deletion&#8221;(Page 50000).&#8221;DeleteRecords &#8211; OnAction&#8221;(Trigger) line 2 &#8211; Record-Deletion-Tool by Waldemar Brakowski</p>"
   },
   {
@@ -29,6 +32,7 @@
     "author": "Waldemar Brakowski",
     "url": "",
     "date": "2024-11-02 09:11",
+    "source": "",
     "content": "<p>Hey Vee,<br />\nsorry to hear that. Are you still facing this problem?<br />\nPlease report issues on <a href=\"https://github.com/wbrakowski/Record-Deletion-Tool/issues\" rel=\"nofollow\">github</a>, this way I can track them better.</p>\n<p>Thank you and have a nice day. 🙂<br />\nKind regards</p>"
   },
   {
@@ -37,6 +41,7 @@
     "author": "Mike",
     "url": "",
     "date": "2024-12-29 19:00",
+    "source": "",
     "content": "<p>Hey Waldemar, </p>\n<p>Do you plan on updating this tool to work for BC25? If so, what is the expected timeline? </p>\n<p>Thanks!</p>"
   },
   {
@@ -45,6 +50,7 @@
     "author": "Waldemar Brakowski",
     "url": "",
     "date": "2025-01-03 23:10",
+    "source": "",
     "content": "<p>Hey Mike. I already updated the tool for bc 25 in october. If it is not working, please create an issue report here: <a href=\"https://github.com/wbrakowski/Record-Deletion-Tool/issues\" rel=\"nofollow ugc\">https://github.com/wbrakowski/Record-Deletion-Tool/issues</a></p>\n<p>Thank you 🙂</p>"
   }
 ]

@@ -5,6 +5,7 @@
     "author": "Tobias Fenster",
     "url": "https://twitter.com/tobiasfenster",
     "date": "2021-10-06 17:20",
+    "source": "https://twitter.com/tobiasfenster/status/1445771023484215308",
     "content": "<p>Just in time for the BC 19 release 😉 But a great tool!</p>"
   },
   {
@@ -13,6 +14,7 @@
     "author": "Alberto",
     "url": "https://twitter.com/Allbertts",
     "date": "2021-10-06 18:28",
+    "source": "https://twitter.com/Allbertts/status/1445788023879180288",
     "content": "<p>Trying the tool first time. Tried in BC19 but keep getting the same error when using the &#8216;Check Table Relations&#8217; option. Might be doing something wrong?:</p>"
   },
   {
@@ -21,6 +23,7 @@
     "author": "Waldemar Brakowski",
     "url": "https://twitter.com/wbrakowski365",
     "date": "2021-10-06 21:10",
+    "source": "https://twitter.com/wbrakowski365/status/1445828802635051015",
     "content": "<p>I&#8217;m a bit slow. 🙂</p>"
   },
   {
@@ -29,6 +32,7 @@
     "author": "Waldemar Brakowski",
     "url": "https://twitter.com/wbrakowski365",
     "date": "2021-10-06 21:42",
+    "source": "https://twitter.com/wbrakowski365/status/1445836826694930438",
     "content": "<p>Interesting. Seems that I never had obsolete fields in the databases where I tested this. I will look into this tomorrow and provide a fix. 🙂</p>"
   },
   {
@@ -37,6 +41,7 @@
     "author": "Waldemar Brakowski",
     "url": "https://twitter.com/wbrakowski365",
     "date": "2021-10-06 22:21",
+    "source": "https://twitter.com/wbrakowski365/status/1445846698526314496",
     "content": "<p>I fixed it in the github repo. Please try again 🙂</p>"
   },
   {
@@ -45,6 +50,7 @@
     "author": "Alberto",
     "url": "https://twitter.com/Allbertts",
     "date": "2021-10-07 08:54",
+    "source": "https://twitter.com/Allbertts/status/1446006093721870342",
     "content": "<p>Works fine now. Thank you.</p>"
   }
 ]

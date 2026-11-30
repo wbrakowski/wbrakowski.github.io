@@ -1,0 +1,38 @@
+{
+  "likes": [
+    {
+      "name": "Marvin Powell",
+      "url": "https://bsky.app/profile/moeppi3000.bsky.social"
+    },
+    {
+      "name": "Duilio Tacconi",
+      "url": "https://bsky.app/profile/dtacconi.bsky.social"
+    },
+    {
+      "name": "Christian Clausen",
+      "url": "https://bsky.app/profile/chrclausen.bsky.social"
+    },
+    {
+      "name": "AL Johnny",
+      "url": "https://bsky.app/profile/j-kvs.bsky.social"
+    }
+  ],
+  "mentions": [
+    {
+      "name": "Waldemar Brakowski",
+      "url": "https://navinsights.net/author/wbrakowski/"
+    }
+  ],
+  "other": [
+    {
+      "name": "VS Code extensions for AL: Feature overview – The BC Docs Librarian",
+      "url": "https://nataliekarolak.wordpress.com/2023/06/15/vs-code-extensions-for-al-feature-overview/"
+    }
+  ],
+  "reposts": [
+    {
+      "name": "AL Johnny",
+      "url": "https://bsky.app/profile/j-kvs.bsky.social"
+    }
+  ]
+}

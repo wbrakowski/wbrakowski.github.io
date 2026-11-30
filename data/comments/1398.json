@@ -5,6 +5,7 @@
     "author": "Matthias König / trickynamics",
     "url": "https://twitter.com/trickynamics",
     "date": "2021-09-08 12:11",
+    "source": "https://twitter.com/trickynamics/status/1435546403732865025",
     "content": "<p>why should I add the branch name?</p>"
   },
   {
@@ -13,6 +14,7 @@
     "author": "Waldemar Brakowski",
     "url": "https://twitter.com/wbrakowski365",
     "date": "2021-09-08 13:55",
+    "source": "https://twitter.com/wbrakowski365/status/1435572605352910851",
     "content": "<p>It&#8217;s easier for me to see what the other people in the team were working on if the branch name and pull request titles contain information about the ticket number for example. Including the branch name in the commit message will prefill that info in my pull request title.</p>"
   },
   {
@@ -21,6 +23,7 @@
     "author": "Matthias König / trickynamics",
     "url": "https://twitter.com/trickynamics",
     "date": "2021-09-08 17:04",
+    "source": "https://twitter.com/trickynamics/status/1435619958730407938",
     "content": "<p>Had this topic yesterday 😀<br />\nIn my PRs are often small commits that are related to a WorkItem/Topic/Development. These are all in the one branch (MyNameHandle/Topic). </p>\n<p>But in every commit the Branchname? Sounds like not the Information that are needed there.</p>"
   },
   {
@@ -29,6 +32,7 @@
     "author": "Matthias König / trickynamics",
     "url": "https://twitter.com/trickynamics",
     "date": "2021-09-08 17:10",
+    "source": "https://twitter.com/trickynamics/status/1435621592214740994",
     "content": "<p>BTW my Type of commit prefix extension:<br />\n<a href=\"https://marketplace.visualstudio.com/items?itemName=rioukkevin.vscode-git-commit\" rel=\"nofollow ugc\">marketplace.visualstudio.com/items?itemName…</a></p>\n<p></p>"
   }
 ]
