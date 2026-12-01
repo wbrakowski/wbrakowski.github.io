@@ -1,0 +1,192 @@
+---
+title: "Anonymize Personal Data in Your Business Central Sandbox (New in the Record Deletion Tool and the Admin Toolbox)"
+date: 2026-12-01T08:00:00
+lastmod: 2026-12-01T08:00:00
+slug: "anonymize-personal-data-in-your-business-central-sandbox"
+url: "/2026/12/01/anonymize-personal-data-in-your-business-central-sandbox/"
+description: "A sandbox copied from production is great for testing, because it behaves exactly like the real thing. It also contains exactly the real thing: customer names, phone numbers, IBANs. The Record Deletion Tool and the Admin Toolbox can now anonymize that data in one run, consistently across all tables…"
+category: ["AL","BC Apps","Business Central"]
+---
+<p><em>A sandbox copied from production is great for testing, because it behaves exactly like the real thing. It also contains exactly the real thing: customer names, phone numbers, IBANs.</em></p>
+
+
+
+<p>Depending on who gets access to that sandbox, that is not what you want. So I built a feature that replaces this data with anonymous values while keeping the sandbox usable: <strong>Anonymize Records</strong>. It is available in the <strong><a href="https://github.com/wbrakowski/Record-Deletion-Tool">Record Deletion Tool</a></strong> (Cloud and OnPrem) and in the <strong><a href="https://github.com/wbrakowski/Admin-Toolbox-OnPrem">Admin Toolbox</a></strong> (OnPrem).</p>
+
+
+
+<p>No theory. No GDPR lecture. Just what it does and how to use it.</p>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<h2 class="wp-block-heading">1️⃣ What It Does</h2>
+
+
+
+<p>The tool replaces personal data in a sandbox with anonymous values: names, addresses, e-mail addresses, phone numbers and bank data.</p>
+
+
+
+<p>The important part is <strong>consistency</strong>. Within one run, the same original value always gets the same replacement, in every table. If &#8220;Adatum Corporation&#8221; becomes <code>ANON-7F3A91C2D4E5B6A7</code> on the customer card, the posted invoices, the shipments, the contacts and the archived orders show exactly the same text. Your sandbox still makes sense, you just cannot tell who the customer was.</p>
+
+
+
+<p>Technically the replacement is a hash over the original value plus a secret value that only exists for the duration of the run. Nobody can recompute the original afterwards, and a second run produces different replacements.</p>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<h2 class="wp-block-heading">2️⃣ Four Methods</h2>
+
+
+
+<ul class="wp-block-list">
+<li><strong>Replacement Text</strong>: <code>ANON-</code> followed by characters of the hash, cut to the field length. For names, addresses, contacts, VAT registration numbers.</li>
+
+
+
+<li><strong>Blank</strong>: the field is cleared. For post codes, cities, home pages, SWIFT codes.</li>
+
+
+
+<li><strong>E-Mail</strong>: hash followed by <code>@example.com</code>. That domain is reserved for examples, so no mail can ever reach a real person.</li>
+
+
+
+<li><strong>Digits</strong>: digits of the same length as the original. For phone numbers, IBANs, bank account numbers. (Check digits will not match anymore, which is fine for a sandbox.)</li>
+</ul>
+
+
+
+<p>Blank values stay blank. An empty field does not suddenly look as if it had data.</p>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<h2 class="wp-block-heading">3️⃣ How to Use It</h2>
+
+
+
+<p>Open <strong>Record Anonymization Fields</strong> (Tell Me, or the <strong>Anonymization</strong> action on the Record Deletion page). In the Admin Toolbox you find it in the ribbon group <strong>Anonymization</strong>.</p>
+
+
+
+<p>Click <strong>Suggest Fields</strong>. The tool flags the name, address, contact, e-mail, phone and bank fields of customers, vendors, contacts, employees, customer and vendor bank accounts, ship-to and order addresses, and of open, archived and posted sales and purchase documents. In a standard database that is about 440 fields.</p>
+
+
+
+<figure class="wp-block-image size-large"><a href="/wp-content/uploads/2026/12/record-anonymization-fields.png"><img src="/wp-content/uploads/2026/12/record-anonymization-fields.png" alt="Record Anonymization Fields page after Suggest Fields" loading="lazy" /></a></figure>
+
+
+
+<p>Review the list. Add your own fields (custom tables work too), change the method or clear the <strong>Anonymize</strong> flag where you want to keep the data.</p>
+
+
+
+<p>Then click <strong>Anonymize Records</strong> and confirm. Done.</p>
+
+
+
+<p>Every table ends up in the log: in the Record Deletion Tool in the Record Deletion Log with the operation <strong>Anonymization</strong>, in the Admin Toolbox in the audit log as <strong>Bulk Modify</strong>, with the number of changed records.</p>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<h2 class="wp-block-heading">4️⃣ Bonus for Business Central Online: Anonymize Automatically After an Environment Copy</h2>
+
+
+
+<p>This one is only in the Record Deletion Tool, because it uses an event that only exists in SaaS.</p>
+
+
+
+<p>When you copy an environment in the admin center, Business Central raises <code>OnClearCompanyConfig</code> of codeunit <strong>Environment Cleanup</strong> in the new environment. The Record Deletion Tool subscribes to it. Switch on <strong>Anonymize on Environment Copy</strong> in the <strong>Record Anonymization Setup</strong> of production, and every future copy to a sandbox is anonymized automatically, without anyone clicking anything.</p>
+
+
+
+<p>The field list is copied together with the data, so you maintain it once in production. A copy to a production environment is never anonymized.</p>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<h2 class="wp-block-heading">5️⃣ Guardrails</h2>
+
+
+
+<p>Because this overwrites data and cannot be undone, there are a few rules built in:</p>
+
+
+
+<ul class="wp-block-list">
+<li>The run is <strong>refused in a Business Central online production environment</strong>. Sandboxes and OnPrem are not blocked (the server cannot tell an OnPrem test database from an OnPrem production database, so please think before you click).</li>
+
+
+
+<li>Only <strong>Text and Code fields</strong> are allowed. No FlowFields, no obsolete fields, no primary key fields.</li>
+
+
+
+<li><strong>Code fields with a table relation</strong> (like Post Code) can only be blanked. A replacement would point to a record that does not exist.</li>
+
+
+
+<li>The tables of the tool itself and the system tables are protected.</li>
+
+
+
+<li><strong>No backup is created before the run</strong>. It would contain the original data, which is exactly what you want to get rid of. If older backups of an affected table exist, the tool warns you that they still hold the original values.</li>
+
+
+
+<li>If the <strong>change log</strong> is active for an affected table, the original values end up in the Change Log Entry table. The tool reminds you after the run to delete that table, which the Record Deletion Tool can do in one click.</li>
+</ul>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<h2 class="wp-block-heading">Final Thoughts</h2>
+
+
+
+<p>Is this a complete GDPR solution? No. Free-text comments, attachments, documents and your own custom tables are up to you (add the fields, the tool will handle them).</p>
+
+
+
+<p>But it takes care of the fields that matter most, in a few minutes, and the sandbox still works afterwards.</p>
+
+
+
+<p>Both apps are open source:</p>
+
+
+
+<ul class="wp-block-list">
+<li><a href="https://github.com/wbrakowski/Record-Deletion-Tool"><strong>Record Deletion Tool</strong></a> (Cloud target, BC 29)</li>
+
+
+
+<li><a href="https://github.com/wbrakowski/Admin-Toolbox-OnPrem"><strong>Admin Toolbox OnPrem</strong></a> (BC 29, with German and Spanish translations)</li>
+</ul>
+
+
+
+<p>Suggestions, ideas, missing fields in the suggestion list? Let me know and have fun with it. 🙂</p>
