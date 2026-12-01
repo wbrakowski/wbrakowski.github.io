@@ -12,7 +12,7 @@
   <meta property="og:url" content="{{ .Permalink }}">
   <meta property="og:image" content="{{ "img/avatar.jpg" | absURL }}">
   <link rel="canonical" href="{{ .Permalink }}">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🤿%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="{{ "img/favicon.svg" | relURL }}">
   {{ with .OutputFormats.Get "RSS" }}<link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="{{ .Permalink }}">{{ end }}
   <script>try{var t=localStorage.getItem('theme');if(!t){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.dataset.theme=t}catch(e){}</script>
   <link rel="stylesheet" href="{{ "css/style.css" | relURL }}?v={{ now.Unix }}">
