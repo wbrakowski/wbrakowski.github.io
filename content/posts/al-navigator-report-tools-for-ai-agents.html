@@ -1,0 +1,290 @@
+---
+title: "AL Navigator Now Helps Your AI Agent With Reports (RDLC, Word and Excel)"
+date: 2026-12-02T12:00:00
+lastmod: 2026-12-02T12:00:00
+slug: "al-navigator-report-tools-for-ai-agents"
+url: "/2026/12/02/al-navigator-report-tools-for-ai-agents/"
+description: "Have you ever opened an RDLC layout in a text editor? The one of the standard order confirmation has 7,992 lines. That is what your AI agent has to read when you ask it to change a report. AL Navigator now gives the agent five small tools for reports, so it does not have to. They work with RDLC, Word and Excel layouts…"
+image: "/wp-content/uploads/2026/12/al-navigator-report-tools-for-ai-agents.png"
+category: ["AL","AL Navigator","VS Code Extensions","VS Code Tips & Tricks"]
+---
+<p><em>Have you ever opened an RDLC layout in a text editor? The one of the standard order confirmation (report 1305) has 7,992 lines.</em></p>
+
+
+
+<p>That is what your AI agent has to deal with when you ask it to change a report. It reads thousands of lines of XML, or it guesses. I like neither.</p>
+
+
+
+<p>So I taught <strong><a href="https://marketplace.visualstudio.com/items?itemName=wbrakowski.al-navigator">AL Navigator</a></strong> a few new tricks. The new version gives the agent in your VS Code chat (for example GitHub Copilot) five small tools for reports. You don&#8217;t have to set up anything: update AL Navigator, and the agent uses the tools when it needs them.</p>
+
+
+
+<p>No theory. No buzzwords. Let me show you with a real report.</p>
+
+
+
+<figure class="wp-block-image size-large"><a href="/wp-content/uploads/2026/12/al-navigator-report-tools-for-ai-agents.png"><img src="/wp-content/uploads/2026/12/al-navigator-report-tools-for-ai-agents.png" alt="AL Navigator 1.2: report tools for your AI agent. The RDLC layout of report 1305 has 488 KB, the agent only reads 25 KB." /></a></figure>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<h2 class="wp-block-heading">A Report Is More Than One File</h2>
+
+
+
+<p>A quick reminder, because everything else builds on it:</p>
+
+
+
+<ul class="wp-block-list">
+<li>The <strong>AL file</strong> says which data the report has. Every <code>column</code> is one piece of data, like the order number.</li>
+
+
+
+<li>The <strong>layout</strong> says where that data is printed. That can be an RDLC file, a Word document or an Excel workbook. Many reports have several of them.</li>
+</ul>
+
+
+
+<p>An RDLC layout is huge. And all of these files have to match. That is what makes reports hard for an agent, and that is what the new tools are for.</p>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<h2 class="wp-block-heading">A Table of Contents for the Layout</h2>
+
+
+
+<p>Imagine you ask your agent: <em>Where is the order number printed on my order confirmation?</em></p>
+
+
+
+<p>Without help, the agent opens the layout and starts reading. All 7,992 lines.</p>
+
+
+
+<p>With AL Navigator, it asks for a table of contents first. That is the tool <strong>Get AL Report Layout</strong>. The answer is a short list of what is in the layout: the tables, the text boxes, what each text box shows, and in which line of the file it is.</p>
+
+
+
+<p>For the order number, that list has two entries:</p>
+
+
+
+<ul class="wp-block-list">
+<li>Text box <code>DocumentNo_Lbl</code>, line 1716, shows <code>Fields!DocumentNo_Lbl</code></li>
+
+
+
+<li>Text box <code>DocumentNo</code>, line 1747, shows <code>Fields!DocumentNo</code></li>
+</ul>
+
+
+
+<p>Now the agent knows where to look. It jumps to line 1747 and reads the few lines it needs. Like looking up a chapter instead of reading the whole book.</p>
+
+
+
+<p>Here is what that looks like for my copy of report 1305. Top: the layout file. Bottom: the table of contents the agent gets for it.</p>
+
+
+
+<figure class="wp-block-image size-large"><a href="/wp-content/uploads/2026/12/al-navigator-layout-description.png"><img src="/wp-content/uploads/2026/12/al-navigator-layout-description.png" alt="Top: the RDLC layout of the copied report 1305 at line 1747. Bottom: the list that the tool Get AL Report Layout returns, with the tables and text boxes of the layout and their lines." loading="lazy" /></a></figure>
+
+
+
+<p>The layout file has 488 KB. The table of contents has 25 KB. That is almost 20 times less to read.</p>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<h2 class="wp-block-heading">A Check That AL and Layout Still Match</h2>
+
+
+
+<p>Here is a mistake that is easy to make, for people and for agents. I renamed a column in the AL file:</p>
+
+
+
+<pre class="wp-block-code"><code>column(DocumentNo; "No.")   // before
+column(OrderNo; "No.")      // after</code></pre>
+
+
+
+<p>And I did <em>not</em> touch the layout. So the layout still asks for <code>DocumentNo</code>, which no longer exists.</p>
+
+
+
+<p>The nasty part: nothing complains. The app still builds. The report fails later, when somebody runs it.</p>
+
+
+
+<p>The second tool, <strong>Analyze AL Report</strong>, compares the AL file with the layouts. In plain words, this is what it told me:</p>
+
+
+
+<blockquote class="wp-block-quote">
+<p>The layout uses DocumentNo in 4 places, but the report has no column with that name. The first place is line 1754.</p>
+</blockquote>
+
+
+
+<p>You can see the same thing yourself in the Problems panel of VS Code, right at the line where it goes wrong:</p>
+
+
+
+<figure class="wp-block-image size-large"><a href="/wp-content/uploads/2026/12/al-navigator-report-problems.png"><img src="/wp-content/uploads/2026/12/al-navigator-report-problems.png" alt="The Problems panel of VS Code with the findings of AL Navigator: Fields!DocumentNo is used in the layout (4 places) but is not a column of the AL dataset, and ten text styles without a font." loading="lazy" /></a></figure>
+
+
+
+<p>This works without an agent, too: run <code>AL Navigator: Analyze and Optimize Report</code>. And the list stays up to date. Fix the layout, and the entry disappears.</p>
+
+
+
+<p>The yellow entries are a different finding: text without a font. It gets printed in Arial instead of Segoe UI.</p>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<h2 class="wp-block-heading">Word and Excel Layouts Too</h2>
+
+
+
+<p>The order confirmation does not only have an RDLC layout. It also comes with three Word layouts. And they print the order number as well.</p>
+
+
+
+<p>So my little mistake from above broke four layouts, not one. An agent cannot look into a Word file. AL Navigator can, and the check lists every layout that still asks for the old name:</p>
+
+
+
+<figure class="wp-block-image size-large"><a href="/wp-content/uploads/2026/12/al-navigator-report-problems-word.png"><img src="/wp-content/uploads/2026/12/al-navigator-report-problems-word.png" alt="The AL file of the report with its three Word layouts underlined in red. The Problems panel says for each of them: the Word layout uses DocumentNo, but it is not a column of the AL dataset." loading="lazy" /></a></figure>
+
+
+
+<p>The same goes for Excel layouts: if the workbook still expects a column that is gone, you get told.</p>
+
+
+
+<p>There is a nice side effect. A column now only counts as unused if <em>no</em> layout of the report uses it. So nobody removes a column that only the Word layout needs.</p>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<h2 class="wp-block-heading">Three Tools That Do the Work</h2>
+
+
+
+<p>Finding problems is nice. Fixing them is nicer 😄.</p>
+
+
+
+<ul class="wp-block-list">
+<li><strong>Rename AL Report Column</strong> renames a column in the AL file <em>and</em> in the RDLC and Word layouts in one go, so everything stays in sync. I tried it with the column from above: the AL file and all four layouts changed, and the check had nothing left to complain about.</li>
+
+
+
+<li><strong>Fix AL Report Fonts</strong> sets Segoe UI in the whole RDLC layout. Barcode fonts stay as they are. In my test it fixed all ten yellow entries at once.</li>
+
+
+
+<li><strong>Copy AL Report</strong> copies a standard report with all of its layouts into your project, or creates a report extension for it. That is how I got my copy of report 1305.</li>
+</ul>
+
+
+
+<p>These three change files. So VS Code asks you for confirmation before they run.</p>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<h2 class="wp-block-heading">How to Use It</h2>
+
+
+
+<p>Update AL Navigator to version 1.2 (you need VS Code 1.95 or newer). That&#8217;s it.</p>
+
+
+
+<p>Then talk to your agent like you would to a colleague:</p>
+
+
+
+<ul class="wp-block-list">
+<li><em>Check my report &#8220;Customer Overview&#8221; against its layout and fix what you find.</em></li>
+
+
+
+<li><em>Rename the column Name to CustomerName in my sales invoice report.</em></li>
+
+
+
+<li><em>Where does this report print the customer address? Add the phone number below it.</em></li>
+
+
+
+<li><em>Copy report 1305 as &#8220;My Order Confirmation&#8221;.</em></li>
+</ul>
+
+
+
+<p>The agent decides on its own which tool it needs.</p>
+
+
+
+<p>Three things worth knowing:</p>
+
+
+
+<ul class="wp-block-list">
+<li>Excel layouts are checked, but never changed. If a column is renamed, you fix the workbook in Excel yourself. The check tells you what is left.</li>
+
+
+
+<li>Everything runs on your machine. The agent gets the answer of a tool the same way it gets the content of a file it reads.</li>
+
+
+
+<li>AL Navigator still collects no usage data.</li>
+</ul>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<p>AL Navigator is free and open source:</p>
+
+
+
+<ul class="wp-block-list">
+<li><a href="https://marketplace.visualstudio.com/items?itemName=wbrakowski.al-navigator"><strong>AL Navigator in the VS Code Marketplace</strong></a></li>
+
+
+
+<li><a href="https://github.com/wbrakowski/AL-Navigator"><strong>AL Navigator on GitHub</strong></a></li>
+</ul>
+
+
+
+<p>Got an idea for another tool, or a report that confuses the check? Let me know and have fun with it. 🙂</p>
