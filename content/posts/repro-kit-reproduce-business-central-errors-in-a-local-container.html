@@ -1,0 +1,253 @@
+---
+title: "Can't Reproduce It? Repro Kit Copies a Business Central Record With Everything It Needs"
+date: 2026-12-06T17:00:00
+lastmod: 2026-12-06T17:00:00
+slug: "repro-kit-reproduce-business-central-errors-in-a-local-container"
+url: "/2026/12/06/repro-kit-reproduce-business-central-errors-in-a-local-container/"
+description: "Have you ever tried to rebuild a customer's broken sales order by hand in your own container? Repro Kit does it for you. It packs the record with everything it needs into one file and unpacks it into a new company in another Business Central environment…"
+image: "/wp-content/uploads/2026/12/repro-kit-title.png"
+category: ["AL","Business Central","Docker"]
+---
+<p><em>Have you ever tried to rebuild somebody else&#8217;s broken sales order by hand in your own container?</em></p>
+
+
+
+<p>I have, more often than I like. Somebody reports a sales order that cannot be posted. In my container, with the demo data, the same steps work fine. So I start typing: the customer, the items, the posting groups, the one setup field that might matter. An hour later the order still works on my machine, because I missed something.</p>
+
+
+
+<p>Debugging right where it fails is not an option. And a copy of the whole database is too big, too slow or simply not allowed.</p>
+
+
+
+<p>So I built a small app for exactly this: <strong><a href="https://github.com/wbrakowski/Repro-Kit">Repro Kit</a></strong>. You pick one record, and it copies that record with everything it needs into another environment. Free and open source.</p>
+
+
+
+<figure class="wp-block-image size-large"><a href="/wp-content/uploads/2026/12/repro-kit-title.png"><img src="/wp-content/uploads/2026/12/repro-kit-title.png" alt="How Repro Kit works with two environments. In the test environment you pick the record, collect it and export it to a kit file. In the local Docker container you import the file, a new company REPRO-DEMO1 is created, you debug and delete the company again." /></a></figure>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<h2 class="wp-block-heading">What a Sales Order Needs</h2>
+
+
+
+<p>A sales order alone is useless. Copy only the order into another environment and it will not behave the way it did.</p>
+
+
+
+<p>The order needs its lines. The lines need items, the items need units of measure and posting groups, the posting groups need a posting setup with accounts. Then there are payment terms, number series, dimensions, and the setup tables of every app that is installed.</p>
+
+
+
+<p>Repro Kit collects all of that for you:</p>
+
+
+
+<ul class="wp-block-list">
+<li>It starts with the record you picked and follows the table relations, up to the customer and the items, and down to the lines and the other details.</li>
+
+
+
+<li>It takes every small table completely. That is how setups, posting groups and number series come along without anybody having to list them.</li>
+
+
+
+<li>It shows you what it found before anything is copied.</li>
+</ul>
+
+
+
+<p>You open <strong>Repro Kits</strong>, choose <strong>New Kit</strong>, pick the sales order with <strong>Choose Record</strong> and start <strong>Collect and Preview</strong>. For one sales order in the demo company the list looks like this:</p>
+
+
+
+<figure class="wp-block-image size-large"><a href="/wp-content/uploads/2026/12/repro-kit-collected.png"><img src="/wp-content/uploads/2026/12/repro-kit-collected.png" alt="The Repro Kit card after collecting: status Collected and the list of tables with the number of records and the reason, for example Small Table." /></a></figure>
+
+
+
+<p>Collecting only reads. Nothing in the source environment is changed.</p>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<h2 class="wp-block-heading">From the Test Environment to Your Container</h2>
+
+
+
+<p>Now the kit has to get from there to here. <strong>Export to File</strong> gives you one file, in my example <code>DEMO1.reprokit</code>. It contains the records and a short description of where they come from: the Business Central version, the country, the installed apps and the tables with their fields.</p>
+
+
+
+<p>In your own container you open <strong>Repro Kits</strong> again and choose <strong>Import from File</strong>.</p>
+
+
+
+<figure class="wp-block-image size-large"><a href="/wp-content/uploads/2026/12/repro-kit-import.png"><img src="/wp-content/uploads/2026/12/repro-kit-import.png" alt="The Repro Kits list with the actions New Kit, Collect and Preview, Create Company, Export to File and Import from File." /></a></figure>
+
+
+
+<p>Before anything is written, Repro Kit compares the file with your environment and shows you what differs.</p>
+
+
+
+<p>That matters, because my container never matches the place where the error happens. Another Business Central version, another country, an app that is missing or has another version: all of that is only a warning. The tables and fields that do not exist on my side are skipped and counted, everything else is imported.</p>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<h2 class="wp-block-heading">A New Company, Never an Existing One</h2>
+
+
+
+<p>Where does the data go? Not into a company you work in. Repro Kit never writes into an existing company.</p>
+
+
+
+<p>Instead it creates a new, empty one, named <code>REPRO-</code> plus the code of your kit. Nothing can collide in an empty company, so the order keeps its number, the customer keeps its number, and even the dimensions still fit.</p>
+
+
+
+<p>Then you open the company, and there it is. The same sales order, with the same customer and the same statistics, ready for the debugger:</p>
+
+
+
+<figure class="wp-block-image size-large"><a href="/wp-content/uploads/2026/12/repro-kit-new-company.png"><img src="/wp-content/uploads/2026/12/repro-kit-new-company.png" alt="The sales order list in the new company REPRO-DEMO1 with sales order 101001 and the customer statistics." /></a></figure>
+
+
+
+<p>When the error is found, <strong>Delete Company</strong> removes the company again. Repro Kit only deletes companies it created itself, and it checks three things before it does.</p>
+
+
+
+<p>By the way, the kit also works without a file. Inside one environment, <strong>Create Company</strong> puts the collected records straight into a new company.</p>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<h2 class="wp-block-heading">What It Does Not Do Yet</h2>
+
+
+
+<p>This is an early version, and I would rather tell you the limits myself:</p>
+
+
+
+<ul class="wp-block-list">
+<li>Ledger entries are not copied. So the new company has no inventory and no balances. If your error needs stock, you have to add it yourself in the new company.</li>
+
+
+
+<li>The records are inserted as they are, without running any logic. That is what keeps them identical, but totals and reports in the new company mean nothing.</li>
+
+
+
+<li>Nothing is anonymized yet. A kit file contains real data. More about that in the next section.</li>
+
+
+
+<li>Users, permissions and stored secrets stay where they are.</li>
+
+
+
+<li>Creating and deleting companies is refused in a Business Central online production environment. Collecting and exporting work there, because they only read.</li>
+</ul>
+
+
+
+<p>Next on my list: a page that tells you what is different after the import (for example the missing inventory), switching off interfaces and mail setup in the copy, and rules for tables you always or never want in a kit.</p>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<h2 class="wp-block-heading">Mind the Real Data</h2>
+
+
+
+<p>One thing before you try it on anything other than demo data: a kit file contains real records, and nothing in it is anonymized yet.</p>
+
+
+
+<ul class="wp-block-list">
+<li>Small tables come along completely. A kit for one sales order can contain all employees and bank accounts, and in a small company all customers and contacts too.</li>
+
+
+
+<li>A test environment is not harmless by itself. If it was copied from production, it holds the same personal data.</li>
+
+
+
+<li>Only take a kit out of an environment when the owner of the data allows it. If you work for a customer, check that your contract covers copying the data to your machine.</li>
+
+
+
+<li>Treat the file like the data itself, and delete the file and the company when you are done.</li>
+</ul>
+
+
+
+<p>The safest source is demo data, or a sandbox that was anonymized first. The Record Deletion Tool can do that, I wrote about it <a href="/2026/12/01/anonymize-personal-data-in-your-business-central-sandbox/">here</a>. Anonymizing right on export is planned for Repro Kit.</p>
+
+
+
+<p>I am a developer, not a lawyer. Take this as a hint, not as legal advice.</p>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<h2 class="wp-block-heading">How to Get It</h2>
+
+
+
+<p>Repro Kit needs Business Central 29 or later and has no dependencies. The compiled app is in the repository, so you do not need VS Code to try it:</p>
+
+
+
+<ul class="wp-block-list">
+<li>Download the <code>.app</code> file from the repository.</li>
+
+
+
+<li>Open <strong>Extension Management</strong>, choose <strong>Upload Extension</strong> and select the file. Do that in both environments: where the error happens and where you want to look at it.</li>
+
+
+
+<li>Assign the permission set <strong>Repro Kit</strong>. For people who should only collect and look at the preview, there is <strong>Repro Kit - Collect</strong>.</li>
+</ul>
+
+
+
+<p>The README shows every step with screenshots. Use it at your own risk, it comes without warranty.</p>
+
+
+
+<ul class="wp-block-list">
+<li><a href="https://github.com/wbrakowski/Repro-Kit"><strong>Repro Kit on GitHub</strong></a></li>
+
+
+
+<li><a href="https://github.com/wbrakowski/Most-Useful-BC-Repositories"><strong>More useful Business Central repositories</strong></a></li>
+</ul>
+
+
+
+<p>Does it miss something that your error needs? Open an issue and tell me, and have fun with it. 🙂</p>
