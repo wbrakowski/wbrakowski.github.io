@@ -1,7 +1,7 @@
 ---
 title: "Can't Reproduce It? Repro Kit Copies a Business Central Record With Everything It Needs"
 date: 2026-12-07T07:00:00
-lastmod: 2026-12-07T07:00:00
+lastmod: 2026-12-07T20:00:00
 slug: "repro-kit-reproduce-business-central-errors-in-a-local-container"
 url: "/2026/12/07/repro-kit-reproduce-business-central-errors-in-a-local-container/"
 description: "Have you ever tried to rebuild a customer's broken sales order by hand in your own container? Repro Kit does it for you. It packs the record with everything it needs into one file and unpacks it into a new company in another Business Central environment…"
@@ -272,11 +272,15 @@ category: ["AL","Business Central","Docker"]
 
 
 <li>Assign the permission set <strong>Repro Kit</strong>. For people who should only collect and look at the preview, there is <strong>Repro Kit - Collect</strong>.</li>
+
+
+
+<li>Creating and deleting a company needs one more thing, and neither of the two sets grants it: the right to create and delete companies. Microsoft's permission set <strong>Company - Edit</strong> has it, and so do <strong>D365 BUS FULL ACCESS</strong> and SUPER. Without it, <strong>Create Company</strong>, <strong>Import from File</strong> and <strong>Delete Company</strong> tell you so right away, before anything is collected or written.</li>
 </ul>
 
 
 
-<p>The README shows every step with screenshots. Use it at your own risk, it comes without warranty.</p>
+<p>The README shows every step with screenshots. Use it at your own risk, it comes without warranty. I tried it in Business Central 29.1 containers. I have not tried it in Business Central online.</p>
 
 
 
