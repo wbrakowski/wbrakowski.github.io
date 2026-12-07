@@ -1,10 +1,9 @@
 ---
 title: "Can't Reproduce It? Repro Kit Copies a Business Central Record With Everything It Needs"
-draft: true
-date: 2026-12-06T17:00:00
-lastmod: 2026-12-06T17:00:00
+date: 2026-12-07T07:00:00
+lastmod: 2026-12-07T07:00:00
 slug: "repro-kit-reproduce-business-central-errors-in-a-local-container"
-url: "/2026/12/06/repro-kit-reproduce-business-central-errors-in-a-local-container/"
+url: "/2026/12/07/repro-kit-reproduce-business-central-errors-in-a-local-container/"
 description: "Have you ever tried to rebuild a customer's broken sales order by hand in your own container? Repro Kit does it for you. It packs the record with everything it needs into one file and unpacks it into a new company in another Business Central environment…"
 image: "/wp-content/uploads/2026/12/repro-kit-title.png"
 category: ["AL","Business Central","Docker"]
@@ -25,7 +24,7 @@ category: ["AL","Business Central","Docker"]
 
 
 
-<figure class="wp-block-image size-large"><a href="/wp-content/uploads/2026/12/repro-kit-title.png"><img src="/wp-content/uploads/2026/12/repro-kit-title.png" alt="How Repro Kit works with two environments. In the test environment you pick the record, collect it and export it to a kit file. In the local Docker container you import the file, a new company REPRO-DEMO1 is created, you debug and delete the company again." /></a></figure>
+<figure class="wp-block-image size-large"><a href="/wp-content/uploads/2026/12/repro-kit-title.png"><img src="/wp-content/uploads/2026/12/repro-kit-title.png" alt="How Repro Kit works with two environments. In the test environment you pick the record, collect it and export it to a kit file. Personal data is replaced on the way out, for example the customer name School of Fine Art becomes ANON-BF7209A2317E1. In the local Docker container you import the file, a new company REPRO-DEMO1 is created, you debug and delete the company again." /></a></figure>
 
 
 
@@ -67,7 +66,7 @@ category: ["AL","Business Central","Docker"]
 
 
 
-<figure class="wp-block-image size-large"><a href="/wp-content/uploads/2026/12/repro-kit-collected.png"><img src="/wp-content/uploads/2026/12/repro-kit-collected.png" alt="The Repro Kit card after collecting: status Collected and the list of tables with the number of records and the reason, for example Small Table." /></a></figure>
+<figure class="wp-block-image size-large"><a href="/wp-content/uploads/2026/12/repro-kit-collected.png"><img src="/wp-content/uploads/2026/12/repro-kit-collected.png" alt="The Repro Kit card after collecting: status Collected, the switches Include Inventory, Include Open Entries and Anonymize on Export, and the list of tables with the number of records and the reason, for example Small Table." /></a></figure>
 
 
 
@@ -119,11 +118,11 @@ category: ["AL","Business Central","Docker"]
 
 
 
-<p>Then you open the company, and there it is. The same sales order, with the same customer and the same statistics, ready for the debugger:</p>
+<p>Then you open the company, and there it is. The same sales order with the same statistics, ready for the debugger. Only the customer wears a made-up name, because the file was anonymized on its way out:</p>
 
 
 
-<figure class="wp-block-image size-large"><a href="/wp-content/uploads/2026/12/repro-kit-new-company.png"><img src="/wp-content/uploads/2026/12/repro-kit-new-company.png" alt="The sales order list in the new company REPRO-DEMO1 with sales order 101001 and the customer statistics." /></a></figure>
+<figure class="wp-block-image size-large"><a href="/wp-content/uploads/2026/12/repro-kit-new-company.png"><img src="/wp-content/uploads/2026/12/repro-kit-new-company.png" alt="The sales order list in the new company REPRO-DEMO1 with sales order 101003, a replaced customer name and the customer statistics with the balance." /></a></figure>
 
 
 
@@ -148,7 +147,7 @@ category: ["AL","Business Central","Docker"]
 
 
 <ul class="wp-block-list">
-<li>Ledger entries are not copied. So the new company has no inventory and no balances. If your error needs stock, you have to add it yourself in the new company.</li>
+<li>Ledger entries are not copied unless you ask for them. So the new company starts with empty shelves: no stock and no balances. If your error needs them, two switches on the kit help. <strong>Include Inventory</strong> brings the stock and the cost of the items on your order. <strong>Include Open Entries</strong> brings the open invoices of your customer. Only for the records your kit really uses, not for the whole company. The general ledger stays behind, so do not expect the books to balance in the copy.</li>
 
 
 
@@ -156,7 +155,7 @@ category: ["AL","Business Central","Docker"]
 
 
 
-<li>Nothing is anonymized yet. A kit file contains real data. More about that in the next section.</li>
+<li>Names and addresses are replaced in the kit file, but not every piece of text is. More about that in the next section.</li>
 
 
 
@@ -169,7 +168,7 @@ category: ["AL","Business Central","Docker"]
 
 
 
-<p>Next on my list: a page that tells you what is different after the import (for example the missing inventory), switching off interfaces and mail setup in the copy, and rules for tables you always or never want in a kit.</p>
+<p>Next on my list: a page that tells you what is different after the import, switching off interfaces and mail setup in the copy, and rules for tables you always or never want in a kit.</p>
 
 
 
@@ -181,12 +180,52 @@ category: ["AL","Business Central","Docker"]
 
 
 
-<p>One thing before you try it on anything other than demo data: a kit file contains real records, and nothing in it is anonymized yet.</p>
+<p>A kit is made of real records. So when the file is written, Repro Kit swaps the personal data for made-up values: names, addresses, e-mail addresses, phone numbers and bank accounts. That is switched on for every new kit.</p>
+
+
+
+<p>Think of swapping the name tags at a party. Everybody still stands next to the same people, only the tags are made up. A customer name gets the same replacement on the customer, on the order and on the posted entries, so the records still fit together. An e-mail address still looks like one, and a bank account keeps its length.</p>
+
+
+
+<p>Here is my sales order on both sides. On top the order where the error happens, below the same order after the import:</p>
+
+
+
+<figure class="wp-block-image size-large"><a href="/wp-content/uploads/2026/12/repro-kit-anonymized-order.png"><img src="/wp-content/uploads/2026/12/repro-kit-anonymized-order.png" alt="Sales order 101003 twice. In the test environment the customer name is School of Fine Art and the contact is Julia Werner. After the import the customer name is ANON-BF7209A2317E1 and the contact is ANON-D5A8814. Dates and status are the same." /></a></figure>
+
+
+
+<p>The customer behind the order got the same new name. Address, e-mail and contact are made up too. The customer number, the city and the balance are the real ones, because an error can depend on them:</p>
+
+
+
+<figure class="wp-block-image size-large"><a href="/wp-content/uploads/2026/12/repro-kit-anonymized-customer.png"><img src="/wp-content/uploads/2026/12/repro-kit-anonymized-customer.png" alt="The customer card of customer 30000 in the new company: name, address, e-mail and contact name are replaced by made-up values, the balance of 50,559.40 and the city Miami are unchanged." /></a></figure>
+
+
+
+<p>The action <strong>Personal Fields</strong> shows you which fields are replaced before you send anything. If your error depends on a real value, you can keep that one field. If a field was missed, you can add it.</p>
+
+
+
+<figure class="wp-block-image size-large"><a href="/wp-content/uploads/2026/12/repro-kit-personal-fields.png"><img src="/wp-content/uploads/2026/12/repro-kit-personal-fields.png" alt="The page Repro Kit Personal Fields: a list of fields such as name, e-mail, phone number and address of salespeople, locations and customers, each with the action Replace." /></a></figure>
+
+
+
+<p>It does not catch everything though, so keep a few things in mind:</p>
 
 
 
 <ul class="wp-block-list">
-<li>Small tables come along completely. A kit for one sales order can contain all employees and bank accounts, and in a small company all customers and contacts too.</li>
+<li>The fields are found by their name. Customer numbers, post codes and cities stay as they are, and so does free text. A name somebody typed into a description or a comment is still there.</li>
+
+
+
+<li>Small tables come along completely. A kit for one sales order can contain all employees and bank accounts, and in a small company all customers and contacts too. Their names are replaced, but the business data around them is real.</li>
+
+
+
+<li>Only the file is anonymized. A company created inside the same environment is an exact copy.</li>
 
 
 
@@ -198,12 +237,12 @@ category: ["AL","Business Central","Docker"]
 
 
 
-<li>Treat the file like the data itself, and delete the file and the company when you are done.</li>
+<li>Treat the file with care, and delete the file and the company when you are done.</li>
 </ul>
 
 
 
-<p>The safest source is demo data, or a sandbox that was anonymized first. The Record Deletion Tool can do that, I wrote about it <a href="/2026/12/01/anonymize-personal-data-in-your-business-central-sandbox/">here</a>. Anonymizing right on export is planned for Repro Kit.</p>
+<p>The safest source is still demo data, or a sandbox that was anonymized first. The Record Deletion Tool can do that, I wrote about it <a href="/2026/12/01/anonymize-personal-data-in-your-business-central-sandbox/">here</a>.</p>
 
 
 
