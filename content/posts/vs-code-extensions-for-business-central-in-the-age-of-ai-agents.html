@@ -1,0 +1,184 @@
+---
+title: "Which VS Code Extensions Do I Still Use for Business Central With AI Agents? I Checked My Last 30 Sessions"
+date: 2026-12-20T07:00:00
+lastmod: 2026-12-20T07:00:00
+slug: "vs-code-extensions-for-business-central-in-the-age-of-ai-agents"
+url: "/2026/12/20/vs-code-extensions-for-business-central-in-the-age-of-ai-agents/"
+description: "I have 28 extensions installed in VS Code. But when an AI agent does most of the typing, which of them does anyone still use? I went through my last 30 chat sessions and counted every tool call and terminal command. The result surprised me, including one of my own extensions."
+category: ["AL","VS Code Extensions","VS Code Tips & Tricks"]
+---
+<p><em>Open your VS Code extension list. How many of those extensions did you really use last week?</em></p>
+
+
+
+<p>I have 28 installed. Some I installed years ago and never thought about again. Since an AI agent does a big part of my work, I wanted to know: which extensions still matter, and which ones just sit there?</p>
+
+
+
+<p>So I did not guess. I counted. No theory. No buzzwords.</p>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<h2 class="wp-block-heading">How I Counted</h2>
+
+
+
+<p>VS Code keeps a log of every chat session. I took my last 30 sessions and counted two things:</p>
+
+
+
+<ul class="wp-block-list">
+<li>Which <strong>tools</strong> the agent called (search, read a file, ask a Business Central question, and so on).</li>
+<li>Which <strong>terminal commands</strong> it ran.</li>
+</ul>
+
+
+
+<p>Then I checked which of my extensions show up behind those. One honest limit: this only shows what the <em>agent</em> does. What I click myself is not in the log. More on that below.</p>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<h2 class="wp-block-heading">The Extensions the Agent Really Uses</h2>
+
+
+
+<p>Only a handful. But those are used a lot.</p>
+
+
+
+<ul class="wp-block-list">
+<li><strong>Prism</strong>: the agent asks it "who calls this procedure?" or "show me this object". Much better than text search, because it understands AL. It was used in 5 of the 30 sessions.</li>
+<li><strong>BC Code Intelligence</strong>: a Business Central expert the agent can ask for advice. About 100 calls, again in 5 sessions. When it is used, it is used a lot.</li>
+<li><strong>The AL Language extension</strong>: not through buttons, but through its compiler. A small script finds the compiler inside the extension folder and builds the app. I never press the build shortcut anymore.</li>
+<li><strong>ALCops</strong>: the code analyzers that run during that same build. The agent does not know it uses them. It just gets the warnings, and fixes the code.</li>
+</ul>
+
+
+
+<p>Notice the pattern? All four give the agent something it can <em>call</em> or <em>run</em>. A tool, a command, a compiler.</p>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<h2 class="wp-block-heading">The Ones the Agent Skips for Something Simpler</h2>
+
+
+
+<p>This one was my favorite finding. The agent ran more than 2,600 terminal commands in these 30 sessions. About 700 of them were <code>git</code>, in 26 of the 30 sessions. Another 190 were the GitHub command line tool <code>gh</code>.</p>
+
+
+
+<p>How often did it use a tool from <strong>GitLens</strong>, <strong>Git Graph</strong> or the <strong>GitHub Pull Requests</strong> extension? Zero.</p>
+
+
+
+<p>Of course. The agent does not need a nice graph of the branches. It just types the command. The extension is made for human eyes, and the agent has no eyes.</p>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<h2 class="wp-block-heading">The Ones I Expected and Did Not See</h2>
+
+
+
+<p>Here I was surprised. Three extensions had zero calls from the agent:</p>
+
+
+
+<ul class="wp-block-list">
+<li><strong>NAB AL Tools</strong>: the agent has its own translation tools from it, but in 30 sessions it touched exactly one translation file. I use NAB myself now and then, from the command palette (more on that below).</li>
+<li><strong>AL Navigator</strong>, my own extension: zero calls. That fits: it helps with reports, and I did not touch a report in these 30 sessions.</li>
+<li><strong>AL Object ID Ninja</strong>: no calls in these 30 sessions. It belongs to the workflow whenever a new object is created, and I also use it myself (more on that below).</li>
+</ul>
+
+
+
+<p>That does not make them useless. They are <em>situational</em>: they shine on the day you need them, and stay quiet on all the others. And a zero in a log only tells you what the agent did. It does not tell you how much an extension is worth.</p>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<h2 class="wp-block-heading">What I Still Use Myself</h2>
+
+
+
+<p>The chat log cannot tell me what I do by hand. For that I looked at the list of commands I used most recently in the command palette. It looks very different from the agent's list:</p>
+
+
+
+<ul class="wp-block-list">
+<li><strong>NAB AL Tools</strong>: refresh the XLF files from the g.xlf, or create a translation file for a new language. So I do use it, just not through the agent.</li>
+<li><strong>AL Navigator</strong>: rename a report column, analyze a report, create a new report.</li>
+<li><strong>AL Object ID Ninja</strong>: synchronize the object IDs of the whole workspace.</li>
+<li><strong>AZ AL Dev Tools</strong> (AL Code Outline): show all project symbols, on a shortcut. Still one of my most used ones.</li>
+<li><strong>The AL Language extension</strong>: debug without publishing, download symbols, generate a permission set.</li>
+<li><strong>GitLens</strong>, for example to change the branch for a merge.</li>
+<li><strong>Error Lens</strong>: errors and warnings right at the line, so I see at once what is wrong in what the agent wrote.</li>
+<li><strong>Project Dashboard</strong>: to jump between my projects.</li>
+<li><strong>PowerShell</strong> and <strong>Markdown Preview Enhanced</strong>: for scripts and for reading the Markdown files that agents and I write all the time.</li>
+<li><strong>waldo's CRS AL Language Extension</strong>: it keeps my AL files and names in a clean, consistent shape.</li>
+</ul>
+
+
+
+<p>And I sometimes create a pull request by hand, with the GitHub Pull Requests extension. The agent never does that. It uses the command line for it.</p>
+
+
+
+<p>So the two worlds are different: the agent lives in tools and commands, I live in the editor and the command palette.</p>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<h2 class="wp-block-heading">What I Take From This</h2>
+
+
+
+<p>A simple rule came out of it. An extension earns its place if one of these two is true:</p>
+
+
+
+<ul class="wp-block-list">
+<li>I use it by hand, every day.</li>
+<li>The agent has a way to use it: a tool, a command, or an output it can read.</li>
+</ul>
+
+
+
+<p>An extension that is only a button in the UI has a harder time now. The agent cannot click it. And an extension that helps the agent, like Prism, quietly does more work than most of the ones I look at all day.</p>
+
+
+
+<p>The other thing I did: I now look at my extension list with the question "can my agent use this?" before I install something new.</p>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+
+
+
+<h2 class="wp-block-heading">Your Turn</h2>
+
+
+
+<p>I only looked at one person's sessions: mine. Your numbers will look different. Which extension would you never remove, and which one do you think nobody needs anymore? Tell me, I am curious.</p>
